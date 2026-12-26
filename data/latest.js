@@ -3,9 +3,9 @@ window.BRIEFING_LIVE_DATA = {
   "id": "2026-12-25",
   "date": "2026-12-25",
   "dateLabel": "Viernes, 25 de diciembre de 2026",
-  "generatedAt": "2026-12-25T21:43:17.732629-06:00",
+  "generatedAt": "2026-12-25T22:40:36.507815-06:00",
   "editionType": "automated",
-  "sourceLabel": "Automatizada · 25 fuentes · 21:43 hrs",
+  "sourceLabel": "Automatizada · 25 fuentes · 22:40 hrs",
   "briefSubtitle": "Edición automatizada · 65 notas verificadas",
   "aiProviderUsed": null,
   "feedMeta": {
@@ -39,7 +39,7 @@ window.BRIEFING_LIVE_DATA = {
     },
     {
       "tag": "Estatal",
-      "text": "17 agentes de IA crean espacio virtual para organizar una boda: OpenAI revela los detalles (El Informador (Últimas Noticias))."
+      "text": "Reportan avistamiento de buque de guerra de EU frente a costa de Cuba (El Informador (Últimas Noticias))."
     }
   ],
   "news": [
@@ -55,8 +55,8 @@ window.BRIEFING_LIVE_DATA = {
       "what": "Decreto por el que se expropia por causa de utilidad pública la superficie de 04-79-23 hectáreas del ejido \"El Cafetal\", municipio de Bacalar, estado de Quintana Roo, a favor de Tren Maya, S.A. de C.V.",
       "why": "Publicación o comunicado oficial (Diario Oficial de la Federación (DOF)) con posible impacto normativo, presupuestal o regulatorio en el ámbito federal.",
       "source": "Diario Oficial de la Federación (DOF)",
-      "time": "21:43 hrs",
-      "publishedAt": "2026-12-25T21:43:17.732629-06:00",
+      "time": "22:40 hrs",
+      "publishedAt": "2026-12-25T22:40:36.507815-06:00",
       "url": "https://dof.gob.mx/nota_detalle.php?codigo=5808897&fecha=24%2F12%2F2026",
       "tags": [
         "méxico",
@@ -75,8 +75,8 @@ window.BRIEFING_LIVE_DATA = {
       "what": "Convenio de Coordinación que celebran la Secretaría de Gobernación y el Instituto Electoral del Estado de Campeche, para promover la adopción, el uso y la certificación de la Clave Única de Registro de Población (CURP), entre las personas usuarias del IEEC.",
       "why": "Publicación o comunicado oficial (Diario Oficial de la Federación (DOF)) con posible impacto normativo, presupuestal o regulatorio en el ámbito federal.",
       "source": "Diario Oficial de la Federación (DOF)",
-      "time": "21:43 hrs",
-      "publishedAt": "2026-12-25T21:43:17.732629-06:00",
+      "time": "22:40 hrs",
+      "publishedAt": "2026-12-25T22:40:36.507815-06:00",
       "url": "https://dof.gob.mx/nota_detalle.php?codigo=5808900&fecha=24%2F12%2F2026",
       "tags": [
         "méxico",
@@ -95,8 +95,8 @@ window.BRIEFING_LIVE_DATA = {
       "what": "Aviso por el que se da a conocer que la Secretaría de Hacienda y Crédito Público autoriza al Servicio de Protección Federal, órgano administrativo desconcentrado de la Secretaría de Seguridad y Protección Ciudadana, las tarifas de productos y aprovechamientos para el ejercicio…",
       "why": "Publicación o comunicado oficial (Diario Oficial de la Federación (DOF)) con posible impacto normativo, presupuestal o regulatorio en el ámbito federal.",
       "source": "Diario Oficial de la Federación (DOF)",
-      "time": "21:43 hrs",
-      "publishedAt": "2026-12-25T21:43:17.732629-06:00",
+      "time": "22:40 hrs",
+      "publishedAt": "2026-12-25T22:40:36.507815-06:00",
       "url": "https://dof.gob.mx/nota_detalle.php?codigo=5808902&fecha=24%2F12%2F2026",
       "tags": [
         "méxico",
@@ -116,13 +116,70 @@ window.BRIEFING_LIVE_DATA = {
       "what": "Convenio por el que se prorroga la vigencia del diverso que celebran la Secretaría de Hacienda y Crédito Público y el Estado de Sonora, para la internación e importación temporal de vehículos al Estado de Sonora, publicado en el Diario Oficial de la Federación el 25 de noviembre…",
       "why": "Publicación o comunicado oficial (Diario Oficial de la Federación (DOF)) con posible impacto normativo, presupuestal o regulatorio en el ámbito federal.",
       "source": "Diario Oficial de la Federación (DOF)",
-      "time": "21:43 hrs",
-      "publishedAt": "2026-12-25T21:43:17.732629-06:00",
+      "time": "22:40 hrs",
+      "publishedAt": "2026-12-25T22:40:36.507815-06:00",
       "url": "https://dof.gob.mx/nota_detalle.php?codigo=5808904&fecha=24%2F12%2F2026",
       "tags": [
         "méxico",
         "dof",
         "shcp"
+      ]
+    },
+    {
+      "id": "rss-9b01829209a5",
+      "level": "Estatal",
+      "stateName": "Jalisco",
+      "regionLabel": "Occidente y Pacífico Industrial",
+      "category": "Economía y Bolsas",
+      "isOfficial": false,
+      "title": "Reportan avistamiento de buque de guerra de EU frente a costa de Cuba",
+      "summary": "Estados Unidos estableció una ruta especial para vuelos internacionales hacia Miami mientras Trump evalúa posibles acciones contra Cuba",
+      "what": "Estados Unidos estableció una ruta especial para vuelos internacionales hacia Miami mientras Trump evalúa posibles acciones contra Cuba",
+      "why": "Señal relevante para valuaciones bursátiles, tasas de interés, materias primas o tipo de cambio USD/MXN.",
+      "source": "El Informador (Últimas Noticias)",
+      "time": "22:25 hrs",
+      "publishedAt": "2026-12-25T22:25:00-06:00",
+      "url": "https://www.informador.mx/internacional/reportan-avistamiento-de-buque-de-guerra-de-eu-frente-a-costa-de-cuba-20261225-0071.html",
+      "tags": [
+        "estatal"
+      ]
+    },
+    {
+      "id": "rss-fd64331b53c5",
+      "level": "Estatal",
+      "stateName": "Jalisco",
+      "regionLabel": "Occidente y Pacífico Industrial",
+      "category": "Políticas Públicas",
+      "isOfficial": false,
+      "title": "Cómo proteger tus cuentas bancarias si te roban el teléfono",
+      "summary": "El robo de un celular puede poner en riesgo información personal y financiera",
+      "what": "El robo de un celular puede poner en riesgo información personal y financiera",
+      "why": "Incidencia directa en reglas económicas, tasas, gasto público o incentivos de inversión para empresas y ciudadanos.",
+      "source": "El Informador (Últimas Noticias)",
+      "time": "22:15 hrs",
+      "publishedAt": "2026-12-25T22:15:00-06:00",
+      "url": "https://www.informador.mx/economia/como-proteger-tus-cuentas-bancarias-si-te-roban-el-telefono-20261223-0107.html",
+      "tags": [
+        "estatal"
+      ]
+    },
+    {
+      "id": "rss-b98c644c551c",
+      "level": "Estatal",
+      "stateName": "Jalisco",
+      "regionLabel": "Occidente y Pacífico Industrial",
+      "category": "Políticas Públicas",
+      "isOfficial": false,
+      "title": "Victoria navideña para los Charros en Nayarit",
+      "summary": "Con una destacada actuación de Luis Iván Rodríguez, los Charros vencieron 4-0 a Jaguares en el primer juego de la serie",
+      "what": "Con una destacada actuación de Luis Iván Rodríguez, los Charros vencieron 4-0 a Jaguares en el primer juego de la serie",
+      "why": "Incidencia directa en reglas económicas, tasas, gasto público o incentivos de inversión para empresas y ciudadanos.",
+      "source": "El Informador (Últimas Noticias)",
+      "time": "22:10 hrs",
+      "publishedAt": "2026-12-25T22:10:00-06:00",
+      "url": "https://www.informador.mx/deportes/charros-de-jalisco-blanquea-a-jaguares-de-nayarit-en-navidad-20261225-0069.html",
+      "tags": [
+        "estatal"
       ]
     },
     {
@@ -145,26 +202,6 @@ window.BRIEFING_LIVE_DATA = {
       ]
     },
     {
-      "id": "rss-98770c58c03a",
-      "level": "Estatal",
-      "stateName": "Jalisco",
-      "regionLabel": "Occidente y Pacífico Industrial",
-      "category": "Políticas Públicas",
-      "isOfficial": false,
-      "title": "17 agentes de IA crean espacio virtual para organizar una boda: OpenAI revela los detalles",
-      "summary": "El informe revela cómo 17 agentes crearon un mundo virtual con gráficos y motores de física personalizados para celebrar una boda colectiva",
-      "what": "El informe revela cómo 17 agentes crearon un mundo virtual con gráficos y motores de física personalizados para celebrar una boda colectiva",
-      "why": "Incidencia directa en reglas económicas, tasas, gasto público o incentivos de inversión para empresas y ciudadanos.",
-      "source": "El Informador (Últimas Noticias)",
-      "time": "21:10 hrs",
-      "publishedAt": "2026-12-25T21:10:00-06:00",
-      "url": "https://www.informador.mx/tecnologia/open-ai-revela-detalles-sobre-boda-colectiva-de-17-agentes-20261225-0067.html",
-      "tags": [
-        "estatal",
-        "ia"
-      ]
-    },
-    {
       "id": "rss-002fb627afd8",
       "level": "México",
       "stateName": null,
@@ -181,25 +218,6 @@ window.BRIEFING_LIVE_DATA = {
       "url": "https://www.elfinanciero.com.mx/mundo/2026/12/25/tragedia-en-peru-alud-sepulta-autobuses-y-deja-73-muertos-continua-busqueda-de-desaparecidos/",
       "tags": [
         "méxico"
-      ]
-    },
-    {
-      "id": "rss-1d75b4d6e941",
-      "level": "Estatal",
-      "stateName": "Jalisco",
-      "regionLabel": "Occidente y Pacífico Industrial",
-      "category": "Políticas Públicas",
-      "isOfficial": false,
-      "title": "Claudia Sheinbaum comparte la historia de la flor de nochebuena",
-      "summary": "La presidenta destacó que esta flor tiene raíces prehispánicas y forma parte de la riqueza natural y cultural de México",
-      "what": "La presidenta destacó que esta flor tiene raíces prehispánicas y forma parte de la riqueza natural y cultural de México",
-      "why": "Incidencia directa en reglas económicas, tasas, gasto público o incentivos de inversión para empresas y ciudadanos.",
-      "source": "El Informador (Últimas Noticias)",
-      "time": "21:05 hrs",
-      "publishedAt": "2026-12-25T21:05:00-06:00",
-      "url": "https://www.informador.mx/mexico/claudia-sheinbaum-comparte-la-historia-de-la-flor-de-nochebuena-20261225-0068.html",
-      "tags": [
-        "estatal"
       ]
     },
     {
@@ -296,25 +314,6 @@ window.BRIEFING_LIVE_DATA = {
       "url": "https://www.eleconomista.com.mx/politica/prepara-pet-taka-asi-debes-armar-mochila-emergencia-perros-gatos-20261225-850747.html",
       "tags": [
         "méxico"
-      ]
-    },
-    {
-      "id": "rss-b6c86b5af314",
-      "level": "Estatal",
-      "stateName": "Jalisco",
-      "regionLabel": "Occidente y Pacífico Industrial",
-      "category": "Políticas Públicas",
-      "isOfficial": false,
-      "title": "SAT: ¿Cuánto dinero puedes tener en tu tarjeta de débito en diciembre 2026?",
-      "summary": "Es importante precisar qué establece la autoridad fiscal y cuáles son las recomendaciones para evitar inconsistencias",
-      "what": "Es importante precisar qué establece la autoridad fiscal y cuáles son las recomendaciones para evitar inconsistencias",
-      "why": "Incidencia directa en reglas económicas, tasas, gasto público o incentivos de inversión para empresas y ciudadanos.",
-      "source": "El Informador (Últimas Noticias)",
-      "time": "20:30 hrs",
-      "publishedAt": "2026-12-25T20:30:00-06:00",
-      "url": "https://www.informador.mx/economia/sat-cuanto-dinero-puedes-tener-en-tu-tarjeta-de-debito-en-diciembre-2026-20261225-0066.html",
-      "tags": [
-        "estatal"
       ]
     },
     {
