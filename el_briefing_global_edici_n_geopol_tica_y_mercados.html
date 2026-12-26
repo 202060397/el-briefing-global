@@ -1,0 +1,2172 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Briefing Global — Edición Geopolítica y Mercados</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Newsreader', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        bgMain: 'var(--bg-main)',
+                        bgCard: 'var(--bg-card)',
+                        bgSub: 'var(--bg-sub)',
+                        textMain: 'var(--text-main)',
+                        textMuted: 'var(--text-muted)',
+                        borderCol: 'var(--border-col)',
+                        accent: 'var(--accent)',
+                        accent2: 'var(--accent-2)',
+                        accentText: 'var(--accent-text)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Playfair Display, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <style>
+        /* Variable global de escala de fuente para accesibilidad sin romper el layout */
+        :root {
+            --font-scale: 1;
+            /* Paleta por defecto: Financial Times */
+            --bg-main: #FFF1E5;
+            --bg-card: #FFFFFF;
+            --bg-sub: #F3E5D8;
+            --text-main: #1A1A1A;
+            --text-muted: #5A534C;
+            --border-col: #D8C9BC;
+            --accent: #990F3D;
+            --accent-2: #0D7680;
+            --accent-text: #FFFFFF;
+            --header-bg: #FFF1E5;
+            --ticker-bg: #262A33;
+            --ticker-text: #F5F5F5;
+            --pos: #0D7A5F;
+            --neg: #C02626;
+        }
+
+        /* Paleta 2: The Economist */
+        [data-theme="economist"] {
+            --bg-main: #FFFFFF;
+            --bg-card: #F8F8F8;
+            --bg-sub: #EFEFEF;
+            --text-main: #111111;
+            --text-muted: #4D4D4D;
+            --border-col: #D4D4D4;
+            --accent: #E3120B;
+            --accent-2: #121212;
+            --accent-text: #FFFFFF;
+            --header-bg: #FFFFFF;
+            --ticker-bg: #111111;
+            --ticker-text: #FFFFFF;
+            --pos: #0F766E;
+            --neg: #E3120B;
+        }
+
+        /* Paleta 3: New York Times / Clásico */
+        [data-theme="nyt"] {
+            --bg-main: #FAF8F5;
+            --bg-card: #FFFFFF;
+            --bg-sub: #F0ECE6;
+            --text-main: #121212;
+            --text-muted: #595959;
+            --border-col: #D6D0C6;
+            --accent: #121212;
+            --accent-2: #9A7B4F;
+            --accent-text: #FFFFFF;
+            --header-bg: #FAF8F5;
+            --ticker-bg: #121212;
+            --ticker-text: #FAF8F5;
+            --pos: #15803D;
+            --neg: #B91C1C;
+        }
+
+        /* Paleta 4: Bloomberg / Terminal (Modo Oscuro) */
+        [data-theme="bloomberg"] {
+            --bg-main: #0F1115;
+            --bg-card: #171A21;
+            --bg-sub: #212630;
+            --text-main: #F3F4F6;
+            --text-muted: #9CA3AF;
+            --border-col: #2B313C;
+            --accent: #F59E0B;
+            --accent-2: #38BDF8;
+            --accent-text: #0F1115;
+            --header-bg: #0F1115;
+            --ticker-bg: #000000;
+            --ticker-text: #F3F4F6;
+            --pos: #10B981;
+            --neg: #F43F5E;
+        }
+
+        /* Paleta 5: Monocle / Nórdico */
+        [data-theme="monocle"] {
+            --bg-main: #F4F3EF;
+            --bg-card: #FFFFFF;
+            --bg-sub: #E8E6DF;
+            --text-main: #1F2421;
+            --text-muted: #58605B;
+            --border-col: #CFD0C8;
+            --accent: #2D4F3E;
+            --accent-2: #B85D3B;
+            --accent-text: #FFFFFF;
+            --header-bg: #F4F3EF;
+            --ticker-bg: #1F2421;
+            --ticker-text: #F4F3EF;
+            --pos: #2D6A4F;
+            --neg: #B85D3B;
+        }
+
+        /* Clases escalables para accesibilidad de lectura (A- / A / A+) */
+        .scaled-headline { font-size: calc(1.15rem * var(--font-scale)); line-height: 1.3; }
+        .scaled-body { font-size: calc(0.89rem * var(--font-scale)); line-height: 1.58; }
+        .scaled-brief { font-size: calc(0.9rem * var(--font-scale)); line-height: 1.55; }
+        .scaled-analysis { font-size: calc(0.92rem * var(--font-scale)); line-height: 1.62; }
+
+        /* Animación de la cinta de mercados */
+        @keyframes ticker-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .ticker-track {
+            display: flex;
+            width: max-content;
+            animation: ticker-scroll 42s linear infinite;
+        }
+        .ticker-track:hover {
+            animation-play-state: paused;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .pos-color { color: var(--pos); }
+        .neg-color { color: var(--neg); }
+    </style>
+</head>
+<body class="bg-bgMain text-textMain font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- Cinta Superior de Mercados en Vivo (Referencia Diciembre 2026) -->
+    <div style="background-color: var(--ticker-bg); color: var(--ticker-text);" class="text-xs border-b border-borderCol overflow-hidden">
+        <div class="max-w-7xl mx-auto flex items-center">
+            <div class="bg-accent text-accentText font-bold px-3 py-1.5 z-10 shrink-0 tracking-wider uppercase text-[10px] sm:text-[11px] flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>Mercados</span>
+            </div>
+            <div class="overflow-hidden flex-1">
+                <div id="tickerTrack" class="ticker-track"></div>
+            </div>
+        </div>
+    </div>
+
+    <header class="border-b-2 border-textMain sticky top-0 z-30 shadow-xs" style="background-color: var(--header-bg);">
+        <!-- Barra de Utilidades Superior: Fecha, Estado, Paleta, Tamaño de Letra, Edición -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-0">
+            <!-- Barra de Utilidades Superior: Fecha, Estado, Paleta, Tamaño de Letra, Edición -->
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-textMuted border-b border-borderCol pb-2.5 mb-2.5">
+                <div class="flex items-center gap-2.5 flex-wrap">
+                    <span class="font-semibold text-textMain" id="currentDateLabel">Viernes, 25 de diciembre de 2026</span>
+                    <span class="hidden sm:inline opacity-40">•</span>
+                    <!-- Selector de Estado en la barra superior -->
+                    <div class="flex items-center gap-1.5 bg-bgCard border border-borderCol rounded-md px-2 py-1">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-textMuted">Estado:</span>
+                        <select id="stateSelect" aria-label="Seleccionar estado" class="bg-transparent text-textMain text-xs font-semibold focus:outline-none cursor-pointer">
+                            <option value="Veracruz">Veracruz</option>
+                            <option value="Ciudad de México">Ciudad de México</option>
+                            <option value="Nuevo León">Nuevo León</option>
+                            <option value="Jalisco">Jalisco</option>
+                            <option value="Puebla">Puebla</option>
+                            <option value="Yucatán">Yucatán</option>
+                            <option value="Guanajuato">Guanajuato</option>
+                            <option value="Baja California">Baja California</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 flex-wrap">
+                    <!-- Selector de 5 Paletas Editoriales -->
+                    <div class="flex items-center gap-1.5 bg-bgCard border border-borderCol rounded-md px-2 py-1">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-textMuted hidden sm:inline">Tema:</span>
+                        <select id="themeSelect" aria-label="Seleccionar paleta de colores" class="bg-transparent text-textMain text-xs font-semibold focus:outline-none cursor-pointer">
+                            <option value="ft">Financial Times</option>
+                            <option value="economist">The Economist</option>
+                            <option value="nyt">New York Times</option>
+                            <option value="bloomberg">Bloomberg Terminal</option>
+                            <option value="monocle">Monocle / Nórdico</option>
+                        </select>
+                    </div>
+
+                    <!-- Control de Tamaño de Letra (A- / A / A+) -->
+                    <div class="inline-flex items-center bg-bgCard border border-borderCol rounded-md overflow-hidden" role="group" aria-label="Ajustar tamaño de letra">
+                        <button id="fontDecBtn" class="px-2 py-1 text-[11px] font-bold text-textMain hover:bg-bgSub transition" title="Reducir tamaño de letra">A−</button>
+                        <button id="fontResetBtn" class="px-2 py-1 text-[11px] font-semibold text-textMuted hover:bg-bgSub border-x border-borderCol transition" title="Tamaño estándar">A</button>
+                        <button id="fontIncBtn" class="px-2 py-1 text-[11px] font-bold text-textMain hover:bg-bgSub transition" title="Aumentar tamaño de letra">A+</button>
+                    </div>
+
+                    <!-- Selector de Edición -->
+                    <select id="editionSelect" aria-label="Seleccionar edición" class="bg-bgCard border border-borderCol rounded-md px-2 py-1 text-xs font-semibold text-textMain focus:outline-none cursor-pointer">
+                        <option value="today">Hoy (25 Dic)</option>
+                        <option value="yesterday">Ayer (24 Dic)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Logotipo Central -->
+            <div class="text-center py-1">
+                <h1 class="font-serif text-3xl sm:text-5xl font-extrabold tracking-tight text-textMain leading-none">
+                    El Briefing Global
+                </h1>
+                <p class="mt-1 text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-textMuted font-semibold">
+                    Edición Geopolítica, Económica y Mercados Financieros
+                </p>
+            </div>
+
+            <!-- Barra de Navegación Principal: Pestañas + Buscador + Guardadas + Apoyo IA Gemini -->
+            <nav class="mt-3 flex flex-wrap items-center justify-between gap-2 pb-0" role="tablist" aria-label="Secciones principales">
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                    <button id="tabNewsBtn" role="tab" aria-selected="true" class="nav-tab flex items-center gap-2 px-4 sm:px-6 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider border-t-4 transition rounded-t-md bg-bgCard text-textMain border-accent -mb-[2px]">
+                        <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+                        <span>Edición Diaria</span>
+                    </button>
+                    <button id="tabMarketsBtn" role="tab" aria-selected="false" class="nav-tab flex items-center gap-2 px-4 sm:px-6 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider border-t-4 border-transparent text-textMuted hover:text-textMain hover:bg-bgSub/60 transition rounded-t-md -mb-[2px]">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                        <span>Bolsa de Valores y Mercados</span>
+                    </button>
+                </div>
+
+                <!-- Controles Superiores Derecha: Buscador + Guardadas + Apoyo IA Gemini -->
+                <div class="flex items-center gap-2 pb-2 flex-wrap w-full lg:w-auto justify-end">
+                    <div class="relative flex-1 sm:flex-none sm:w-52 md:w-60">
+                        <svg class="w-3.5 h-3.5 text-textMuted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <input id="searchInput" type="search" placeholder="Buscar noticias..." class="w-full pl-8 pr-3 py-1.5 text-xs bg-bgCard border border-borderCol rounded-md focus:outline-none focus:ring-2 focus:ring-accent text-textMain placeholder:text-textMuted">
+                    </div>
+
+                    <button id="toggleSavedBtn" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md border border-borderCol bg-bgCard hover:border-accent transition text-[11px] font-bold uppercase tracking-wider text-textMain shrink-0">
+                        <svg class="w-3.5 h-3.5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                        <span>Guardadas</span>
+                        <span id="savedCountBadge" class="px-1.5 py-0.5 rounded-full bg-bgSub text-textMain text-[10px] font-mono font-bold">0</span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- PÁGINA 1: EDICIÓN DIARIA (NOTICIAS)                                    -->
+    <!-- ===================================================================== -->
+    <main id="pageNews" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1 w-full">
+
+        <!-- Resumen Ejecutivo: Lo que define el día -->
+        <section class="mb-6 bg-bgCard border border-borderCol rounded-lg p-5 sm:p-6 shadow-xs border-l-4 border-l-accent">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h2 class="font-serif text-xl sm:text-2xl font-bold text-textMain">Lo que define el día</h2>
+                <span class="text-xs text-textMuted font-medium" id="briefSubtitle">3 claves ejecutivas de la edición</span>
+            </div>
+            <ul id="executiveBriefList" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 scaled-brief text-textMain">
+                <!-- Generado por JS -->
+            </ul>
+        </section>
+
+        <!-- DOS LÍNEAS LIMPIAS DE FILTROS (Zona / Región y Temas de interés, sin buscador ni guardadas) -->
+        <section aria-label="Filtros de noticias" class="mb-7 bg-bgCard border border-borderCol rounded-lg p-4 space-y-3 shadow-xs">
+            <!-- Línea 1: Zona / Región (formato compacto de pestañas) -->
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-textMuted w-14 shrink-0">Zona:</span>
+                <div id="levelFilters" class="flex items-center gap-1.5 flex-wrap">
+                    <!-- Generado por JS -->
+                </div>
+            </div>
+
+            <!-- Línea 2: Temas de interés (separada de zonas) -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-borderCol/60">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-textMuted w-14 shrink-0">Tema:</span>
+                    <div id="categoryFilters" class="flex items-center gap-1.5 flex-wrap">
+                        <!-- Generado por JS -->
+                    </div>
+                </div>
+                <p class="text-xs text-textMuted font-medium font-mono" id="resultsCount">Mostrando 0 noticias</p>
+            </div>
+        </section>
+
+        <!-- Cuadrícula de Noticias -->
+        <section id="newsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            <!-- Tarjetas generadas por JS -->
+        </section>
+
+        <!-- Estado Vacío -->
+        <div id="emptyState" class="hidden text-center py-14 bg-bgCard border border-dashed border-borderCol rounded-lg mt-4">
+            <h3 class="font-serif text-xl font-bold text-textMain mb-1">No hay noticias que coincidan</h3>
+            <p class="text-sm text-textMuted mb-4">Intenta ajustar el nivel geográfico, la categoría o la búsqueda.</p>
+            <button id="resetFiltersBtn" class="px-4 py-2 bg-accent text-accentText rounded-md text-xs font-bold uppercase tracking-wider hover:opacity-90 transition">
+                Restablecer filtros
+            </button>
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- PÁGINA 2: BOLSA DE VALORES Y MERCADOS                                  -->
+    <!-- ===================================================================== -->
+    <main id="pageMarkets" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1 w-full">
+
+        <!-- Encabezado de Sección Financiera -->
+        <div class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-borderCol pb-4">
+            <div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-textMain">Bolsa de Valores y Mercados</h2>
+                <p class="text-xs sm:text-sm text-textMuted mt-1">Seguimiento de índices globales, metales preciosos, commodities, bonos, divisas y emisoras clave en México, EE. UU. y Shanghái (Referencia Diciembre 2026).</p>
+            </div>
+            <div class="text-[11px] font-mono text-textMuted bg-bgCard border border-borderCol px-3 py-1.5 rounded-md shrink-0">
+                Haz clic en cualquier activo para ver gráfica y análisis
+            </div>
+        </div>
+
+        <!-- Panel Superior de Macro-Indicadores (Índices, Metales, Commodities, Bonos y Divisas) -->
+        <section class="mb-8 space-y-5" aria-label="Macro-indicadores financieros">
+            <!-- Índices Principales -->
+            <div>
+                <h3 class="text-[11px] font-bold uppercase tracking-widest text-textMuted mb-2.5 flex items-center gap-2">
+                    <span class="w-2 h-2 bg-accent inline-block"></span>
+                    Índices Bursátiles Principales
+                </h3>
+                <div id="macroIndicesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
+            </div>
+
+            <!-- Metales Preciosos + Commodities y Energía + Bonos y Divisas -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <div>
+                    <h3 class="text-[11px] font-bold uppercase tracking-widest text-textMuted mb-2.5 flex items-center gap-2">
+                        <span class="w-2 h-2 bg-accent2 inline-block"></span>
+                        Metales Preciosos
+                    </h3>
+                    <div id="macroMetalsGrid" class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2.5"></div>
+                </div>
+                <div>
+                    <h3 class="text-[11px] font-bold uppercase tracking-widest text-textMuted mb-2.5 flex items-center gap-2">
+                        <span class="w-2 h-2 bg-accent2 inline-block"></span>
+                        Commodities y Energía
+                    </h3>
+                    <div id="macroCommoditiesGrid" class="grid grid-cols-2 gap-2.5"></div>
+                </div>
+                <div>
+                    <h3 class="text-[11px] font-bold uppercase tracking-widest text-textMuted mb-2.5 flex items-center gap-2">
+                        <span class="w-2 h-2 bg-accent2 inline-block"></span>
+                        Bonos y Divisas
+                    </h3>
+                    <div id="macroBondsGrid" class="grid grid-cols-2 gap-2.5"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PANEL INTERACTIVO: Gráfica Histórica + Análisis y Proyección — Gemini -->
+        <section id="detailPanel" class="mb-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <!-- Columna Izquierda: Gráfica Histórica (7 cols) -->
+            <div class="lg:col-span-7 bg-bgCard border border-borderCol rounded-lg p-5 shadow-xs flex flex-col">
+                <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span id="activeAssetExchange" class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-bgSub text-textMain rounded">BMV</span>
+                            <span id="activeAssetTicker" class="font-mono text-xs font-bold text-textMuted">IPC</span>
+                        </div>
+                        <h3 id="activeAssetName" class="font-serif text-xl sm:text-2xl font-bold text-textMain mt-1">S&P/BMV IPC</h3>
+                    </div>
+                    <div class="text-right">
+                        <div id="activeAssetPrice" class="font-mono text-2xl sm:text-3xl font-bold text-textMain">70,820.65</div>
+                        <div id="activeAssetChange" class="font-mono text-xs font-bold pos-color">+0.84% hoy</div>
+                    </div>
+                </div>
+
+                <!-- Botones de Temporalidad -->
+                <div class="flex items-center gap-1.5 mb-4" id="timeframeBtns" role="group" aria-label="Temporalidad de gráfica">
+                    <button data-tf="1M" class="tf-btn px-3 py-1 rounded text-xs font-mono font-bold border border-borderCol text-textMuted hover:text-textMain transition">1M</button>
+                    <button data-tf="3M" class="tf-btn px-3 py-1 rounded text-xs font-mono font-bold border border-borderCol text-textMuted hover:text-textMain transition">3M</button>
+                    <button data-tf="6M" class="tf-btn px-3 py-1 rounded text-xs font-mono font-bold border border-accent bg-accent text-accentText transition">6M</button>
+                    <button data-tf="1A" class="tf-btn px-3 py-1 rounded text-xs font-mono font-bold border border-borderCol text-textMuted hover:text-textMain transition">1A</button>
+                    <button data-tf="5A" class="tf-btn px-3 py-1 rounded text-xs font-mono font-bold border border-borderCol text-textMuted hover:text-textMain transition">5A</button>
+                </div>
+
+                <!-- Contenedor responsivo del Canvas Chart.js -->
+                <div class="relative w-full h-64 sm:h-72 flex-1">
+                    <canvas id="historyChart"></canvas>
+                </div>
+
+                <!-- Métricas Clave debajo de la gráfica -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-4 border-t border-borderCol text-xs">
+                    <div>
+                        <span class="block text-textMuted text-[10px] uppercase tracking-wider font-semibold">Máximo 52 sem.</span>
+                        <span id="metricHigh52" class="font-mono font-bold text-textMain text-sm">—</span>
+                    </div>
+                    <div>
+                        <span class="block text-textMuted text-[10px] uppercase tracking-wider font-semibold">Mínimo 52 sem.</span>
+                        <span id="metricLow52" class="font-mono font-bold text-textMain text-sm">—</span>
+                    </div>
+                    <div>
+                        <span class="block text-textMuted text-[10px] uppercase tracking-wider font-semibold">Capitalización</span>
+                        <span id="metricCap" class="font-mono font-bold text-textMain text-sm">—</span>
+                    </div>
+                    <div>
+                        <span class="block text-textMuted text-[10px] uppercase tracking-wider font-semibold">Volumen / P/E</span>
+                        <span id="metricVolPe" class="font-mono font-bold text-textMain text-sm">—</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Análisis y Proyección — Gemini (5 cols) -->
+            <div class="lg:col-span-5 bg-bgCard border border-borderCol rounded-lg p-5 shadow-xs border-t-4 border-t-accent2 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-start justify-between gap-2 mb-3">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-textMain flex items-center gap-2">
+                                <svg class="w-5 h-5 text-accent2 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+                                Análisis y Proyección — Gemini
+                            </h3>
+                            <p class="text-[11px] text-textMuted mt-0.5">Síntesis editorial basada en fundamentales, tendencia histórica y noticias recientes.</p>
+                        </div>
+                    </div>
+
+                    <!-- Etiqueta de Postura -->
+                    <div class="mb-4 flex items-center gap-2 flex-wrap">
+                        <span id="geminiBiasBadge" class="inline-flex items-center px-2.5 py-1 rounded text-[11px] font-bold uppercase tracking-wider bg-bgSub text-textMain border border-borderCol">
+                            Sesgo: Alcista moderado
+                        </span>
+                        <span id="geminiUpdatedTag" class="text-[10px] font-mono text-textMuted">Edición Dic 2026</span>
+                    </div>
+
+                    <!-- Cuerpo de Análisis Escalable -->
+                    <div id="geminiAnalysisContent" class="space-y-3.5 scaled-analysis text-textMain">
+                        <p id="geminiSummaryText"></p>
+                        <div class="bg-bgSub/70 border border-borderCol rounded-md p-3 space-y-2.5">
+                            <div>
+                                <h4 class="text-[10px] font-bold uppercase tracking-widest text-accent2 mb-1">Catalizadores clave</h4>
+                                <ul id="geminiCatalysts" class="list-disc list-inside text-xs space-y-1 text-textMain"></ul>
+                            </div>
+                            <div class="border-t border-borderCol pt-2">
+                                <h4 class="text-[10px] font-bold uppercase tracking-widest text-accent mb-1">Riesgos a vigilar</h4>
+                                <ul id="geminiRisks" class="list-disc list-inside text-xs space-y-1 text-textMain"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botón para refrescar análisis con Gemini API (con fallback local estructurado) -->
+                <div class="mt-5 pt-4 border-t border-borderCol">
+                    <button id="refreshGeminiBtn" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-accent text-accentText text-xs font-bold uppercase tracking-wider hover:opacity-90 transition cursor-pointer">
+                        <svg id="geminiSpinner" class="w-4 h-4 hidden animate-spin" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                        </svg>
+                        <span id="refreshGeminiLabel">Generar análisis actualizado con Gemini</span>
+                    </button>
+                    <p id="geminiStatusNote" class="text-[10px] text-textMuted text-center mt-2">
+                        Nota informativa: el análisis no constituye asesoría financiera personalizada.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Selector de Bolsa / Mercado con Pestañas Anchas -->
+        <section class="mb-4">
+            <div id="exchangeTabs" class="w-full grid grid-cols-2 sm:grid-cols-4 border-y-2 border-textMain bg-bgCard divide-y sm:divide-y-0 sm:divide-x divide-borderCol">
+                <button data-ex="Todas" class="ex-btn py-3 px-4 text-xs sm:text-sm font-bold uppercase tracking-wider bg-accent text-accentText transition">Todas las Bolsas</button>
+                <button data-ex="BMV" class="ex-btn py-3 px-4 text-xs sm:text-sm font-bold uppercase tracking-wider text-textMain hover:bg-bgSub transition">México (BMV)</button>
+                <button data-ex="US" class="ex-btn py-3 px-4 text-xs sm:text-sm font-bold uppercase tracking-wider text-textMain hover:bg-bgSub transition">EE. UU. (NYSE/NASDAQ)</button>
+                <button data-ex="SSE" class="ex-btn py-3 px-4 text-xs sm:text-sm font-bold uppercase tracking-wider text-textMain hover:bg-bgSub transition">Shanghái (SSE)</button>
+            </div>
+        </section>
+
+        <!-- Tabla Interactiva de Empresas Principales -->
+        <section class="bg-bgCard border border-borderCol rounded-lg overflow-hidden shadow-xs">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-borderCol bg-bgSub text-[11px] font-bold uppercase tracking-wider text-textMuted">
+                            <th class="py-3 px-4">Empresa / Ticker</th>
+                            <th class="py-3 px-3">Bolsa</th>
+                            <th class="py-3 px-3 text-right">Precio</th>
+                            <th class="py-3 px-3 text-right">Var. Día</th>
+                            <th class="py-3 px-3 hidden sm:table-cell text-center">Tendencia</th>
+                            <th class="py-3 px-3 hidden md:table-cell text-right">Cap. Mercado</th>
+                            <th class="py-3 px-4 hidden lg:table-cell">Sesgo Gemini</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stocksTableBody" class="divide-y divide-borderCol text-sm">
+                        <!-- Filas generadas por JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de Página -->
+    <footer class="border-t border-borderCol bg-bgCard/70 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-textMuted">
+            <div>
+                <span class="font-serif font-bold text-textMain text-sm">El Briefing Global</span>
+                <span class="mx-2">|</span>
+                <span>Edición Geopolítica y Mercados — Prototipo Interactivo</span>
+            </div>
+            <p class="text-center sm:text-right">
+                Datos de mercado de referencia (Diciembre 2026) con fines informativos y de demostración editorial.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Modal de Vista Previa Rápida (Noticias) -->
+    <div id="previewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="bg-bgCard border border-borderCol rounded-xl max-w-xl w-full shadow-2xl overflow-hidden">
+            <div class="p-5 sm:p-6">
+                <div class="flex items-start justify-between gap-4 mb-3">
+                    <div class="flex items-center gap-2 flex-wrap" id="modalBadges"></div>
+                    <button id="closeModalBtn" class="p-1.5 rounded-md hover:bg-bgSub text-textMuted transition" aria-label="Cerrar vista previa">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+                <h3 id="modalTitle" class="font-serif text-2xl font-bold text-textMain leading-snug mb-2"></h3>
+                <p class="text-xs text-textMuted mb-4 flex items-center gap-2">
+                    <span id="modalSource" class="font-bold text-accent2"></span>
+                    <span>•</span>
+                    <span id="modalTime"></span>
+                </p>
+                <div class="bg-bgSub/60 border border-borderCol rounded-lg p-4 mb-5 space-y-3">
+                    <div>
+                        <h4 class="text-[10px] font-bold uppercase tracking-widest text-accent mb-1">Qué pasó</h4>
+                        <p id="modalWhat" class="scaled-body text-textMain"></p>
+                    </div>
+                    <div class="border-t border-borderCol pt-3">
+                        <h4 class="text-[10px] font-bold uppercase tracking-widest text-accent2 mb-1">Por qué importa</h4>
+                        <p id="modalWhy" class="scaled-body text-textMain"></p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <button id="modalSaveBtn" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-md border border-borderCol text-xs font-bold hover:border-accent transition text-textMain">
+                        <span>Guardar nota</span>
+                    </button>
+                    <a id="modalExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-accent text-accentText text-xs font-bold hover:opacity-90 transition">
+                        <span>Leer fuente original</span>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                    </a>
+    <!-- Burbuja Flotante Interactiva: Pregúntale a la IA -->
+    <button id="openGeminiDrawerBtn" type="button" class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-accent2 text-white shadow-xl hover:opacity-95 hover:scale-105 active:scale-95 transition transform text-xs font-bold tracking-wide border border-white/20" aria-label="Abrir chat Pregúntale a la IA">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+        <span>Pregúntale a la IA</span>
+    </button>
+
+    <!-- Backdrop ligero solo en móvil -->
+    <div id="geminiDrawerBackdrop" class="fixed inset-0 z-40 hidden bg-black/30 backdrop-blur-[1px] sm:hidden" aria-hidden="true"></div>
+
+    <!-- Ventana Emergente Compacta tipo Chatbot: Pregúntale a la IA -->
+    <aside id="geminiDrawer" class="fixed bottom-20 right-4 sm:right-5 z-50 w-[calc(100vw-2rem)] sm:w-[370px] h-[540px] max-h-[calc(100vh-6.5rem)] bg-bgCard border border-borderCol rounded-2xl shadow-2xl transform translate-y-6 opacity-0 pointer-events-none transition-all duration-200 flex flex-col overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="geminiDrawerTitle">
+        <!-- Cabecera del Chatbot -->
+        <div class="p-3.5 border-b border-borderCol flex items-center justify-between gap-2 bg-bgSub/60">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-accent2 text-white flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+                </div>
+                <div>
+                    <h3 id="geminiDrawerTitle" class="font-serif text-base font-bold text-textMain leading-tight">Pregúntale a la IA</h3>
+                    <p class="text-[10px] text-textMuted">Chatbot geopolítico y financiero</p>
+                </div>
+            </div>
+            <button id="closeGeminiDrawerBtn" class="p-1.5 rounded-full hover:bg-bgSub text-textMuted transition" aria-label="Cerrar chat">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+
+        <!-- Selector de Contexto -->
+        <div class="p-3 border-b border-borderCol space-y-2 bg-bgCard">
+            <div>
+                <label for="aiContextMode" class="block text-[10px] font-bold uppercase tracking-widest text-textMuted mb-1">Contexto</label>
+                <select id="aiContextMode" class="w-full px-2.5 py-1.5 text-xs font-semibold bg-bgSub border border-borderCol rounded-lg text-textMain focus:outline-none focus:ring-2 focus:ring-accent2">
+                    <option value="filtered">Las notas filtradas actuales</option>
+                    <option value="single">Una nota específica</option>
+                    <option value="saved">Mis notas guardadas</option>
+                    <option value="topics">Por tema(s) de interés</option>
+                </select>
+            </div>
+
+            <!-- Sub-selector: Nota específica -->
+            <div id="aiSingleNoteWrap" class="hidden">
+                <select id="aiSingleNoteSelect" class="w-full px-2.5 py-1.5 text-xs bg-bgCard border border-borderCol rounded-lg text-textMain focus:outline-none focus:ring-2 focus:ring-accent2">
+                    <!-- Opciones generadas por JS -->
+                </select>
+            </div>
+
+            <!-- Sub-selector: Múltiples temas -->
+            <div id="aiTopicsWrap" class="hidden space-y-1">
+                <div class="grid grid-cols-2 gap-1 text-[11px]">
+                    <label class="flex items-center gap-1.5 bg-bgSub/60 px-2 py-1 rounded border border-borderCol cursor-pointer">
+                        <input type="checkbox" class="ai-topic-cb accent-accent2" value="Geopolítica" checked>
+                        <span>Geopolítica</span>
+                    </label>
+                    <label class="flex items-center gap-1.5 bg-bgSub/60 px-2 py-1 rounded border border-borderCol cursor-pointer">
+                        <input type="checkbox" class="ai-topic-cb accent-accent2" value="Economía y Bolsas" checked>
+                        <span>Economía y Bolsas</span>
+                    </label>
+                    <label class="flex items-center gap-1.5 bg-bgSub/60 px-2 py-1 rounded border border-borderCol cursor-pointer">
+                        <input type="checkbox" class="ai-topic-cb accent-accent2" value="Empresas">
+                        <span>Empresas</span>
+                    </label>
+                    <label class="flex items-center gap-1.5 bg-bgSub/60 px-2 py-1 rounded border border-borderCol cursor-pointer">
+                        <input type="checkbox" class="ai-topic-cb accent-accent2" value="Anuncios Oficiales">
+                        <span>Anuncios Oficiales</span>
+                    </label>
+                </div>
+            </div>
+
+            <p id="aiContextSummary" class="text-[10px] font-mono text-textMuted bg-bgSub/40 px-2 py-1 rounded border border-borderCol/70">
+                Contexto: 0 nota(s) seleccionada(s)
+            </p>
+        </div>
+
+        <!-- Área de Conversación -->
+        <div id="aiChatMessages" class="flex-1 overflow-y-auto p-3 space-y-2.5 text-xs leading-relaxed">
+            <div class="bg-bgSub/70 border border-borderCol rounded-xl p-2.5 text-textMain">
+                <p class="font-bold text-accent2 mb-0.5">¡Hola! ¿Qué quieres analizar?</p>
+                <p class="text-textMuted text-[11px]">Elige el contexto arriba y pregúntame sobre resúmenes, impacto económico o proyecciones.</p>
+            </div>
+        </div>
+
+        <!-- Atajos rápidos + Entrada de texto -->
+        <div class="p-3 border-t border-borderCol bg-bgCard space-y-2">
+            <div class="flex flex-wrap gap-1" id="aiQuickChips">
+                <button type="button" data-prompt="Dame un resumen ejecutivo concreto con los 3 puntos clave." class="ai-chip px-2 py-1 rounded-full text-[10px] font-semibold bg-bgSub hover:bg-accent2 hover:text-white text-textMain border border-borderCol transition">Resumen ejecutivo</button>
+                <button type="button" data-prompt="¿Qué impacto directo tiene esto en México y en mi estado seleccionado?" class="ai-chip px-2 py-1 rounded-full text-[10px] font-semibold bg-bgSub hover:bg-accent2 hover:text-white text-textMain border border-borderCol transition">Impacto local</button>
+                <button type="button" data-prompt="Proyección a 3–6 meses basada en estas noticias." class="ai-chip px-2 py-1 rounded-full text-[10px] font-semibold bg-bgSub hover:bg-accent2 hover:text-white text-textMain border border-borderCol transition">Proyección 3–6m</button>
+                <button type="button" data-prompt="Principales riesgos y oportunidades para empresas e inversionistas." class="ai-chip px-2 py-1 rounded-full text-[10px] font-semibold bg-bgSub hover:bg-accent2 hover:text-white text-textMain border border-borderCol transition">Riesgos</button>
+            </div>
+            <form id="aiChatForm" class="flex items-center gap-1.5">
+                <input id="aiQuestionInput" type="text" placeholder="Escribe tu pregunta..." class="flex-1 px-3 py-2 text-xs bg-bgSub border border-borderCol rounded-full text-textMain focus:outline-none focus:ring-2 focus:ring-accent2 placeholder:text-textMuted">
+                <button id="aiSendBtn" type="submit" class="px-3.5 py-2 rounded-full bg-accent2 text-white text-xs font-bold hover:opacity-90 transition shrink-0">
+                    Enviar
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <script>
+        // =========================================================================
+        // 1. DATOS DE EDICIONES Y NOTICIAS
+        // =========================================================================
+        const STATE_NEWS_BY_STATE = {
+            "Veracruz": [
+                {
+                    id: "st-ver-1", level: "Estatal", category: "Anuncios Oficiales",
+                    title: "Gaceta Oficial de Veracruz difunde prioridades de obra pública y agua potable para 2027",
+                    summary: "El documento establece el calendario de ejecución para movilidad, rehabilitación carretera e infraestructura hídrica estatal.",
+                    what: "Se formalizaron los lineamientos de contratación y transparencia presupuestal para el ejercicio 2027.",
+                    why: "Orienta la planeación de proveedores locales, constructoras y municipios de la entidad.",
+                    source: "Gaceta Oficial de Veracruz", time: "07:00 hrs", url: "https://www.editoraveracruz.gob.mx/"
+                },
+                {
+                    id: "st-ver-2", level: "Estatal", category: "Geopolítica",
+                    title: "Puerto de Veracruz registra eficiencia histórica en carga automotriz y contenedores",
+                    summary: "Agentes aduanales y operadores logísticos destacan mejoras en tiempos de despacho e interconexión ferroviaria hacia el centro del país.",
+                    what: "El cierre anual confirma mayor capacidad operativa para exportaciones hacia la costa este de EE. UU. y Europa.",
+                    why: "Consolida a Veracruz como eje comercial estratégico en el Golfo de México.",
+                    source: "Imagen de Veracruz", time: "08:15 hrs", url: "https://imagendeveracruz.mx/"
+                },
+                {
+                    id: "st-ver-3", level: "Estatal", category: "Economía y Bolsas",
+                    title: "Sector empresarial de Veracruz proyecta estabilidad en empleo formal durante el primer trimestre",
+                    summary: "Cámaras comerciales y turísticas anticipan continuidad en contrataciones tras una temporada decembrina con alta ocupación hotelera.",
+                    what: "El comercio organizado reportó crecimiento real en ventas frente al mismo periodo del año anterior.",
+                    why: "Sostiene la liquidez local en Xalapa, Veracruz-Boca del Río, Córdoba y Coatzacoalcos.",
+                    source: "Al Calor Político", time: "09:20 hrs", url: "https://www.alcalorpolitico.com/"
+                }
+            ],
+            "Ciudad de México": [
+                {
+                    id: "st-cdmx-1", level: "Estatal", category: "Anuncios Oficiales",
+                    title: "Gobierno de la CDMX publica calendario de inversión en movilidad eléctrica y agua para 2027",
+                    summary: "El paquete incluye renovación de líneas de transporte masivo y mantenimiento de red primaria hidráulica.",
+                    what: "Se detallaron montos de licitación pública en la Gaceta Oficial de la capital.",
+                    why: "Impacta la competitividad urbana, el sector construcción y los tiempos de traslado laboral.",
+                    source: "Gaceta Oficial CDMX", time: "07:10 hrs", url: "https://data.consejeria.cdmx.gob.mx/"
+                },
+                {
+                    id: "st-cdmx-2", level: "Estatal", category: "Empresas",
+                    title: "Oficinas corporativas en Reforma y Santa Fe cierran 2026 con mayor tasa de ocupación",
+                    summary: "Firmas tecnológicas y financieras consolidaron modelos híbridos con demanda de espacios certificados.",
+                    what: "La absorción neta superó las previsiones de inicio de año en el mercado inmobiliario capitalino.",
+                    why: "Mejora perspectivas de fibras inmobiliarias (FIBRAs) cotizadas en la BMV.",
+                    source: "El Financiero", time: "08:30 hrs", url: "https://www.elfinanciero.com.mx/"
+                }
+            ],
+            "Nuevo León": [
+                {
+                    id: "st-nl-1", level: "Estatal", category: "Empresas",
+                    title: "Parques industriales de Nuevo León rozan plena ocupación por expansión manufacturera",
+                    summary: "Proveedores de electromovilidad y electrónica avanzada mantienen reservas de naves para 2027.",
+                    what: "Desarrolladores industriales reportan rentas firmes en Apodaca, Santa Catarina y Salinas Victoria.",
+                    why: "Refuerza a la entidad como epicentro del nearshoring industrial en Norteamérica.",
+                    source: "El Norte / Reforma", time: "07:40 hrs", url: "https://www.elnorte.com/"
+                },
+                {
+                    id: "st-nl-2", level: "Estatal", category: "Anuncios Oficiales",
+                    title: "Nuevo León actualiza metas de infraestructura energética e hídrica para corredores industriales",
+                    summary: "Autoridades estatales coordinan obras con empresas para garantizar suministro eléctrico y agua tratada.",
+                    what: "Se publicaron avances técnicos de subestaciones y acueductos estratégicos.",
+                    why: "Factor decisivo para concretar nuevas inversiones extranjeras directas en 2027.",
+                    source: "Periódico Oficial NL", time: "09:05 hrs", url: "https://www.nl.gob.mx/"
+                }
+            ],
+            "Jalisco": [
+                {
+                    id: "st-jal-1", level: "Estatal", category: "Empresas",
+                    title: "Clúster tecnológico de Guadalajara proyecta mayor exportación de software y diseño de chips",
+                    summary: "Empresas globales de ingeniería amplían centros de desarrollo en la zona metropolitana.",
+                    what: "El ecosistema local reportó crecimiento en contratación de talento especializado en IA y nube.",
+                    why: "Posiciona a Jalisco como el principal polo de servicios tecnológicos de alto valor en México.",
+                    source: "El Informador", time: "08:00 hrs", url: "https://www.informador.mx/"
+                },
+                {
+                    id: "st-jal-2", level: "Estatal", category: "Economía y Bolsas",
+                    title: "Sector agroexportador de Jalisco cierra el año con demanda firme en EE. UU. y Asia",
+                    summary: "Destilados, berries y aguacate sostienen ingresos en divisas para la economía estatal.",
+                    what: "Asociaciones productivas publicaron balance preliminar de exportaciones decembrinas.",
+                    why: "Amortigua variaciones en costos logísticos y fortalece el empleo regional.",
+                    source: "El Economista", time: "09:15 hrs", url: "https://www.eleconomista.com.mx/"
+                }
+            ],
+            "Puebla": [
+                {
+                    id: "st-pue-1", level: "Estatal", category: "Empresas",
+                    title: "Cadena automotriz de Puebla ajusta líneas hacia modelos híbridos para exportación 2027",
+                    summary: "Armadoras y proveedores Tier-1 confirman inversiones en automatización y proveeduría local.",
+                    what: "Las plantas reportaron cierres de turno estables y calendario de producción para enero.",
+                    why: "Impulsa las exportaciones manufactureras del centro del país.",
+                    source: "El Sol de Puebla", time: "08:10 hrs", url: "https://www.elsoldepuebla.com.mx/"
+                }
+            ],
+            "Yucatán": [
+                {
+                    id: "st-yuc-1", level: "Estatal", category: "Geopolítica",
+                    title: "Puerto de Progreso acelera planeación logística para conectar con la costa este de EE. UU.",
+                    summary: "Autoridades y empresarios revisan obras de modernización portuaria y parques logísticos.",
+                    what: "Se actualizaron los acuerdos de coordinación portuaria para el próximo ejercicio.",
+                    why: "Amplía la vocación exportadora de la península de Yucatán.",
+                    source: "Diario de Yucatán", time: "08:25 hrs", url: "https://www.yucatan.com.mx/"
+                }
+            ],
+            "Guanajuato": [
+                {
+                    id: "st-gto-1", level: "Estatal", category: "Economía y Bolsas",
+                    title: "Corredor industrial del Bajío reporta crecimiento en exportaciones de autopartes",
+                    summary: "La demanda norteamericana sostiene la operación de parques en León, Silao, Irapuato y Celaya.",
+                    what: "Cámaras industriales publicaron cifras preliminares de cierre de año.",
+                    why: "Consolidación del empleo formal en la región centro-occidente.",
+                    source: "AM León", time: "07:55 hrs", url: "https://www.am.com.mx/"
+                }
+            ],
+            "Baja California": [
+                {
+                    id: "st-bc-1", level: "Estatal", category: "Geopolítica",
+                    title: "Tijuana y Mexicali refuerzan coordinación aduanal para agilizar cruces comerciales",
+                    summary: "La industria médica y aeroespacial prioriza tiempos de despacho predecibles hacia California.",
+                    what: "Se evalúan horarios ampliados y carriles tecnológicos de inspección comercial.",
+                    why: "Reduce costos de inventario en una de las fronteras más activas del mundo.",
+                    source: "El Imparcial", time: "08:45 hrs", url: "https://www.elimparcial.com/"
+                }
+            ]
+        };
+
+        const EDITIONS = {
+            today: {
+                dateLabel: "Viernes, 25 de diciembre de 2026",
+                briefSubtitle: "Edición de hoy • 3 claves ejecutivas",
+                briefs: [
+                    { tag: "Global", text: "El Oro consolida zona récord en $3,631.10/oz y la Plata supera los $42.50/oz ante demanda institucional de cobertura rumbo a 2027." },
+                    { tag: "México", text: "El S&P/BMV IPC cierra en máximos de referencia (70,820.65 pts) impulsado por consumo, minería y bancos, con USD/MXN en 19.85." },
+                    { tag: "Estatal", text: "Prioridades de inversión logística, infraestructura y empleo formal marcan la agenda estatal rumbo al arranque de 2027." }
+                ],
+                news: [
+                    {
+                        id: "t-1", level: "Internacional", category: "Economía y Bolsas",
+                        title: "Oro marca máximo histórico en $3,631/oz y Plata escala a $42.55/oz al cierre de 2026",
+                        summary: "Bancos centrales y fondos soberanos mantienen compras netas de metales preciosos mientras los mercados descuentan tasas reales más moderadas en 2027.",
+                        what: "El oro al contado cerró la sesión en $3,631.10/oz (+1.12%) y la plata en $42.55/oz (+1.85%), dejando el ratio Oro/Plata en 85.3.",
+                        why: "Refleja un reposicionamiento global hacia activos de reserva y eleva los márgenes de mineras cotizadas como Grupo México.",
+                        source: "Reuters", time: "07:15 hrs", url: "https://www.reuters.com/"
+                    },
+                    {
+                        id: "t-2", level: "Internacional", category: "Geopolítica",
+                        title: "EE. UU. y Asia amplían mesas técnicas sobre cadenas de suministro de semiconductores y energía",
+                        summary: "Las delegaciones comerciales buscan certidumbre para el suministro de chips avanzados y componentes de baterías durante el primer semestre de 2027.",
+                        what: "El índice Shanghai Composite reaccionó con estabilidad en 3,629.10 puntos mientras el NASDAQ sostuvo liderazgo tecnológico.",
+                        why: "Define la hoja de ruta de inversión en manufactura y el atractivo del nearshoring para América del Norte.",
+                        source: "Financial Times", time: "06:40 hrs", url: "https://www.ft.com/"
+                    },
+                    {
+                        id: "t-3", level: "Internacional", category: "Empresas",
+                        title: "Nvidia y gigantes de infraestructura de IA elevan proyecciones de gasto en centros de datos",
+                        summary: "La demanda corporativa por cómputo acelerado y redes ópticas mantiene ritmos de expansión de doble dígito para el próximo ejercicio.",
+                        what: "Los reportes de cierre de trimestre confirman carteras de pedidos sólidas en EE. UU., Europa y Asia.",
+                        why: "Es el principal motor de valuación del S&P 500 y del NASDAQ rumbo al arranque de 2027.",
+                        source: "Bloomberg Línea", time: "08:05 hrs", url: "https://www.bloomberglinea.com/"
+                    },
+                    {
+                        id: "t-4", level: "México", category: "Anuncios Oficiales",
+                        title: "DOF publica reglas actualizadas de estímulos fiscales para polos industriales en 2027",
+                        summary: "Hacienda detalló incentivos de deducción inmediata para nuevas inversiones en manufactura avanzada, logística y generación eléctrica limpia.",
+                        what: "Las disposiciones entran en vigor el 1 de enero de 2027 para empresas nacionales y extranjeras en corredores estratégicos.",
+                        why: "Acelera decisiones de capital y fortalece la competitividad fiscal de México frente a otros destinos de inversión.",
+                        source: "DOF", time: "06:00 hrs", url: "https://www.dof.gob.mx/"
+                    },
+                    {
+                        id: "t-5", level: "México", category: "Economía y Bolsas",
+                        title: "S&P/BMV IPC consolida nivel de 70,820 puntos con peso mexicano firme en 19.85 por dólar",
+                        summary: "El mercado accionario local cierra el año con balance positivo gracias a resultados resilientes de emisoras bancarias, mineras y de consumo.",
+                        what: "Banxico destacó la liquidez ordenada del mercado cambiario y la convergencia gradual de la inflación subyacente.",
+                        why: "Mejora la percepción de riesgo país y el rendimiento de los fondos de pensión e inversionistas locales.",
+                        source: "El Economista", time: "08:30 hrs", url: "https://www.eleconomista.com.mx/"
+                    },
+                    {
+                        id: "t-6", level: "México", category: "Empresas",
+                        title: "FEMSA, Walmart de México y Banorte encabezan flujo operativo en la Bolsa Mexicana",
+                        summary: "Analistas destacan la fortaleza de márgenes en retail y crédito al consumo como pilares defensivos para el arranque de 2027.",
+                        what: "Las tres emisoras concentraron una parte relevante del volumen negociado en la jornada bursátil.",
+                        why: "Funcionan como termómetro directo del consumo interno y la salud del sistema financiero mexicano.",
+                        source: "El Financiero", time: "09:00 hrs", url: "https://www.elfinanciero.com.mx/"
+                    },
+                    {
+                        id: "t-10", level: "Regional", category: "Empresas",
+                        title: "Polos de Desarrollo del Corredor Interoceánico avanzan en licitaciones industriales",
+                        summary: "Empresas de logística, agroindustria y energía evalúan esquemas de instalación entre Coatzacoalcos y Salina Cruz.",
+                        what: "Se actualizaron los calendarios técnicos de entrega de servicios básicos y conectividad multimodal.",
+                        why: "Representa el principal catalizador regional de empleo calificado y plusvalía industrial.",
+                        source: "El Dictamen", time: "07:45 hrs", url: "https://www.eldictamen.mx/"
+                    },
+                    {
+                        id: "t-11", level: "Regional", category: "Anuncios Oficiales",
+                        title: "Operativo preventivo en el Golfo ante ingreso de sistema frontal de fin de año",
+                        summary: "Autoridades portuarias y protección civil mantienen monitoreo sobre navegación menor y vialidades de la zona centro y costa.",
+                        what: "Se emitieron avisos preventivos para embarcaciones y logística carretera en el corredor del Golfo.",
+                        why: "Cierres temporales de puerto pueden ajustar itinerarios de carga en la región.",
+                        source: "Diario de Xalapa", time: "08:50 hrs", url: "https://www.diariodexalapa.com.mx/"
+                    },
+                    {
+                        id: "t-12", level: "Regional", category: "Economía y Bolsas",
+                        title: "Productores de café y cítricos reportan cierre favorable en precios de exportación",
+                        summary: "La demanda internacional ha sostenido los márgenes agrícolas pese a variaciones en costos logísticos y fertilizantes.",
+                        what: "Asociaciones regionales compartieron el balance preliminar de la cosecha de fin de año.",
+                        why: "Inyecta divisas directamente a las economías rurales de la zona montañosa.",
+                        source: "El Economista", time: "09:40 hrs", url: "https://www.eleconomista.com.mx/"
+                    }
+                ]
+            },
+            yesterday: {
+                dateLabel: "Jueves, 24 de diciembre de 2026",
+                briefSubtitle: "Edición histórica de ayer • 3 claves",
+                briefs: [
+                    { tag: "Global", text: "Sesión abreviada en Wall Street cierra en verde con liderazgo de semiconductores y software." },
+                    { tag: "México", text: "Inflación quincenal muestra moderación en mercancías alimenticias y servicios turísticos." },
+                    { tag: "Regional", text: "Repunte de ocupación y flujo comercial en el corredor Veracruz-Boca del Río." }
+                ],
+                news: [
+                    {
+                        id: "y-1", level: "Internacional", category: "Economía y Bolsas",
+                        title: "S&P 500 y NASDAQ cierran jornada previa a Navidad con ganancias moderadas",
+                        summary: "El bajo volumen típico de la fecha no impidió compras selectivas en emisoras tecnológicas de gran capitalización.",
+                        what: "Los índices estadounidenses hilaron su tercera sesión al alza de la semana.",
+                        why: "Consolida un cierre de año positivo para fondos globales.",
+                        source: "Reuters", time: "12:10 hrs", url: "https://www.reuters.com/"
+                    },
+                    {
+                        id: "y-2", level: "México", category: "Anuncios Oficiales",
+                        title: "INEGI reporta moderación en el componente no subyacente de la inflación quincenal",
+                        summary: "Energéticos y algunos agropecuarios mostraron estabilidad frente al cierre del mes previo.",
+                        what: "Se divulgó el índice correspondiente a la primera quincena de diciembre.",
+                        why: "Insumo clave para las proyecciones de tasas de Banxico en 2027.",
+                        source: "El Economista", time: "06:30 hrs", url: "https://www.eleconomista.com.mx/"
+                    },
+                    {
+                        id: "y-4", level: "Regional", category: "Geopolítica",
+                        title: "Estados del Golfo acuerdan agenda conjunta de logística energética para 2027",
+                        summary: "Se prevén mesas trimestrales para agilizar trámites portuarios y seguridad carretera.",
+                        what: "Secretarías de desarrollo económico firmaron minuta técnica virtual.",
+                        why: "Eleva la competitividad regional para nuevas inversiones.",
+                        source: "Al Calor Político", time: "11:00 hrs", url: "https://www.alcalorpolitico.com/"
+                    }
+                ]
+            }
+        };
+
+        // =========================================================================
+        const LEVEL_KEYS = ["Todas", "Internacional", "México", "Estatal", "Regional"];
+        const CATEGORIES = ["Todos los temas", "Geopolítica", "Economía y Bolsas", "Empresas", "Anuncios Oficiales"];
+
+        // Datos de Macro-Indicadores y Bolsas (Referencia Diciembre 2026)
+        const MARKET_ASSETS = {
+            SPX: {
+                ticker: "SPX", name: "S&P 500", exchange: "US", price: 6120.45, changePct: 0.42, currency: "", unit: "",
+                high52: "6,185.00", low52: "5,210.30", cap: "—", volPe: "21.8x P/E",
+                spark: [5980, 6010, 5995, 6040, 6075, 6090, 6120.45],
+                bias: "Alcista moderado",
+                analysis: "El S&P 500 cierra 2026 en zona de máximos impulsado por utilidades sólidas en tecnología, IA y servicios financieros, con expectativas de tasas estables en 2027.",
+                catalysts: ["Gasto corporativo sostenido en infraestructura de IA", "Crecimiento resiliente del consumo en EE. UU."],
+                risks: ["Valuaciones exigentes en megacaps tecnológicas", "Posibles presiones inflacionarias por tarifas"]
+            },
+            IXIC: {
+                ticker: "IXIC", name: "NASDAQ Composite", exchange: "US", price: 20185.30, changePct: 0.65, currency: "", unit: "",
+                high52: "20,410.00", low52: "16,890.00", cap: "—", volPe: "29.4x P/E",
+                spark: [19650, 19780, 19720, 19910, 20020, 20110, 20185.30],
+                bias: "Alcista moderado",
+                analysis: "El sector tecnológico mantiene liderazgo con carteras de pedidos fuertes en semiconductores, nube y software empresarial.",
+                catalysts: ["Adopción acelerada de agentes de IA en empresas", "Expansión de márgenes en software SaaS"],
+                risks: ["Sensibilidad ante repuntes en el bono del Tesoro a 10 años", "Regulación antimonopolio en EE. UU. y Europa"]
+            },
+            IPC: {
+                ticker: "IPC", name: "S&P/BMV IPC", exchange: "BMV", price: 70820.65, changePct: 0.84, currency: "", unit: "",
+                high52: "71,240.00", low52: "56,430.00", cap: "—", volPe: "13.2x P/E",
+                spark: [68900, 69250, 69100, 69800, 70200, 70540, 70820.65],
+                bias: "Alcista moderado",
+                analysis: "El índice mexicano cierra 2026 en niveles récord apoyado por bancos, minería (impulsada por oro y plata) y emisoras de consumo defensivo.",
+                catalysts: ["Flujos de inversión por nearshoring y polos industriales", "Altos precios de metales preciosos e industriales"],
+                risks: ["Volatilidad en el tipo de cambio USD/MXN", "Incertidumbre en revisiones comerciales regionales"]
+            },
+            DJI: {
+                ticker: "DJI", name: "Dow Jones", exchange: "US", price: 44120.80, changePct: 0.18, currency: "", unit: "",
+                high52: "44,680.00", low52: "38,540.00", cap: "—", volPe: "19.5x P/E",
+                spark: [43700, 43820, 43910, 43880, 44010, 44060, 44120.80],
+                bias: "Neutral",
+                analysis: "Comportamiento estable en industriales y salud, funcionando como contrapeso defensivo dentro del mercado estadounidense.",
+                catalysts: ["Dividendos atractivos en empresas blue-chip", "Recuperación gradual de la manufactura tradicional"],
+                risks: ["Costos laborales y de energía", "Desaceleración en pedidos industriales"]
+            },
+            SSE: {
+                ticker: "000001.SS", name: "Shanghai Composite", exchange: "SSE", price: 3629.10, changePct: 0.31, currency: "", unit: "",
+                high52: "3,710.00", low52: "2,980.00", cap: "—", volPe: "12.1x P/E",
+                spark: [3540, 3565, 3550, 3580, 3605, 3618, 3629.10],
+                bias: "Neutral",
+                analysis: "La bolsa de Shanghái muestra estabilización gradual respaldada por estímulos fiscales selectivos y mayor demanda en manufactura avanzada.",
+                catalysts: ["Medidas de apoyo al consumo interno y tecnología", "Exportaciones firmes en energía solar y vehículos eléctricos"],
+                risks: ["Ajuste prolongado en el sector inmobiliario", "Tensiones comerciales con Occidente"]
+            },
+            XAU: {
+                ticker: "XAU/USD", name: "Oro (Spot)", exchange: "COMMODITIES", price: 3631.10, changePct: 1.12, currency: "$", unit: "/oz",
+                high52: "$3,645.00", low52: "$2,680.00", cap: "Refugio", volPe: "Alta",
+                spark: [3510, 3545, 3560, 3578, 3592, 3610, 3631.10],
+                bias: "Alcista moderado",
+                analysis: "El oro marca máximos históricos impulsado por compras sostenidas de bancos centrales y búsqueda de cobertura geopolítica rumbo a 2027.",
+                catalysts: ["Acumulación estratégica de reservas en bancos centrales", "Tasas reales más moderadas a nivel global"],
+                risks: ["Toma de utilidades tras rally extendido", "Fortalecimiento inesperado del dólar"]
+            },
+            XAG: {
+                ticker: "XAG/USD", name: "Plata (Spot)", exchange: "COMMODITIES", price: 42.55, changePct: 1.85, currency: "$", unit: "/oz",
+                high52: "$43.10", low52: "$29.40", cap: "Metal", volPe: "Alta",
+                spark: [39.8, 40.3, 40.9, 41.2, 41.7, 42.1, 42.55],
+                bias: "Alcista moderado",
+                analysis: "La plata supera los $42.50/oz combinando demanda de refugio monetario con fuerte uso industrial en paneles solares y electrónica.",
+                catalysts: ["Déficit estructural de oferta minera", "Crecimiento en capacidad solar global"],
+                risks: ["Mayor volatilidad que el oro", "Menor demanda industrial si se enfría manufactura"]
+            },
+            XAU_XAG: {
+                ticker: "AU/AG", name: "Ratio Oro / Plata", exchange: "RATIO", price: 85.34, changePct: -0.71, currency: "", unit: "x",
+                high52: "92.10x", low52: "78.40x", cap: "—", volPe: "Ratio",
+                spark: [88.2, 87.6, 87.1, 86.8, 86.2, 85.7, 85.34],
+                bias: "Neutral",
+                analysis: "El ratio desciende hacia 85.3x, reflejando que la plata ha tenido un desempeño relativamente más fuerte que el oro en el cierre de año.",
+                catalysts: ["Rotación táctica hacia plata por valor relativo"],
+                risks: ["Aversión al riesgo súbita suele favorecer al oro sobre la plata"]
+            },
+            WTI: {
+                ticker: "WTI", name: "Petróleo WTI", exchange: "ENERGÍA", price: 72.40, changePct: -0.35, currency: "$", unit: "/bbl",
+                high52: "$84.20", low52: "$65.80", cap: "—", volPe: "Alta",
+                spark: [74.1, 73.8, 73.2, 72.9, 73.0, 72.6, 72.40],
+                bias: "Neutral",
+                analysis: "El crudo se mantiene en rango acotado equilibrando disciplina de oferta de la OPEP+ frente a una demanda global moderada.",
+                catalysts: ["Riesgos geopolíticos en rutas energéticas"],
+                risks: ["Mayor producción en EE. UU. y América"]
+            },
+            MME: {
+                ticker: "MME", name: "Mezcla Mexicana", exchange: "ENERGÍA", price: 66.85, changePct: -0.28, currency: "$", unit: "/bbl",
+                high52: "$77.90", low52: "$60.40", cap: "—", volPe: "Media",
+                spark: [68.2, 67.9, 67.5, 67.2, 67.1, 67.0, 66.85],
+                bias: "Neutral",
+                analysis: "La mezcla mexicana acompaña la estabilidad del WTI, manteniéndose cerca de los supuestos fiscales de ingresos petroleros.",
+                catalysts: ["Estabilidad del spread frente al WTI"],
+                risks: ["Caída en precios internacionales de refinación"]
+            },
+            HG: {
+                ticker: "HG", name: "Cobre", exchange: "METALES", price: 4.38, changePct: 0.92, currency: "$", unit: "/lb",
+                high52: "$4.85", low52: "$3.82", cap: "—", volPe: "Alta",
+                spark: [4.21, 4.25, 4.28, 4.30, 4.33, 4.35, 4.38],
+                bias: "Alcista moderado",
+                analysis: "Demanda estructural por redes eléctricas, centros de datos y electromovilidad sostiene el precio del cobre.",
+                catalysts: ["Inversión en transición energética e IA"],
+                risks: ["Desaceleración inmobiliaria en China"]
+            },
+            NG: {
+                ticker: "NG", name: "Gas Natural", exchange: "ENERGÍA", price: 3.12, changePct: 1.45, currency: "$", unit: "/MMBtu",
+                high52: "$3.65", low52: "$1.95", cap: "—", volPe: "Alta",
+                spark: [2.85, 2.92, 2.98, 3.01, 3.05, 3.08, 3.12],
+                bias: "Neutral",
+                analysis: "Repunte estacional por temperaturas invernales en el hemisferio norte y exportaciones firmes de GNL.",
+                catalysts: ["Frentes fríos en EE. UU. y Europa"],
+                risks: ["Inventarios elevados en almacenamiento"]
+            },
+            US10Y: {
+                ticker: "US10Y", name: "Bono EE. UU. 10A", exchange: "BONOS", price: 4.18, changePct: -0.48, currency: "", unit: "%",
+                high52: "4.75%", low52: "3.62%", cap: "—", volPe: "—",
+                spark: [4.32, 4.29, 4.26, 4.24, 4.21, 4.20, 4.18],
+                bias: "Neutral",
+                analysis: "El rendimiento del Tesoro a 10 años modera presiones, dando respiro a acciones de crecimiento y metales preciosos.",
+                catalysts: ["Inflación contenida en EE. UU."],
+                risks: ["Déficit fiscal elevado en EE. UU."]
+            },
+            MX10Y: {
+                ticker: "MX10Y", name: "Bono México 10A", exchange: "BONOS", price: 9.42, changePct: -0.21, currency: "", unit: "%",
+                high52: "10.35%", low52: "8.90%", cap: "—", volPe: "—",
+                spark: [9.62, 9.58, 9.54, 9.51, 9.48, 9.45, 9.42],
+                bias: "Neutral",
+                analysis: "El bono soberano mexicano ofrece un diferencial atractivo frente a EE. UU., sosteniendo el interés extranjero en deuda local.",
+                catalysts: ["Convergencia gradual de la inflación en México"],
+                risks: ["Prima de riesgo por cambios regulatorios"]
+            },
+            USDMXN: {
+                ticker: "USD/MXN", name: "Dólar / Peso MXN", exchange: "FX", price: 19.85, changePct: -0.15, currency: "$", unit: "",
+                high52: "$20.82", low52: "$17.90", cap: "—", volPe: "Alta",
+                spark: [20.12, 20.05, 19.98, 19.95, 19.91, 19.88, 19.85],
+                bias: "Neutral",
+                analysis: "El peso mexicano se mantiene firme debajo de 20.00 por dólar gracias al diferencial de tasas y flujo constante de remesas y exportaciones.",
+                catalysts: ["Carry trade favorable con tasa de Banxico"],
+                risks: ["Episodios de aversión al riesgo global"]
+            },
+            EURUSD: {
+                ticker: "EUR/USD", name: "Euro / Dólar", exchange: "FX", price: 1.0845, changePct: 0.12, currency: "", unit: "",
+                high52: "1.1210", low52: "1.0380", cap: "—", volPe: "Alta",
+                spark: [1.078, 1.079, 1.081, 1.080, 1.082, 1.083, 1.0845],
+                bias: "Neutral",
+                analysis: "Paridad estable en rango lateral mientras los mercados comparan el ritmo de crecimiento entre la Eurozona y EE. UU.",
+                catalysts: ["Estabilización del sector servicios en Europa"],
+                risks: ["Crecimiento débil en manufactura alemana"]
+            }
+        };
+
+        const STOCKS_DATA = [
+            {
+                ticker: "WALMEX.MX", name: "Walmart de México", exchange: "BMV", price: 64.20, changePct: 0.94, currency: "$", cap: "$1.12B MXN", high52: "$69.80", low52: "$53.40", volPe: "20.4x P/E",
+                spark: [61.5, 62.1, 62.8, 63.0, 63.5, 63.9, 64.2], bias: "Alcista moderado",
+                analysis: "Liderazgo sólido en autoservicio y expansión logística con crecimiento estable en ventas mismas tiendas.",
+                catalysts: ["Temporada decembrina fuerte", "Expansión de comercio electrónico y omnicanal"],
+                risks: ["Presiones en costos laborales", "Mayor competencia en formato descuento"]
+            },
+            {
+                ticker: "GMEXICOB.MX", name: "Grupo México", exchange: "BMV", price: 128.50, changePct: 1.62, currency: "$", cap: "$1.00B MXN", high52: "$132.00", low52: "$91.20", volPe: "14.8x P/E",
+                spark: [122.0, 123.5, 124.8, 125.9, 126.8, 127.4, 128.5], bias: "Alcista moderado",
+                analysis: "Directamente beneficiada por el repunte del cobre y los metales preciosos, manteniendo fuerte generación de flujo de efectivo.",
+                catalysts: ["Cobre firme arriba de $4.35/lb", "Dividendo atractivo en efectivo"],
+                risks: ["Volatilidad en materias primas", "Riesgos regulatorios mineros"]
+            },
+            {
+                ticker: "GFNORTEO.MX", name: "Banorte", exchange: "BMV", price: 162.80, changePct: 0.55, currency: "$", cap: "$468B MXN", high52: "$174.50", low52: "$138.00", volPe: "8.2x P/E",
+                spark: [158.0, 159.2, 160.1, 160.8, 161.5, 162.1, 162.8], bias: "Alcista moderado",
+                analysis: "Sólida capitalización y calidad de cartera en crédito al consumo y empresarial en México.",
+                catalysts: ["Crecimiento de crédito vinculado a nearshoring", "Márgenes financieros resilientes"],
+                risks: ["Menor margen neto ante recortes de tasa"]
+            },
+            {
+                ticker: "FEMSAUBD.MX", name: "FEMSA", exchange: "BMV", price: 214.30, changePct: -0.24, currency: "$", cap: "$765B MXN", high52: "$229.00", low52: "$185.00", volPe: "18.1x P/E",
+                spark: [216.0, 215.5, 215.8, 214.9, 214.6, 214.8, 214.3], bias: "Neutral",
+                analysis: "Estabilidad operativa en tiendas de conveniencia (OXXO) y expansión disciplinada en Europa y EE. UU.",
+                catalysts: ["Crecimiento de servicios digitales y fintech Spin"],
+                risks: ["Integración de adquisiciones internacionales"]
+            },
+            {
+                ticker: "NVDA", name: "NVIDIA Corp.", exchange: "US", price: 148.60, changePct: 1.92, currency: "$", cap: "$3.64T USD", high52: "$154.20", low52: "$88.40", volPe: "48.2x P/E",
+                spark: [141.0, 142.8, 144.2, 145.5, 146.1, 147.2, 148.6], bias: "Alcista moderado",
+                analysis: "Mantiene liderazgo dominante en aceleradores de IA para centros de datos con visibilidad alta de pedidos para 2027.",
+                catalysts: ["Nueva generación de chips para inferencia y entrenamiento", "Demanda global de nube"],
+                risks: ["Múltiplos exigentes", "Restricciones de exportación de chips"]
+            },
+            {
+                ticker: "AAPL", name: "Apple Inc.", exchange: "US", price: 242.15, changePct: 0.38, currency: "$", cap: "$3.68T USD", high52: "$248.00", low52: "$192.30", volPe: "34.1x P/E",
+                spark: [238.0, 239.2, 239.8, 240.4, 241.0, 241.6, 242.15], bias: "Neutral",
+                analysis: "Fuerte recurrencia de ingresos por servicios y ecosistema leal, con recompras constantes que sostienen el precio.",
+                catalysts: ["Crecimiento de margen en división de Servicios"],
+                risks: ["Ciclo de renovación más largo en smartphones"]
+            },
+            {
+                ticker: "MSFT", name: "Microsoft Corp.", exchange: "US", price: 468.90, changePct: 0.74, currency: "$", cap: "$3.48T USD", high52: "$482.50", low52: "$385.10", volPe: "35.6x P/E",
+                spark: [458.0, 460.5, 462.1, 464.0, 465.2, 467.1, 468.9], bias: "Alcista moderado",
+                analysis: "Azure e integración de IA en productividad corporativa consolidan crecimiento compuesto de doble dígito.",
+                catalysts: ["Expansión de nube empresarial e IA"],
+                risks: ["Alto gasto de capital en centros de datos"]
+            },
+            {
+                ticker: "600519.SS", name: "Kweichow Moutai", exchange: "SSE", price: 1625.40, changePct: 0.45, currency: "¥", cap: "¥2.04T CNY", high52: "¥1,780.00", low52: "¥1,310.00", volPe: "23.5x P/E",
+                spark: [1590, 1598, 1605, 1612, 1618, 1620, 1625.4], bias: "Neutral",
+                analysis: "Referente defensivo de consumo premium en Shanghái con márgenes operativos excepcionales.",
+                catalysts: ["Estímulos al consumo doméstico en China"],
+                risks: ["Moderación del gasto discrecional"]
+            },
+            {
+                ticker: "601398.SS", name: "ICBC", exchange: "SSE", price: 6.42, changePct: 0.16, currency: "¥", cap: "¥2.28T CNY", high52: "¥6.65", low52: "¥5.12", volPe: "5.4x P/E",
+                spark: [6.30, 6.32, 6.35, 6.36, 6.38, 6.40, 6.42], bias: "Neutral",
+                analysis: "Valuación baja y rendimiento por dividendo atractivo en la banca estatal china.",
+                catalysts: ["Estabilidad de política monetaria y dividendos"],
+                risks: ["Presión en márgenes de interés neto"]
+            }
+        ];
+
+        // =========================================================================
+        // 3. ESTADO GLOBAL DE LA APLICACIÓN
+        // =========================================================================
+        let state = {
+            page: "news", // "news" | "markets"
+            edition: "today",
+            selectedState: localStorage.getItem("briefing_global_state") || "Veracruz",
+            level: "Todas", // "Todas" | "Internacional" | "México" | "Estatal" | "Regional"
+            category: "Todos los temas",
+            search: "",
+            showSavedOnly: false,
+            savedIds: JSON.parse(localStorage.getItem("briefing_global_saved") || "[]"),
+            theme: localStorage.getItem("briefing_global_palette") || "ft",
+            fontScale: parseFloat(localStorage.getItem("briefing_global_font_scale") || "1"),
+            exchangeFilter: "Todas",
+            activeAssetKey: "IPC",
+            timeframe: "6M",
+            aiSingleNoteId: null
+        };
+
+        let historyChartInstance = null;
+        let activeModalItemId = null;
+
+        // =========================================================================
+        // 4. FUNCIONES DE UTILIDAD, TEMA, FUENTE Y NAVEGACIÓN
+        // =========================================================================
+        function applyTheme(theme) {
+            state.theme = theme || "ft";
+            document.documentElement.setAttribute("data-theme", state.theme);
+            localStorage.setItem("briefing_global_palette", state.theme);
+            const sel = document.getElementById("themeSelect");
+            if (sel) sel.value = state.theme;
+            if (state.page === "markets" && typeof renderHistoryChart === "function") {
+                renderHistoryChart();
+            }
+        }
+
+        function applyFontScale(scale) {
+            const clamped = Math.min(1.35, Math.max(0.82, Number(scale) || 1));
+            state.fontScale = clamped;
+            document.documentElement.style.setProperty("--font-scale", String(clamped));
+            localStorage.setItem("briefing_global_font_scale", String(clamped));
+        }
+
+        function switchPage(page) {
+            state.page = page;
+            const newsPage = document.getElementById("pageNews");
+            const marketsPage = document.getElementById("pageMarkets");
+            const tabNews = document.getElementById("tabNewsBtn");
+            const tabMarkets = document.getElementById("tabMarketsBtn");
+
+            if (page === "markets") {
+                newsPage.classList.add("hidden");
+                marketsPage.classList.remove("hidden");
+                tabNews.setAttribute("aria-selected", "false");
+                tabMarkets.setAttribute("aria-selected", "true");
+                tabNews.className = "nav-tab flex items-center gap-2 px-4 sm:px-6 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider border-t-4 border-transparent text-textMuted hover:text-textMain hover:bg-bgSub/60 transition rounded-t-md -mb-[2px]";
+                tabMarkets.className = "nav-tab flex items-center gap-2 px-4 sm:px-6 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider border-t-4 transition rounded-t-md bg-bgCard text-textMain border-accent -mb-[2px]";
+                if (typeof renderMarketsPage === "function" && typeof MARKET_ASSETS !== "undefined") {
+                    renderMarketsPage();
+                }
+            } else {
+                marketsPage.classList.add("hidden");
+                newsPage.classList.remove("hidden");
+                tabNews.setAttribute("aria-selected", "true");
+                tabMarkets.setAttribute("aria-selected", "false");
+                tabNews.className = "nav-tab flex items-center gap-2 px-4 sm:px-6 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider border-t-4 transition rounded-t-md bg-bgCard text-textMain border-accent -mb-[2px]";
+                tabMarkets.className = "nav-tab flex items-center gap-2 px-4 sm:px-6 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider border-t-4 border-transparent text-textMuted hover:text-textMain hover:bg-bgSub/60 transition rounded-t-md -mb-[2px]";
+            }
+        }
+
+        function updateSavedBadge() {
+            const badge = document.getElementById("savedCountBadge");
+            if (badge) badge.textContent = String(state.savedIds.length);
+            const btn = document.getElementById("toggleSavedBtn");
+            if (btn) {
+                btn.classList.toggle("border-accent", state.showSavedOnly);
+                btn.classList.toggle("bg-bgSub", state.showSavedOnly);
+            }
+        }
+
+        function renderTicker() {
+            const track = document.getElementById("tickerTrack");
+            if (!track || typeof MARKET_ASSETS === "undefined") return;
+            const keys = ["SPX", "IXIC", "IPC", "SSE", "XAU", "XAG", "USDMXN", "WTI"];
+            const items = keys.filter(k => MARKET_ASSETS[k]).map(k => {
+                const a = MARKET_ASSETS[k];
+                const up = a.changePct >= 0;
+                return `<span class="inline-flex items-center gap-1.5 px-4 py-1.5 font-mono text-[11px] whitespace-nowrap">
+                    <span class="font-bold opacity-80">${a.ticker}</span>
+                    <span>${a.currency || ""}${a.price.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                    <span class="${up ? 'text-emerald-400' : 'text-rose-400'} font-bold">${up ? '▲' : '▼'} ${up ? '+' : ''}${a.changePct.toFixed(2)}%</span>
+                </span>`;
+            }).join("");
+            track.innerHTML = items + items;
+        }
+
+        function buildSparklineSVG(data, isUp) {
+            if (!Array.isArray(data) || data.length < 2) return "";
+            const w = 64, h = 24;
+            const min = Math.min(...data);
+            const max = Math.max(...data);
+            const span = max - min || 1;
+            const pts = data.map((v, i) => {
+                const x = (i / (data.length - 1)) * w;
+                const y = h - ((v - min) / span) * (h - 4) - 2;
+                return `${x.toFixed(1)},${y.toFixed(1)}`;
+            }).join(" ");
+            const color = isUp ? "var(--pos)" : "var(--neg)";
+            return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" class="shrink-0 overflow-visible"><polyline fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/></svg>`;
+        }
+
+        function getBiasBadgeClasses(bias) {
+            const b = String(bias || "").toLowerCase();
+            if (b.includes("alcista")) return "bg-emerald-500/15 text-emerald-700 border-emerald-500/30";
+            if (b.includes("bajista") || b.includes("cauteloso")) return "bg-rose-500/15 text-rose-700 border-rose-500/30";
+            return "bg-bgSub text-textMain border-borderCol";
+        }
+
+        // =========================================================================
+        // 6. RENDERIZADO: PÁGINA 1 (EDICIÓN DIARIA)
+        // =========================================================================
+        function getEditionNews() {
+            const base = EDITIONS[state.edition].news;
+            const stateNotes = (STATE_NEWS_BY_STATE[state.selectedState] || []).map(n => ({
+                ...n,
+                stateName: state.selectedState
+            }));
+            return [...base, ...stateNotes];
+        }
+
+        function getAllNews() {
+            const allStateNotes = Object.values(STATE_NEWS_BY_STATE).flat();
+            return [...EDITIONS.today.news, ...EDITIONS.yesterday.news, ...allStateNotes];
+        }
+
+        function renderBriefs() {
+            const ed = EDITIONS[state.edition];
+            document.getElementById("currentDateLabel").textContent = ed.dateLabel;
+            document.getElementById("briefSubtitle").textContent = `${ed.briefSubtitle} • Estado: ${state.selectedState}`;
+            document.getElementById("executiveBriefList").innerHTML = ed.briefs.map(b => `
+                <li class="flex items-start gap-2.5">
+                    <span class="mt-0.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-bgSub text-accent shrink-0 border border-borderCol">${b.tag === "Estatal" ? state.selectedState : b.tag}</span>
+                    <span>${b.text}</span>
+                </li>
+            `).join("");
+        }
+
+        function renderNewsFilters() {
+            const zoneOptions = [
+                { key: "Todas", label: "Todas" },
+                { key: "Internacional", label: "Internacional" },
+                { key: "México", label: "México" },
+                { key: "Estatal", label: `Estatal (${state.selectedState})` },
+                { key: "Regional", label: "Regional" }
+            ];
+
+            // Línea 1: Pestañas compactas de Zona / Región
+            document.getElementById("levelFilters").innerHTML = zoneOptions.map(z => {
+                const active = state.level === z.key && !state.showSavedOnly;
+                return `
+                    <button data-level="${z.key}" class="level-btn px-3 py-1.5 rounded-md text-xs font-bold border transition cursor-pointer ${
+                        active
+                            ? 'bg-accent text-accentText border-accent'
+                            : 'bg-bgSub/60 text-textMain border-borderCol hover:border-textMain'
+                    }">
+                        ${z.label}
+                    </button>
+                `;
+            }).join("");
+
+            // Línea 2: Chips compactos de Temas de interés
+            document.getElementById("categoryFilters").innerHTML = CATEGORIES.map(cat => {
+                const active = state.category === cat;
+                return `
+                    <button data-category="${cat}" class="cat-btn px-3 py-1 rounded-full text-[11px] font-semibold border transition cursor-pointer ${
+                        active
+                            ? 'bg-accent2 text-white border-accent2'
+                            : 'bg-bgCard text-textMuted border-borderCol hover:border-textMain hover:text-textMain'
+                    }">${cat}</button>
+                `;
+            }).join("");
+
+            document.querySelectorAll(".level-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    state.showSavedOnly = false;
+                    state.level = btn.dataset.level;
+                    updateSavedBadge();
+                    renderNewsFilters();
+                    renderNews();
+                });
+            });
+
+            document.querySelectorAll(".cat-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    state.category = btn.dataset.category;
+                    renderNewsFilters();
+                    renderNews();
+                });
+            });
+        }
+        function getFilteredNews() {
+            const sourceList = state.showSavedOnly
+                ? getAllNews().filter(n => state.savedIds.includes(n.id))
+                : getEditionNews();
+
+            const q = state.search.trim().toLowerCase();
+
+            return sourceList.filter(item => {
+                const okLvl = state.showSavedOnly || state.level === "Todas" || item.level === state.level;
+                const okCat = state.category === "Todos los temas" || item.category === state.category;
+                const okQ = !q ||
+                    item.title.toLowerCase().includes(q) ||
+                    item.summary.toLowerCase().includes(q) ||
+                    item.source.toLowerCase().includes(q) ||
+                    item.category.toLowerCase().includes(q);
+                return okLvl && okCat && okQ;
+            });
+        }
+
+        function renderNews() {
+            const filtered = getFilteredNews();
+
+            document.getElementById("resultsCount").textContent = state.showSavedOnly
+                ? `${filtered.length} nota(s) guardada(s)`
+                : `Mostrando ${filtered.length} noticia(s)`;
+
+            const grid = document.getElementById("newsGrid");
+            const empty = document.getElementById("emptyState");
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                empty.classList.remove("hidden");
+                return;
+            }
+            empty.classList.add("hidden");
+
+            grid.innerHTML = filtered.map(item => {
+                const isSaved = state.savedIds.includes(item.id);
+                const levelLabel = item.level === "Estatal" ? `Estatal · ${state.selectedState}` : item.level;
+                return `
+                    <article class="bg-bgCard border border-borderCol rounded-lg p-5 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-textMain transition group">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-bgSub text-accent border border-borderCol">${levelLabel}</span>
+                                    <span class="text-[11px] font-medium text-textMuted">${item.category}</span>
+                                </div>
+                                <button onclick="toggleSaveNews('${item.id}')" class="p-1 rounded transition ${isSaved ? 'text-accent' : 'text-textMuted hover:text-textMain'}" title="${isSaved ? 'Quitar de guardadas' : 'Guardar nota'}" aria-label="Guardar nota">
+                                    <svg class="w-4 h-4" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <h3 class="font-serif scaled-headline font-bold text-textMain mb-2 group-hover:text-accent transition cursor-pointer" onclick="openPreview('${item.id}')">
+                                ${item.title}
+                            </h3>
+                            <p class="scaled-body text-textMuted mb-4">${item.summary}</p>
+                        </div>
+                        <div class="pt-3 border-t border-borderCol flex items-center justify-between gap-2 text-xs">
+                            <div class="truncate">
+                                <span class="font-bold text-accent2">${item.source}</span>
+                                <span class="text-textMuted mx-1">·</span>
+                                <span class="text-textMuted font-mono">${item.time}</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button onclick="openGeminiDrawerWithNote('${item.id}')" class="inline-flex items-center gap-1 px-2 py-1 rounded bg-bgSub hover:bg-accent2 hover:text-white text-accent2 font-bold transition text-[11px]" title="Analizar esta nota con Apoyo IA Gemini">
+                                    <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+                                    <span>Analizar</span>
+                                </button>
+                                <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-bgSub hover:bg-accent hover:text-accentText text-textMain font-bold transition text-[11px]">
+                                    <span>Fuente</span>
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+            updateAIContextSummary();
+        }
+
+        function toggleSaveNews(id) {
+            if (state.savedIds.includes(id)) {
+                state.savedIds = state.savedIds.filter(x => x !== id);
+            } else {
+                state.savedIds.push(id);
+            }
+            localStorage.setItem("briefing_global_saved", JSON.stringify(state.savedIds));
+            updateSavedBadge();
+            renderNews();
+            if (activeModalItemId === id) updateModalSaveButton(id);
+        }
+
+        // Modal de vista previa rápida
+        function updateModalSaveButton(id) {
+            const isSaved = state.savedIds.includes(id);
+            document.getElementById("modalSaveBtn").textContent = isSaved ? "Guardada en tu lista" : "Guardar nota para leer luego";
+        }
+
+        function openPreview(id) {
+            const item = getAllNews().find(n => n.id === id);
+            if (!item) return;
+            activeModalItemId = id;
+            document.getElementById("modalBadges").innerHTML = `
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-bgSub text-accent border border-borderCol">${item.level}</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-bgSub text-textMuted">${item.category}</span>
+            `;
+            document.getElementById("modalTitle").textContent = item.title;
+            document.getElementById("modalSource").textContent = item.source;
+            document.getElementById("modalTime").textContent = item.time;
+            document.getElementById("modalWhat").textContent = item.what;
+            document.getElementById("modalWhy").textContent = item.why;
+            document.getElementById("modalExternalLink").href = item.url;
+            updateModalSaveButton(id);
+            const modal = document.getElementById("previewModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closePreview() {
+            const modal = document.getElementById("previewModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.body.style.overflow = "";
+            activeModalItemId = null;
+        }
+
+        // =========================================================================
+        // 7B. APOYO IA GEMINI (DRAWER INTERACTIVO)
+        // =========================================================================
+        function openAiDrawer() {
+            populateAiNoteSelect();
+            populateAiTopicsCheckboxes();
+            updateAiScopeUI();
+            document.getElementById("aiDrawerBackdrop").classList.remove("hidden");
+            document.getElementById("aiDrawer").classList.remove("translate-x-full");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeAiDrawer() {
+            document.getElementById("aiDrawerBackdrop").classList.add("hidden");
+            document.getElementById("aiDrawer").classList.add("translate-x-full");
+            document.body.style.overflow = "";
+        }
+
+        function openAiForNote(noteId) {
+            state.aiScope = "single";
+            openAiDrawer();
+            document.getElementById("aiNoteSelect").value = noteId;
+            updateAiContextCount();
+        }
+
+        function populateAiNoteSelect() {
+            const notes = getCurrentEditionNews();
+            const select = document.getElementById("aiNoteSelect");
+            const currentVal = select.value;
+            select.innerHTML = notes.map(n => `<option value="${n.id}">[${n.level}] ${n.title}</option>`).join("");
+            if (currentVal && notes.some(n => n.id === currentVal)) select.value = currentVal;
+        }
+
+        function populateAiTopicsCheckboxes() {
+            const topics = CATEGORIES.filter(c => c !== "Todos los temas");
+            document.getElementById("aiTopicsCheckboxes").innerHTML = topics.map(t => {
+                const checked = state.aiSelectedTopics.includes(t) ? "checked" : "";
+                return `
+                    <label class="flex items-center gap-2 text-xs bg-bgCard border border-borderCol rounded-md px-2.5 py-1.5 cursor-pointer hover:border-accent">
+                        <input type="checkbox" value="${t}" ${checked} class="ai-topic-chk accent-current">
+                        <span>${t}</span>
+                    </label>
+                `;
+            }).join("");
+
+            document.querySelectorAll(".ai-topic-chk").forEach(chk => {
+                chk.addEventListener("change", () => {
+                    state.aiSelectedTopics = Array.from(document.querySelectorAll(".ai-topic-chk:checked")).map(c => c.value);
+                    updateAiContextCount();
+                });
+            });
+        }
+
+        function getAiContextNotes() {
+            if (state.aiScope === "single") {
+                const id = document.getElementById("aiNoteSelect").value;
+                const found = getAllNews().find(n => n.id === id);
+                return found ? [found] : [];
+            }
+            if (state.aiScope === "filtered") return getFilteredNews();
+            if (state.aiScope === "saved") return getAllNews().filter(n => state.savedIds.includes(n.id));
+            if (state.aiScope === "topics") {
+                return getCurrentEditionNews().filter(n => state.aiSelectedTopics.includes(n.category));
+            }
+            return [];
+        }
+
+        function updateAiScopeUI() {
+            document.querySelectorAll(".ai-scope-btn").forEach(btn => {
+                const active = btn.dataset.scope === state.aiScope;
+                btn.className = `ai-scope-btn px-3 py-2 rounded-md border text-xs font-semibold text-left transition cursor-pointer ${
+                    active
+                        ? 'border-accent bg-accent text-accentText'
+                        : 'border-borderCol bg-bgCard text-textMain hover:bg-bgSub'
+                }`;
+            });
+            document.getElementById("aiSingleSelectWrap").classList.toggle("hidden", state.aiScope !== "single");
+            document.getElementById("aiTopicsWrap").classList.toggle("hidden", state.aiScope !== "topics");
+            updateAiContextCount();
+        }
+
+        function updateAiContextCount() {
+            const notes = getAiContextNotes();
+            document.getElementById("aiContextCount").textContent = `${notes.length} nota${notes.length === 1 ? "" : "s"}`;
+        }
+
+        async function runAiAssistantQuery() {
+            const notes = getAiContextNotes();
+            const question = document.getElementById("aiQuestionInput").value.trim() || "Genera un resumen ejecutivo y análisis de impacto.";
+            const btn = document.getElementById("aiSubmitBtn");
+            const spinner = document.getElementById("aiDrawerSpinner");
+            const label = document.getElementById("aiSubmitLabel");
+            const resBox = document.getElementById("aiResponseBox");
+            const resText = document.getElementById("aiResponseText");
+            const resMeta = document.getElementById("aiResponseMeta");
+
+            if (notes.length === 0) {
+                resBox.classList.remove("hidden");
+                resMeta.textContent = "Sin notas en contexto";
+                resText.textContent = "No hay notas en el alcance seleccionado. Elige otra nota, guarda algunas noticias o marca al menos un tema.";
+                return;
+            }
+
+            btn.disabled = true;
+            spinner.classList.remove("hidden");
+            label.textContent = "Analizando con Gemini...";
+            resBox.classList.remove("hidden");
+
+            const contextStr = notes.slice(0, 12).map((n, i) =>
+                `${i + 1}. [${n.level} | ${n.category}] ${n.title} — ${n.summary} (Fuente: ${n.source})`
+            ).join("\n");
+
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            const prompt = `Actúa como editor geopolítico y analista financiero senior. Responde en español de forma clara, estructurada y concisa.\n\nNOTAS EN CONTEXTO:\n${contextStr}\n\nPREGUNTA DEL LECTOR:\n${question}`;
+
+            try {
+                const res = await fetch(apiUrl, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+                });
+                if (!res.ok) throw new Error("API no disponible");
+                const data = await res.json();
+                const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (!text) throw new Error("Respuesta vacía");
+                resMeta.textContent = `${notes.length} nota(s) • Gemini API`;
+                resText.textContent = text.trim();
+            } catch (err) {
+                // Fallback editorial inteligente basado en las notas seleccionadas
+                const themes = [...new Set(notes.map(n => n.category))].join(", ");
+                const bullets = notes.slice(0, 4).map(n => `• ${n.title} (${n.source}): ${n.why || n.summary}`).join("\n");
+                resMeta.textContent = `${notes.length} nota(s) • Modo local`;
+                resText.textContent =
+                    `Síntesis sobre: "${question}"\n` +
+                    `Temas analizados: ${themes}\n\n` +
+                    `Claves detectadas en las notas seleccionadas:\n${bullets}\n\n` +
+                    `Lectura estratégica: Se recomienda vigilar la reacción del tipo de cambio USD/MXN, las tasas de interés de largo plazo y los anuncios regulatorios locales antes de tomar decisiones de corto plazo.`;
+            } finally {
+                btn.disabled = false;
+                spinner.classList.add("hidden");
+                label.textContent = "Preguntar a Gemini";
+            }
+        }
+
+        // =========================================================================
+        // 8. EVENTOS E INICIALIZACIÓN
+        // =========================================================================
+        document.getElementById("themeSelect").addEventListener("change", (e) => applyTheme(e.target.value));
+        document.getElementById("stateSelect").addEventListener("change", (e) => {
+            state.selectedState = e.target.value;
+            localStorage.setItem("briefing_global_state", state.selectedState);
+            renderNewsFilters();
+            renderNews();
+        });
+        document.getElementById("fontDecBtn").addEventListener("click", () => applyFontScale(state.fontScale - 0.08));
+        document.getElementById("fontResetBtn").addEventListener("click", () => applyFontScale(1));
+        document.getElementById("fontIncBtn").addEventListener("click", () => applyFontScale(state.fontScale + 0.08));
+
+        document.getElementById("tabNewsBtn").addEventListener("click", () => switchPage("news"));
+        document.getElementById("tabMarketsBtn").addEventListener("click", () => switchPage("markets"));
+
+        document.getElementById("editionSelect").addEventListener("change", (e) => {
+            state.edition = e.target.value;
+            state.showSavedOnly = false;
+            updateSavedBadge();
+            renderBriefs();
+            renderNewsFilters();
+            renderNews();
+        });
+
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+            state.search = e.target.value;
+            if (state.page !== "news") switchPage("news");
+            renderNews();
+        });
+
+        document.getElementById("toggleSavedBtn").addEventListener("click", () => {
+            state.showSavedOnly = !state.showSavedOnly;
+            if (state.page !== "news") switchPage("news");
+            updateSavedBadge();
+            renderNewsFilters();
+            renderNews();
+        });
+
+        document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+            state.level = "Todas";
+            state.category = "Todos los temas";
+            state.search = "";
+            state.showSavedOnly = false;
+            document.getElementById("searchInput").value = "";
+            updateSavedBadge();
+            renderNewsFilters();
+            renderNews();
+        });
+
+        // =========================================================================
+        function findActiveAsset() {
+            if (MARKET_ASSETS[state.activeAssetKey]) return MARKET_ASSETS[state.activeAssetKey];
+            const foundStock = STOCKS_DATA.find(s => s.ticker === state.activeAssetKey);
+            return foundStock || MARKET_ASSETS["IPC"];
+        }
+
+        function renderMacroCards(containerId, keys) {
+            document.getElementById(containerId).innerHTML = keys.map(k => {
+                const a = MARKET_ASSETS[k];
+                const up = a.changePct >= 0;
+                const active = state.activeAssetKey === k;
+                const formatted = a.currency === "$"
+                    ? `$${a.price.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 4 })}${a.unit}`
+                    : `${a.price.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 4 })}${a.unit}`;
+                return `
+                    <button onclick="selectAsset('${k}')" class="text-left bg-bgCard border ${active ? 'border-accent ring-1 ring-accent' : 'border-borderCol hover:border-textMain'} rounded-lg p-3 transition shadow-xs cursor-pointer w-full">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="text-[10px] font-bold uppercase tracking-wider text-textMuted truncate">${a.name}</div>
+                                <div class="font-mono text-base font-bold text-textMain mt-0.5">${formatted}</div>
+                                <div class="font-mono text-[11px] font-bold ${up ? 'pos-color' : 'neg-color'} mt-0.5">
+                                    ${up ? '▲' : '▼'} ${up ? '+' : ''}${a.changePct.toFixed(2)}%
+                                </div>
+                            </div>
+                            ${buildSparklineSVG(a.spark, up)}
+                        </div>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function renderStocksTable() {
+            const filtered = state.exchangeFilter === "Todas"
+                ? STOCKS_DATA
+                : STOCKS_DATA.filter(s => s.exchange === state.exchangeFilter);
+
+            document.getElementById("stocksTableBody").innerHTML = filtered.map(s => {
+                const up = s.changePct >= 0;
+                const active = state.activeAssetKey === s.ticker;
+                return `
+                    <tr onclick="selectAsset('${s.ticker}')" class="cursor-pointer transition ${active ? 'bg-bgSub font-semibold' : 'hover:bg-bgSub/50'}">
+                        <td class="py-3 px-4">
+                            <div class="font-bold text-textMain">${s.name}</div>
+                            <div class="font-mono text-[11px] text-textMuted">${s.ticker}</div>
+                        </td>
+                        <td class="py-3 px-3">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-bgSub border border-borderCol text-textMain">${s.exchange}</span>
+                        </td>
+                        <td class="py-3 px-3 text-right font-mono font-bold text-textMain">
+                            ${s.currency}${s.price.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                        </td>
+                        <td class="py-3 px-3 text-right font-mono font-bold ${up ? 'pos-color' : 'neg-color'}">
+                            ${up ? '▲' : '▼'} ${up ? '+' : ''}${s.changePct.toFixed(2)}%
+                        </td>
+                        <td class="py-3 px-3 hidden sm:table-cell">
+                            <div class="flex justify-center">${buildSparklineSVG(s.spark, up)}</div>
+                        </td>
+                        <td class="py-3 px-3 hidden md:table-cell text-right font-mono text-xs text-textMuted">${s.cap}</td>
+                        <td class="py-3 px-4 hidden lg:table-cell">
+                            <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border ${getBiasBadgeClasses(s.bias)}">${s.bias}</span>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        function generateHistoricalSeries(basePrice, tf) {
+            const configs = {
+                "1M": { count: 22, vol: 0.012, labelPrefix: "D" },
+                "3M": { count: 24, vol: 0.02, labelPrefix: "S" },
+                "6M": { count: 26, vol: 0.032, labelPrefix: "S" },
+                "1A": { count: 12, vol: 0.045, labelPrefix: "M" },
+                "5A": { count: 20, vol: 0.08, labelPrefix: "T" }
+            };
+            const cfg = configs[tf] || configs["6M"];
+            // Semilla determinista por activo + temporalidad para que no brinque al azar
+            let seed = 0;
+            const key = state.activeAssetKey + tf;
+            for (let i = 0; i < key.length; i++) seed = (seed * 31 + key.charCodeAt(i)) % 10000;
+            const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+            const values = new Array(cfg.count);
+            values[cfg.count - 1] = basePrice;
+            for (let i = cfg.count - 2; i >= 0; i--) {
+                const drift = (rand() - 0.46) * cfg.vol;
+                values[i] = Math.max(0.01, values[i + 1] / (1 + drift));
+            }
+            const labels = Array.from({ length: cfg.count }, (_, i) => {
+                if (tf === "1M") return `D-${cfg.count - 1 - i}`;
+                if (tf === "1A") return ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"][i % 12];
+                return `${cfg.labelPrefix}${i + 1}`;
+            });
+            return { labels, values: values.map(v => Number(v.toFixed(2))) };
+        }
+
+        function renderHistoryChart() {
+            const asset = findActiveAsset();
+            const ctx = document.getElementById("historyChart").getContext("2d");
+            const { labels, values } = generateHistoricalSeries(asset.price, state.timeframe);
+
+            const cs = getComputedStyle(document.documentElement);
+            const lineColor = asset.changePct >= 0 ? cs.getPropertyValue("--pos").trim() : cs.getPropertyValue("--neg").trim();
+            const textColor = cs.getPropertyValue("--text-muted").trim();
+            const gridColor = cs.getPropertyValue("--border-col").trim();
+
+            if (historyChartInstance) historyChartInstance.destroy();
+
+            historyChartInstance = new Chart(ctx, {
+                type: "line",
+                data: {
+                    labels,
+                    datasets: [{
+                        label: asset.name,
+                        data: values,
+                        borderColor: lineColor,
+                        backgroundColor: lineColor + "1F",
+                        borderWidth: 2.2,
+                        fill: true,
+                        tension: 0.32,
+                        pointRadius: 0,
+                        pointHoverRadius: 5,
+                        pointHoverBackgroundColor: lineColor
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: "index", intersect: false },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: "#111111",
+                            titleFont: { family: "Inter", size: 11 },
+                            bodyFont: { family: "JetBrains Mono", size: 12, weight: "bold" },
+                            padding: 10,
+                            cornerRadius: 6
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: textColor, font: { family: "JetBrains Mono", size: 10 }, maxTicksLimit: 7 }
+                        },
+                        y: {
+                            position: "right",
+                            grid: { color: gridColor + "55" },
+                            ticks: { color: textColor, font: { family: "JetBrains Mono", size: 10 } }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderDetailPanel() {
+            const a = findActiveAsset();
+            const up = a.changePct >= 0;
+            document.getElementById("activeAssetExchange").textContent = a.exchange;
+            document.getElementById("activeAssetTicker").textContent = a.ticker;
+            document.getElementById("activeAssetName").textContent = a.name;
+
+            const priceStr = a.currency === "$"
+                ? `$${a.price.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 4 })}${a.unit || ""}`
+                : `${a.currency || ""}${a.price.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 4 })}${a.unit || ""}`;
+            document.getElementById("activeAssetPrice").textContent = priceStr;
+
+            const chEl = document.getElementById("activeAssetChange");
+            chEl.textContent = `${up ? '▲' : '▼'} ${up ? '+' : ''}${a.changePct.toFixed(2)}% hoy`;
+            chEl.className = `font-mono text-xs font-bold ${up ? 'pos-color' : 'neg-color'}`;
+
+            document.getElementById("metricHigh52").textContent = a.high52;
+            document.getElementById("metricLow52").textContent = a.low52;
+            document.getElementById("metricCap").textContent = a.cap;
+            document.getElementById("metricVolPe").textContent = a.volPe;
+
+            // Análisis Gemini
+            const badge = document.getElementById("geminiBiasBadge");
+            badge.textContent = `Sesgo: ${a.bias}`;
+            badge.className = `inline-flex items-center px-2.5 py-1 rounded text-[11px] font-bold uppercase tracking-wider border ${getBiasBadgeClasses(a.bias)}`;
+
+            document.getElementById("geminiSummaryText").textContent = a.analysis;
+            document.getElementById("geminiCatalysts").innerHTML = (a.catalysts || []).map(c => `<li>${c}</li>`).join("");
+            document.getElementById("geminiRisks").innerHTML = (a.risks || []).map(r => `<li>${r}</li>`).join("");
+            document.getElementById("geminiUpdatedTag").textContent = `Ref. Dic 2026`;
+
+            renderHistoryChart();
+        }
+
+        function selectAsset(key) {
+            state.activeAssetKey = key;
+            renderMarketsPage();
+            document.getElementById("detailPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+
+        function renderMarketsPage() {
+            renderMacroCards("macroIndicesGrid", ["SPX", "IXIC", "IPC", "DJI", "SSE"]);
+            renderMacroCards("macroMetalsGrid", ["XAU", "XAG", "XAU_XAG"]);
+            renderMacroCards("macroCommoditiesGrid", ["WTI", "MME", "HG", "NG"]);
+            renderMacroCards("macroBondsGrid", ["US10Y", "MX10Y", "USDMXN", "EURUSD"]);
+            renderStocksTable();
+            renderDetailPanel();
+        }
+
+        // Integración con Gemini API para actualizar proyección al instante (con fallback limpio)
+        async function refreshGeminiAnalysis() {
+            const asset = findActiveAsset();
+            const btn = document.getElementById("refreshGeminiBtn");
+            const spinner = document.getElementById("geminiSpinner");
+            const label = document.getElementById("refreshGeminiLabel");
+            const statusNote = document.getElementById("geminiStatusNote");
+
+            btn.disabled = true;
+            spinner.classList.remove("hidden");
+            label.textContent = "Analizando con Gemini...";
+
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            const prompt = `Actúa como analista financiero senior. Redacta en español un resumen editorial conciso (máximo 3 líneas) sobre el activo "${asset.name} (${asset.ticker}, ${asset.exchange})", precio actual ${asset.price} (${asset.changePct}% hoy), considerando el entorno macroeconómico de diciembre 2026. Incluye también un sesgo ("Alcista moderado", "Neutral" o "Cauteloso"). Responde solo con el texto del análisis.`;
+
+            try {
+                const res = await fetch(apiUrl, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+                });
+                if (!res.ok) throw new Error("API no disponible");
+                const data = await res.json();
+                const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (text) {
+                    document.getElementById("geminiSummaryText").textContent = text.trim();
+                    document.getElementById("geminiUpdatedTag").textContent = "Actualizado ahora";
+                    statusNote.textContent = "Análisis actualizado en vivo mediante Gemini API.";
+                } else {
+                    throw new Error("Respuesta vacía");
+                }
+            } catch (err) {
+                // Fallback instantáneo estructurado para demo sin API key configurada
+                const now = new Date();
+                const hhmm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+                document.getElementById("geminiSummaryText").textContent =
+                    `${asset.analysis} (Revisión de las ${hhmm} hrs: se mantiene vigilancia sobre la tendencia de ${state.timeframe} y la reacción ante el nivel de ${asset.currency || ""}${asset.price}.)`;
+                document.getElementById("geminiUpdatedTag").textContent = `Refrescado ${hhmm} hrs`;
+                statusNote.textContent = "Proyección refrescada en modo local (conecta tu API Key para consultas en tiempo real).";
+            } finally {
+                btn.disabled = false;
+                spinner.classList.add("hidden");
+                label.textContent = "Generar análisis actualizado con Gemini";
+            }
+        }
+
+        // =========================================================================
+        // 8. EVENTOS E INICIALIZACIÓN
+        // =========================================================================
+        // 8. APOYO IA GEMINI (PANEL LATERAL INTERACTIVO)
+        // =========================================================================
+        function populateSingleNoteSelect() {
+            const select = document.getElementById("aiSingleNoteSelect");
+            const list = getEditionNews();
+            select.innerHTML = list.map(n => `
+                <option value="${n.id}">${n.level === "Estatal" ? state.selectedState : n.level} — ${n.title.slice(0, 68)}${n.title.length > 68 ? "…" : ""}</option>
+            `).join("");
+            if (state.aiSingleNoteId && list.some(n => n.id === state.aiSingleNoteId)) {
+                select.value = state.aiSingleNoteId;
+            } else if (list.length > 0) {
+                state.aiSingleNoteId = list[0].id;
+            }
+        }
+
+        function getSelectedAIContextNotes() {
+            const mode = document.getElementById("aiContextMode").value;
+            if (mode === "single") {
+                const id = document.getElementById("aiSingleNoteSelect").value;
+                const found = getAllNews().find(n => n.id === id);
+                return found ? [found] : [];
+            }
+            if (mode === "saved") {
+                return getAllNews().filter(n => state.savedIds.includes(n.id));
+            }
+            if (mode === "topics") {
+                const checked = Array.from(document.querySelectorAll(".ai-topic-cb:checked")).map(el => el.value);
+                return getEditionNews().filter(n => checked.includes(n.category));
+            }
+            return getFilteredNews();
+        }
+
+        function updateAIContextSummary() {
+            const mode = document.getElementById("aiContextMode").value;
+            document.getElementById("aiSingleNoteWrap").classList.toggle("hidden", mode !== "single");
+            document.getElementById("aiTopicsWrap").classList.toggle("hidden", mode !== "topics");
+            const notes = getSelectedAIContextNotes();
+            document.getElementById("aiContextSummary").textContent = `Contexto activo: ${notes.length} nota(s) • Estado: ${state.selectedState}`;
+        }
+
+        function openGeminiDrawer() {
+            populateSingleNoteSelect();
+            updateAIContextSummary();
+            const backdrop = document.getElementById("geminiDrawerBackdrop");
+            const drawer = document.getElementById("geminiDrawer");
+            backdrop.classList.remove("hidden");
+            drawer.classList.remove("translate-y-6", "opacity-0", "pointer-events-none");
+            drawer.classList.add("translate-y-0", "opacity-100");
+        }
+
+        function openGeminiDrawerWithNote(noteId) {
+            state.aiSingleNoteId = noteId;
+            document.getElementById("aiContextMode").value = "single";
+            openGeminiDrawer();
+            document.getElementById("aiSingleNoteSelect").value = noteId;
+            updateAIContextSummary();
+        }
+
+        function closeGeminiDrawer() {
+            const backdrop = document.getElementById("geminiDrawerBackdrop");
+            const drawer = document.getElementById("geminiDrawer");
+            backdrop.classList.add("hidden");
+            drawer.classList.add("translate-y-6", "opacity-0", "pointer-events-none");
+            drawer.classList.remove("translate-y-0", "opacity-100");
+        }
+
+        function openGeminiDrawerWithNote(noteId) {
+            state.aiSingleNoteId = noteId;
+            document.getElementById("aiContextMode").value = "single";
+            openGeminiDrawer();
+            document.getElementById("aiSingleNoteSelect").value = noteId;
+            updateAIContextSummary();
+        }
+
+        function closeGeminiDrawer() {
+            document.getElementById("geminiDrawerBackdrop").classList.add("hidden");
+            document.getElementById("geminiDrawer").classList.add("translate-x-full");
+            document.body.style.overflow = "";
+        }
+
+        function appendAIChatMessage(role, htmlText) {
+            const box = document.getElementById("aiChatMessages");
+            const div = document.createElement("div");
+            if (role === "user") {
+                div.className = "ml-6 bg-accent text-accentText rounded-lg p-3 font-medium";
+            } else {
+                div.className = "mr-2 bg-bgSub/70 border border-borderCol rounded-lg p-3 text-textMain whitespace-pre-line";
+            }
+            div.innerHTML = htmlText;
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+            return div;
+        }
+
+        async function askGeminiDrawer(question) {
+            const q = question.trim();
+            if (!q) return;
+            const notes = getSelectedAIContextNotes();
+            appendAIChatMessage("user", q);
+
+            if (notes.length === 0) {
+                appendAIChatMessage("assistant", "No hay notas en el contexto seleccionado. Cambia el filtro o guarda algunas notas primero.");
+                return;
+            }
+
+            const pending = appendAIChatMessage("assistant", `<span class="text-textMuted animate-pulse">Analizando ${notes.length} nota(s) con Gemini...</span>`);
+            const contextText = notes.slice(0, 8).map((n, i) =>
+                `${i + 1}. [${n.level} | ${n.category}] ${n.title}. Resumen: ${n.summary} (Fuente: ${n.source})`
+            ).join("\n");
+
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            const prompt = `Actúa como editor jefe de un periódico geopolítico y económico en español. El lector está ubicado en ${state.selectedState}, México.\n\nNotas de contexto:\n${contextText}\n\nPregunta del lector: ${q}\n\nResponde de forma clara, concreta y estructurada con viñetas cortas.`;
+
+            try {
+                const res = await fetch(apiUrl, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+                });
+                if (!res.ok) throw new Error("API no disponible");
+                const data = await res.json();
+                const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (text) {
+                    pending.textContent = text.trim();
+                } else {
+                    throw new Error("Respuesta vacía");
+                }
+            } catch (err) {
+                // Fallback local estructurado
+                const titles = notes.slice(0, 3).map(n => `• ${n.title} (${n.source})`).join("\n");
+                pending.textContent =
+                    `Resumen editorial local (${notes.length} nota(s), ref. ${state.selectedState}):\n\n` +
+                    `${titles}\n\n` +
+                    `Claves para tu pregunta ("${q}"):\n` +
+                    `• Tendencia: Las notas destacan el peso del contexto macroeconómico y logístico rumbo al arranque de 2027.\n` +
+                    `• Enfoque regional: Se recomienda dar seguimiento a anuncios oficiales y su impacto en costos operativos en ${state.selectedState}.\n\n` +
+                    `(Modo offline: conecta tu API Key de Gemini para respuestas generadas en vivo).`;
+            }
+        }
+
+        // =========================================================================
+        // 9. EVENTOS E INICIALIZACIÓN
+        // =========================================================================
+        document.getElementById("stateSelect").addEventListener("change", (e) => {
+            state.selectedState = e.target.value;
+            localStorage.setItem("briefing_global_state", state.selectedState);
+            renderBriefs();
+            renderNewsFilters();
+            renderNews();
+            populateSingleNoteSelect();
+            updateAIContextSummary();
+        });
+
+        document.getElementById("themeSelect").addEventListener("change", (e) => applyTheme(e.target.value));
+        document.getElementById("fontDecBtn").addEventListener("click", () => applyFontScale(state.fontScale - 0.08));
+        document.getElementById("fontResetBtn").addEventListener("click", () => applyFontScale(1));
+        document.getElementById("fontIncBtn").addEventListener("click", () => applyFontScale(state.fontScale + 0.08));
+
+        document.getElementById("tabNewsBtn").addEventListener("click", () => switchPage("news"));
+        document.getElementById("tabMarketsBtn").addEventListener("click", () => switchPage("markets"));
+
+        document.getElementById("editionSelect").addEventListener("change", (e) => {
+            state.edition = e.target.value;
+            state.showSavedOnly = false;
+            updateSavedBadge();
+            renderBriefs();
+            renderNewsFilters();
+            renderNews();
+            populateSingleNoteSelect();
+        });
+
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+            state.search = e.target.value;
+            renderNews();
+        });
+
+        document.getElementById("toggleSavedBtn").addEventListener("click", () => {
+            state.showSavedOnly = !state.showSavedOnly;
+            updateSavedBadge();
+            renderNewsFilters();
+            renderNews();
+        });
+
+        document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+            state.level = "Todas";
+            state.category = "Todos los temas";
+            state.search = "";
+            state.showSavedOnly = false;
+            document.getElementById("searchInput").value = "";
+            updateSavedBadge();
+            renderNewsFilters();
+            renderNews();
+        });
+
+        // Eventos del Drawer Apoyo IA Gemini
+        document.getElementById("openGeminiDrawerBtn").addEventListener("click", openGeminiDrawer);
+        document.getElementById("closeGeminiDrawerBtn").addEventListener("click", closeGeminiDrawer);
+        document.getElementById("geminiDrawerBackdrop").addEventListener("click", closeGeminiDrawer);
+        document.getElementById("aiContextMode").addEventListener("change", updateAIContextSummary);
+        document.getElementById("aiSingleNoteSelect").addEventListener("change", updateAIContextSummary);
+        document.querySelectorAll(".ai-topic-cb").forEach(cb => cb.addEventListener("change", updateAIContextSummary));
+        document.querySelectorAll(".ai-chip").forEach(btn => {
+            btn.addEventListener("click", () => askGeminiDrawer(btn.dataset.prompt));
+        });
+        document.getElementById("aiChatForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const input = document.getElementById("aiQuestionInput");
+            const val = input.value;
+            input.value = "";
+            askGeminiDrawer(val);
+        });
+
+        // Temporalidades de gráfica
+        document.querySelectorAll(".tf-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                state.timeframe = btn.dataset.tf;
+                document.querySelectorAll(".tf-btn").forEach(b => {
+                    const active = b.dataset.tf === state.timeframe;
+                    b.className = `tf-btn px-3 py-1 rounded text-xs font-mono font-bold border transition ${
+                        active ? 'border-accent bg-accent text-accentText' : 'border-borderCol text-textMuted hover:text-textMain'
+                    }`;
+                });
+                renderHistoryChart();
+            });
+        });
+
+        // Pestañas de Bolsa (Todas / BMV / US / SSE)
+        document.querySelectorAll(".ex-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                state.exchangeFilter = btn.dataset.ex;
+                document.querySelectorAll(".ex-btn").forEach(b => {
+                    const active = b.dataset.ex === state.exchangeFilter;
+                    b.className = `ex-btn py-3 px-4 text-xs sm:text-sm font-bold uppercase tracking-wider transition ${
+                        active ? 'bg-accent text-accentText' : 'text-textMain hover:bg-bgSub'
+                    }`;
+                });
+                renderStocksTable();
+            });
+        });
+
+        document.getElementById("refreshGeminiBtn").addEventListener("click", refreshGeminiAnalysis);
+
+        // Modal eventos
+        document.getElementById("closeModalBtn").addEventListener("click", closePreview);
+        document.getElementById("previewModal").addEventListener("click", (e) => {
+            if (e.target.id === "previewModal") closePreview();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                closePreview();
+                closeGeminiDrawer();
+            }
+        });
+        document.getElementById("modalSaveBtn").addEventListener("click", () => {
+            if (activeModalItemId) toggleSaveNews(activeModalItemId);
+        });
+
+        window.onload = function () {
+            document.getElementById("stateSelect").value = state.selectedState;
+            applyTheme(state.theme);
+            applyFontScale(state.fontScale);
+            updateSavedBadge();
+            renderTicker();
+            renderBriefs();
+            renderNewsFilters();
+            renderNews();
+            populateSingleNoteSelect();
+        };
+    </script>
+</body>
+</html>

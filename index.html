@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Briefing Global — Edición Geopolítica y Mercados</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        bgMain: 'var(--bg-main)',
+                        bgCard: 'var(--bg-card)',
+                        bgSub: 'var(--bg-sub)',
+                        textMain: 'var(--text-main)',
+                        textMuted: 'var(--text-muted)',
+                        borderCol: 'var(--border-col)',
+                        accent: 'var(--accent)',
+                        accent2: 'var(--accent-2)',
+                        accentText: 'var(--accent-text)',
+                    }
+                }
+            }
+        };
+    </script>
+    <!-- Google Fonts: Playfair Display, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <!-- Estilos editoriales y paletas -->
+    <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="bg-bgMain text-textMain font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- Cinta Superior de Mercados -->
+    <div id="tickerBar" style="background-color: var(--ticker-bg); color: var(--ticker-text);" class="text-xs border-b border-borderCol overflow-hidden no-print">
+        <div class="max-w-7xl mx-auto flex items-center">
+            <div class="bg-accent text-accentText font-bold px-3 py-1.5 z-10 shrink-0 tracking-wider uppercase text-[10px] sm:text-[11px] flex items-center gap-1.5">
+                <span id="tickerDot" class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                <span>Mercados</span>
+            </div>
+            <div class="overflow-hidden flex-1">
+                <div id="tickerTrack" class="ticker-track"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Encabezado Principal Sticky -->
+    <header class="border-b-2 border-textMain sticky top-0 z-30 shadow-sm" style="background-color: var(--header-bg);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-0">
+            <!-- Barra de Utilidades Superior -->
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-textMuted border-b border-borderCol pb-2.5 mb-2.5">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-semibold text-textMain" id="currentDateLabel">Viernes, 25 de diciembre de 2026</span>
+                    <span id="dataStatusPill" class="px-2 py-0.5 rounded-full text-[10px] font-bold border border-borderCol bg-bgCard text-textMuted" title="Origen y frescura de la edición">
+                        Edición demo
+                    </span>
+                    <span class="hidden sm:inline opacity-40 no-print">•</span>
+                    <!-- Selector de Estado -->
+                    <div class="flex items-center gap-1.5 bg-bgCard border border-borderCol rounded-md px-2 py-1 no-print">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-textMuted">Estado:</span>
+                        <select id="stateSelect" aria-label="Seleccionar estado" class="bg-transparent text-textMain text-xs font-semibold focus:outline-none cursor-pointer">
+                            <option value="Veracruz">Veracruz</option>
+                            <option value="Ciudad de México">Ciudad de México</option>
+                            <option value="Nuevo León">Nuevo León</option>
+                            <option value="Jalisco">Jalisco</option>
+                            <option value="Puebla">Puebla</option>
+                            <option value="Yucatán">Yucatán</option>
+                            <option value="Guanajuato">Guanajuato</option>
+                            <option value="Baja California">Baja California</option>
+                            <option value="Querétaro">Querétaro</option>
+                            <option value="Chihuahua">Chihuahua</option>
+                            <option value="Estado de México">Estado de México</option>
+                            <option value="Tabasco">Tabasco</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap no-print">
+                    <!-- Botón Actualizar RSS en Vivo -->
+                    <button id="refreshLiveBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-borderCol bg-bgCard hover:border-accent2 text-textMain text-[11px] font-bold transition" title="Intentar leer fuentes RSS públicas en vivo">
+                        <svg id="refreshLiveIcon" class="w-3.5 h-3.5 text-accent2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                        <span class="hidden sm:inline">Actualizar RSS</span>
+                    </button>
+
+                    <!-- Selector de 5 Paletas Editoriales -->
+                    <div class="flex items-center gap-1.5 bg-bgCard border border-borderCol rounded-md px-2 py-1">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-textMuted hidden md:inline">Tema:</span>
+                        <select id="themeSelect" aria-label="Seleccionar paleta de colores" class="bg-transparent text-textMain text-xs font-semibold focus:outline-none cursor-pointer">
+                            <option value="ft">Financial Times</option>
+                            <option value="economist">The Economist</option>
+                            <option value="nyt">New York Times</option>
+                            <option value="bloomberg">Bloomberg Terminal</option>
+                            <option value="monocle">Monocle / Nórdico</option>
+                        </select>
+                    </div>
+
+                    <!-- Control de Tamaño de Letra (A- / A / A+) -->
+                    <div class="inline-flex items-center bg-bgCard border border-borderCol rounded-md overflow-hidden" role="group" aria-label="Ajustar tamaño de letra">
+                        <button id="fontDecBtn" type="button" class="px-2 py-1 text-[11px] font-bold text-textMain hover:bg-bgSub transition" title="Reducir tamaño de letra">A−</button>
+                        <button id="fontResetBtn" type="button" class="px-2 py-1 text-[11px] font-semibold text-textMuted hover:bg-bgSub border-x border-borderCol transition" title="Tamaño estándar">A</button>
+                        <button id="fontIncBtn" type="button" class="px-2 py-1 text-[11px] font-bold text-textMain hover:bg-bgSub transition" title="Aumentar tamaño de letra">A+</button>
+                    </div>
+
+                    <!-- Selector Dinámico de Edición / Archivo -->
+                    <select id="editionSelect" aria-label="Seleccionar edición" class="bg-bgCard border border-borderCol rounded-md px-2 py-1 text-xs font-semibold text-textMain focus:outline-none cursor-pointer max-w-[165px]">
+                        <option value="2026-12-25">Hoy (25 Dic 2026)</option>
+                    </select>
+
+                    <!-- Botón Configurar (IA / Claude Pro / Automatización / RSS) -->
+                    <button id="openSettingsBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-borderCol bg-bgCard hover:border-accent text-textMain text-[11px] font-bold transition" title="Configurar IA, Claude Pro, automatización y fuentes">
+                        <svg class="w-3.5 h-3.5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        <span class="hidden lg:inline">Configurar</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Logotipo Central -->
+            <div class="text-center py-1">
+                <h1 class="font-serif text-3xl sm:text-5xl font-extrabold tracking-tight text-textMain leading-none">
+                    El Briefing Global
+                </h1>
+                <p class="mt-1 text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-textMuted font-semibold">
+                    Edición Geopolítica, Económica y Mercados Financieros
+                </p>
+            </div>
+
+            <!-- Barra de Navegación Principal -->
+            <nav class="mt-3 flex flex-wrap items-center justify-between gap-2 pb-0 no-print" role="tablist" aria-label="Secciones principales">
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                    <button id="tabNewsBtn" type="button" role="tab" aria-selected="true" class="nav-tab flex items-center gap-2 px-4 sm:px-6 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider border-t-4 transition rounded-t-md bg-bgCard text-textMain border-accent -mb-[2px]">
+                        <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+                        <span>Edición Diaria</span>
+                    </button>
+                    <button id="tabMarketsBtn" type="button" role="tab" aria-selected="false" class="nav-tab flex items-center gap-2 px-4 sm:px-6 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider border-t-4 border-transparent text-textMuted hover:text-textMain hover:bg-bgSub/60 transition rounded-t-md -mb-[2px]">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                        <span>Bolsa de Valores y Mercados</span>
+                    </button>
+                </div>
+
+                <!-- Controles Superiores Derecha: Buscador + Guardadas -->
+                <div class="flex items-center gap-2 pb-2 flex-wrap w-full lg:w-auto justify-end">
+                    <div class="relative flex-1 sm:flex-none sm:w-52 md:w-64">
+                        <svg class="w-3.5 h-3.5 text-textMuted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <input id="searchInput" type="search" placeholder="Buscar noticias (/)" class="w-full pl-8 pr-3 py-1.5 text-xs bg-bgCard border border-borderCol rounded-md focus:outline-none focus:ring-2 focus:ring-accent text-textMain placeholder:text-textMuted">
+                    </div>
+
+                    <button id="toggleSavedBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md border border-borderCol bg-bgCard hover:border-accent transition text-[11px] font-bold uppercase tracking-wider text-textMain shrink-0">
+                        <svg class="w-3.5 h-3.5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                        <span>Guardadas</span>
+                        <span id="savedCountBadge" class="px-1.5 py-0.5 rounded-full bg-bgSub text-textMain text-[10px] font-mono font-bold">0</span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- PÁGINA 1: EDICIÓN DIARIA (NOTICIAS)                                    -->
+    <!-- ===================================================================== -->
+    <main id="pageNews" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1 w-full">
+
+        <!-- Resumen Ejecutivo: Lo que define el día -->
+        <section class="mb-6 bg-bgCard border border-borderCol rounded-lg p-5 sm:p-6 shadow-sm border-l-4 border-l-accent">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div>
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-textMain">Lo que define el día</h2>
+                    <span class="text-xs text-textMuted font-medium" id="briefSubtitle">3 claves ejecutivas de la edición</span>
+                </div>
+                <!-- Acciones editoriales rápidas -->
+                <div class="flex items-center gap-1.5 flex-wrap no-print">
+                    <button id="audioBriefBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-borderCol bg-bgSub/60 hover:border-accent2 text-textMain text-[11px] font-bold transition" title="Escuchar resumen ejecutivo en voz alta">
+                        <svg class="w-3.5 h-3.5 text-accent2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+                        <span id="audioBriefLabel">Escuchar</span>
+                    </button>
+                    <button id="copyDigestBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-borderCol bg-bgSub/60 hover:border-accent text-textMain text-[11px] font-bold transition" title="Copiar resumen con enlaces (WhatsApp / Markdown)">
+                        <svg class="w-3.5 h-3.5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        <span>Copiar</span>
+                    </button>
+                    <button id="printEditionBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-borderCol bg-bgSub/60 hover:border-textMain text-textMain text-[11px] font-bold transition" title="Imprimir o guardar como PDF">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                        <span class="hidden sm:inline">PDF</span>
+                    </button>
+                    <button id="openSourcesBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-borderCol bg-bgSub/60 hover:border-accent2 text-textMain text-[11px] font-bold transition" title="Directorio de fuentes y gacetas oficiales">
+                        <svg class="w-3.5 h-3.5 text-accent2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                        <span class="hidden sm:inline">Fuentes oficiales</span>
+                    </button>
+                </div>
+            </div>
+            <ul id="executiveBriefList" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 scaled-brief text-textMain">
+                <!-- Generado por JS -->
+            </ul>
+        </section>
+
+        <!-- Dos Líneas Limpias de Filtros -->
+        <section aria-label="Filtros de noticias" class="mb-7 bg-bgCard border border-borderCol rounded-lg p-4 space-y-3 shadow-sm no-print">
+            <!-- Línea 1: Zona / Región + Solo Oficiales -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-textMuted w-14 shrink-0">Zona:</span>
+                    <div id="levelFilters" class="flex items-center gap-1.5 flex-wrap"></div>
+                </div>
+                <label class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-md border border-borderCol bg-bgSub/40 cursor-pointer hover:border-accent2 transition select-none">
+                    <input id="officialOnlyToggle" type="checkbox" class="rounded accent-current">
+                    <span>Solo Oficiales</span>
+                </label>
+            </div>
+
+            <!-- Línea 2: Temas de interés + Controles de vista y progreso -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-borderCol/60">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-textMuted w-14 shrink-0">Tema:</span>
+                    <div id="categoryFilters" class="flex items-center gap-1.5 flex-wrap"></div>
+                </div>
+
+                <div class="flex items-center gap-2 flex-wrap">
+                    <select id="sortSelect" aria-label="Ordenar noticias" class="bg-bgSub/60 border border-borderCol rounded px-2 py-1 text-[11px] font-semibold text-textMain focus:outline-none cursor-pointer">
+                        <option value="recent">Más recientes</option>
+                        <option value="official">Oficiales primero</option>
+                        <option value="source">Por fuente (A–Z)</option>
+                    </select>
+
+                    <!-- Vista Cuadrícula / Lista -->
+                    <div class="inline-flex items-center border border-borderCol rounded overflow-hidden" role="group" aria-label="Modo de vista">
+                        <button id="viewGridBtn" type="button" class="px-2 py-1 text-[11px] font-bold bg-accent text-accentText" title="Vista cuadrícula">▦</button>
+                        <button id="viewListBtn" type="button" class="px-2 py-1 text-[11px] font-bold bg-bgCard text-textMuted hover:bg-bgSub" title="Vista lista compacta">☰</button>
+                    </div>
+
+                    <p class="text-[11px] text-textMuted font-medium font-mono" id="resultsCount">0 noticias</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cuadrícula / Lista de Noticias -->
+        <section id="newsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></section>
+
+        <!-- Estado Vacío -->
+        <div id="emptyState" class="hidden text-center py-14 bg-bgCard border border-dashed border-borderCol rounded-lg mt-4">
+            <h3 class="font-serif text-xl font-bold text-textMain mb-1">No hay noticias que coincidan</h3>
+            <p class="text-sm text-textMuted mb-4">Intenta ajustar el nivel geográfico, el tema, la búsqueda o desactivar "Solo Oficiales".</p>
+            <button id="resetFiltersBtn" type="button" class="px-4 py-2 bg-accent text-accentText rounded-md text-xs font-bold uppercase tracking-wider hover:opacity-90 transition">
+                Restablecer filtros
+            </button>
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- PÁGINA 2: BOLSA DE VALORES Y MERCADOS                                  -->
+    <!-- ===================================================================== -->
+    <main id="pageMarkets" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1 w-full">
+
+        <!-- Encabezado de Sección Financiera -->
+        <div class="mb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-borderCol pb-4">
+            <div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-textMain">Bolsa de Valores y Mercados</h2>
+                <p id="marketsSubtitle" class="text-xs sm:text-sm text-textMuted mt-1">Seguimiento de índices globales, metales preciosos, commodities, bonos, divisas y emisoras clave en México, EE. UU. y Shanghái.</p>
+            </div>
+            <div id="marketsAsOfTag" class="text-[11px] font-mono text-textMuted bg-bgCard border border-borderCol px-3 py-1.5 rounded-md shrink-0">
+                Referencia Diciembre 2026
+            </div>
+        </div>
+
+        <!-- Macro Referencia Monetaria (Banxico / Inflación / Fed / CETES) -->
+        <section id="macroPolicyStrip" class="mb-6 grid grid-cols-2 lg:grid-cols-4 gap-3" aria-label="Tasas e indicadores monetarios"></section>
+
+        <!-- Panel Superior de Macro-Indicadores -->
+        <section class="mb-8 space-y-5" aria-label="Macro-indicadores financieros">
+            <div>
+                <h3 class="text-[11px] font-bold uppercase tracking-widest text-textMuted mb-2.5 flex items-center gap-2">
+                    <span class="w-2 h-2 bg-accent inline-block"></span>
+                    Índices Bursátiles Principales
+                </h3>
+                <div id="macroIndicesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <div>
+                    <h3 class="text-[11px] font-bold uppercase tracking-widest text-textMuted mb-2.5 flex items-center gap-2">
+                        <span class="w-2 h-2 bg-accent2 inline-block"></span>
+                        Metales Preciosos
+                    </h3>
+                    <div id="macroMetalsGrid" class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2.5"></div>
+                </div>
+                <div>
+                    <h3 class="text-[11px] font-bold uppercase tracking-widest text-textMuted mb-2.5 flex items-center gap-2">
+                        <span class="w-2 h-2 bg-accent2 inline-block"></span>
+                        Commodities y Energía
+                    </h3>
+                    <div id="macroCommoditiesGrid" class="grid grid-cols-2 gap-2.5"></div>
+                </div>
+                <div>
+                    <h3 class="text-[11px] font-bold uppercase tracking-widest text-textMuted mb-2.5 flex items-center gap-2">
+                        <span class="w-2 h-2 bg-accent2 inline-block"></span>
+                        Bonos y Divisas
+                    </h3>
+                    <div id="macroBondsGrid" class="grid grid-cols-2 gap-2.5"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PANEL INTERACTIVO: Gráfica Histórica + Análisis y Proyección IA -->
+        <section id="detailPanel" class="mb-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <!-- Columna Izquierda: Gráfica Histórica (7 cols) -->
+            <div class="lg:col-span-7 bg-bgCard border border-borderCol rounded-lg p-5 shadow-sm flex flex-col">
+                <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span id="activeAssetExchange" class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-bgSub text-textMain rounded">BMV</span>
+                            <span id="activeAssetTicker" class="font-mono text-xs font-bold text-textMuted">IPC</span>
+                            <span id="chartOriginTag" class="px-1.5 py-0.5 text-[9px] font-mono rounded bg-bgSub text-textMuted border border-borderCol">Serie ilustrativa</span>
+                        </div>
+                        <h3 id="activeAssetName" class="font-serif text-xl sm:text-2xl font-bold text-textMain mt-1">S&amp;P/BMV IPC</h3>
+                    </div>
+                    <div class="text-right">
+                        <div id="activeAssetPrice" class="font-mono text-2xl sm:text-3xl font-bold text-textMain">70,820.65</div>
+                        <div id="activeAssetChange" class="font-mono text-xs font-bold pos-color">+0.84% hoy</div>
+                    </div>
+                </div>
+
+                <!-- Botones de Temporalidad + Rendimiento del Periodo -->
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div class="flex items-center gap-1.5" id="timeframeBtns" role="group" aria-label="Temporalidad de gráfica">
+                        <button type="button" data-tf="1M" class="tf-btn px-3 py-1 rounded text-xs font-mono font-bold border border-borderCol text-textMuted hover:text-textMain transition">1M</button>
+                        <button type="button" data-tf="3M" class="tf-btn px-3 py-1 rounded text-xs font-mono font-bold border border-borderCol text-textMuted hover:text-textMain transition">3M</button>
+                        <button type="button" data-tf="6M" class="tf-btn px-3 py-1 rounded text-xs font-mono font-bold border border-accent bg-accent text-accentText transition">6M</button>
+                        <button type="button" data-tf="1A" class="tf-btn px-3 py-1 rounded text-xs font-mono font-bold border border-borderCol text-textMuted hover:text-textMain transition">1A</button>
+                        <button type="button" data-tf="5A" class="tf-btn px-3 py-1 rounded text-xs font-mono font-bold border border-borderCol text-textMuted hover:text-textMain transition">5A</button>
+                    </div>
+                    <span id="periodReturnBadge" class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-bgSub text-textMain border border-borderCol">—</span>
+                </div>
+
+                <!-- Contenedor del Canvas Chart.js -->
+                <div class="relative w-full h-64 sm:h-72 flex-1">
+                    <canvas id="historyChart"></canvas>
+                    <p id="chartFallbackMsg" class="hidden text-xs text-textMuted text-center py-12">Chart.js no disponible sin conexión.</p>
+                </div>
+
+                <!-- Métricas Clave debajo de la gráfica -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-4 border-t border-borderCol text-xs">
+                    <div>
+                        <span class="block text-textMuted text-[10px] uppercase tracking-wider font-semibold">Máximo 52 sem.</span>
+                        <span id="metricHigh52" class="font-mono font-bold text-textMain text-sm">—</span>
+                    </div>
+                    <div>
+                        <span class="block text-textMuted text-[10px] uppercase tracking-wider font-semibold">Mínimo 52 sem.</span>
+                        <span id="metricLow52" class="font-mono font-bold text-textMain text-sm">—</span>
+                    </div>
+                    <div>
+                        <span class="block text-textMuted text-[10px] uppercase tracking-wider font-semibold">Capitalización</span>
+                        <span id="metricCap" class="font-mono font-bold text-textMain text-sm">—</span>
+                    </div>
+                    <div>
+                        <span class="block text-textMuted text-[10px] uppercase tracking-wider font-semibold">Volumen / P/E</span>
+                        <span id="metricVolPe" class="font-mono font-bold text-textMain text-sm">—</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Análisis y Proyección IA (5 cols) -->
+            <div class="lg:col-span-5 bg-bgCard border border-borderCol rounded-lg p-5 shadow-sm border-t-4 border-t-accent2 flex flex-col justify-between">
+                <div>
+                    <div class="mb-3">
+                        <h3 class="font-serif text-xl font-bold text-textMain flex items-center gap-2">
+                            <svg class="w-5 h-5 text-accent2 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+                            <span id="analysisPanelTitle">Análisis y Proyección — IA</span>
+                        </h3>
+                        <p class="text-[11px] text-textMuted mt-0.5">Síntesis editorial basada en fundamentales, tendencia histórica y noticias de la edición.</p>
+                    </div>
+
+                    <div class="mb-4 flex items-center gap-2 flex-wrap">
+                        <span id="geminiBiasBadge" class="inline-flex items-center px-2.5 py-1 rounded text-[11px] font-bold uppercase tracking-wider border bias-neu">
+                            Sesgo: Neutral
+                        </span>
+                        <span id="geminiUpdatedTag" class="text-[10px] font-mono text-textMuted">Ref. Dic 2026</span>
+                    </div>
+
+                    <div id="geminiAnalysisContent" class="space-y-3.5 scaled-analysis text-textMain">
+                        <p id="geminiSummaryText"></p>
+                        <div class="bg-bgSub/70 border border-borderCol rounded-md p-3 space-y-2.5">
+                            <div>
+                                <h4 class="text-[10px] font-bold uppercase tracking-widest text-accent2 mb-1">Catalizadores clave</h4>
+                                <ul id="geminiCatalysts" class="list-disc list-inside text-xs space-y-1 text-textMain"></ul>
+                            </div>
+                            <div class="border-t border-borderCol pt-2">
+                                <h4 class="text-[10px] font-bold uppercase tracking-widest text-accent mb-1">Riesgos a vigilar</h4>
+                                <ul id="geminiRisks" class="list-disc list-inside text-xs space-y-1 text-textMain"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-5 pt-4 border-t border-borderCol">
+                    <button id="refreshGeminiBtn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-accent text-accentText text-xs font-bold uppercase tracking-wider hover:opacity-90 transition cursor-pointer">
+                        <svg id="geminiSpinner" class="w-4 h-4 hidden animate-spin" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                        </svg>
+                        <span id="refreshGeminiLabel">Generar análisis actualizado</span>
+                    </button>
+                    <p id="geminiStatusNote" class="text-[10px] text-textMuted text-center mt-2">
+                        Nota informativa: el análisis no constituye asesoría financiera personalizada.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Noticias relacionadas con el activo seleccionado -->
+        <section id="relatedAssetNewsSection" class="mb-8 bg-bgCard border border-borderCol rounded-lg p-4 shadow-sm">
+            <h3 class="text-[11px] font-bold uppercase tracking-widest text-textMuted mb-2.5">
+                Noticias relacionadas en la edición actual (<span id="relatedAssetLabel">IPC</span>)
+            </h3>
+            <div id="relatedAssetNewsList" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs"></div>
+        </section>
+
+        <!-- Selector de Bolsa / Mercado con Pestañas Anchas -->
+        <section class="mb-4 space-y-3">
+            <div id="exchangeTabs" class="w-full grid grid-cols-2 sm:grid-cols-5 border-y-2 border-textMain bg-bgCard divide-y sm:divide-y-0 sm:divide-x divide-borderCol">
+                <button type="button" data-ex="Todas" class="ex-btn py-3 px-3 text-xs font-bold uppercase tracking-wider bg-accent text-accentText transition">Todas</button>
+                <button type="button" data-ex="BMV" class="ex-btn py-3 px-3 text-xs font-bold uppercase tracking-wider text-textMain hover:bg-bgSub transition">México (BMV)</button>
+                <button type="button" data-ex="US" class="ex-btn py-3 px-3 text-xs font-bold uppercase tracking-wider text-textMain hover:bg-bgSub transition">EE. UU.</button>
+                <button type="button" data-ex="SSE" class="ex-btn py-3 px-3 text-xs font-bold uppercase tracking-wider text-textMain hover:bg-bgSub transition">Shanghái (SSE)</button>
+                <button type="button" data-ex="FAV" class="ex-btn py-3 px-3 text-xs font-bold uppercase tracking-wider text-textMain hover:bg-bgSub transition">★ Favoritos</button>
+            </div>
+
+            <!-- Buscador + Agregar emisora personalizada -->
+            <div class="flex flex-wrap items-center justify-between gap-2 no-print">
+                <input id="stockSearchInput" type="search" placeholder="Filtrar emisora o ticker..." class="px-3 py-1.5 text-xs bg-bgCard border border-borderCol rounded-md text-textMain focus:outline-none focus:ring-2 focus:ring-accent w-full sm:w-64 placeholder:text-textMuted">
+                <form id="addTickerForm" class="flex items-center gap-1.5 flex-wrap">
+                    <input id="newTickerSymbol" type="text" placeholder="Ticker (ej. AMXL.MX)" class="px-2.5 py-1.5 text-xs font-mono bg-bgCard border border-borderCol rounded-md text-textMain focus:outline-none w-36 uppercase placeholder:normal-case placeholder:font-sans placeholder:text-textMuted">
+                    <input id="newTickerName" type="text" placeholder="Nombre corto" class="px-2.5 py-1.5 text-xs bg-bgCard border border-borderCol rounded-md text-textMain focus:outline-none w-36 placeholder:text-textMuted">
+                    <select id="newTickerExchange" class="px-2 py-1.5 text-xs bg-bgCard border border-borderCol rounded-md text-textMain">
+                        <option value="BMV">BMV</option>
+                        <option value="US">US</option>
+                        <option value="SSE">SSE</option>
+                    </select>
+                    <button type="submit" class="px-3 py-1.5 rounded-md bg-accent2 text-white text-xs font-bold hover:opacity-90 transition">+ Seguimiento</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Tabla Interactiva Ordenable de Empresas -->
+        <section class="bg-bgCard border border-borderCol rounded-lg overflow-hidden shadow-sm">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-borderCol bg-bgSub text-[11px] font-bold uppercase tracking-wider text-textMuted">
+                            <th class="py-3 px-3 w-9 text-center" title="Favorito">★</th>
+                            <th class="py-3 px-3 cursor-pointer hover:text-textMain sort-th" data-sort="name">Empresa / Ticker ⇅</th>
+                            <th class="py-3 px-3">Bolsa</th>
+                            <th class="py-3 px-3 text-right cursor-pointer hover:text-textMain sort-th" data-sort="price">Precio ⇅</th>
+                            <th class="py-3 px-3 text-right cursor-pointer hover:text-textMain sort-th" data-sort="changePct">Var. Día ⇅</th>
+                            <th class="py-3 px-3 hidden sm:table-cell text-center">Tendencia</th>
+                            <th class="py-3 px-3 hidden md:table-cell text-right cursor-pointer hover:text-textMain sort-th" data-sort="capValue">Cap. Mercado ⇅</th>
+                            <th class="py-3 px-4 hidden lg:table-cell">Sesgo</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stocksTableBody" class="divide-y divide-borderCol text-sm"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de Página -->
+    <footer class="border-t border-borderCol bg-bgCard/70 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-textMuted">
+            <div>
+                <span class="font-serif font-bold text-textMain text-sm">El Briefing Global</span>
+                <span class="mx-2">|</span>
+                <span>Edición Geopolítica, Económica y Mercados</span>
+            </div>
+            <div class="flex items-center gap-3 flex-wrap justify-center no-print">
+                <button type="button" id="footerSourcesBtn" class="hover:text-accent underline">Fuentes oficiales</button>
+                <button type="button" id="footerExportBtn" class="hover:text-accent underline">Exportar edición JSON</button>
+                <button type="button" id="footerSettingsBtn" class="hover:text-accent underline">Configurar y automatización</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Vista Previa Rápida (Noticias) — CERRADO CORRECTAMENTE -->
+    <div id="previewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="bg-bgCard border border-borderCol rounded-xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="p-5 sm:p-6">
+                <div class="flex items-start justify-between gap-4 mb-3">
+                    <div class="flex items-center gap-2 flex-wrap" id="modalBadges"></div>
+                    <button id="closeModalBtn" type="button" class="p-1.5 rounded-md hover:bg-bgSub text-textMuted transition" aria-label="Cerrar vista previa">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+                <h3 id="modalTitle" class="font-serif text-2xl font-bold text-textMain leading-snug mb-2"></h3>
+                <p class="text-xs text-textMuted mb-4 flex items-center gap-2 flex-wrap">
+                    <span id="modalSource" class="font-bold text-accent2"></span>
+                    <span>•</span>
+                    <span id="modalTime"></span>
+                </p>
+                <div class="bg-bgSub/60 border border-borderCol rounded-lg p-4 mb-4 space-y-3">
+                    <div>
+                        <h4 class="text-[10px] font-bold uppercase tracking-widest text-accent mb-1">Qué pasó</h4>
+                        <p id="modalWhat" class="scaled-body text-textMain"></p>
+                    </div>
+                    <div class="border-t border-borderCol pt-3">
+                        <h4 class="text-[10px] font-bold uppercase tracking-widest text-accent2 mb-1">Por qué importa</h4>
+                        <p id="modalWhy" class="scaled-body text-textMain"></p>
+                    </div>
+                </div>
+
+                <!-- Nota personal sobre el artículo -->
+                <div class="mb-4">
+                    <label for="modalPersonalNote" class="block text-[10px] font-bold uppercase tracking-widest text-textMuted mb-1">Mi nota personal (se guarda en este navegador)</label>
+                    <textarea id="modalPersonalNote" rows="2" placeholder="Anota una idea, decisión o seguimiento..." class="w-full px-3 py-2 text-xs bg-bgSub/40 border border-borderCol rounded-lg text-textMain focus:outline-none focus:ring-2 focus:ring-accent2 placeholder:text-textMuted"></textarea>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <button id="modalSaveBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-borderCol text-xs font-bold hover:border-accent transition text-textMain">
+                            Guardar nota
+                        </button>
+                        <button id="modalReadBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-borderCol text-xs font-bold hover:border-accent2 transition text-textMain">
+                            Marcar leída
+                        </button>
+                        <button id="modalAnalyzeBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-bgSub text-accent2 border border-borderCol hover:border-accent2 text-xs font-bold transition">
+                            Analizar IA
+                        </button>
+                    </div>
+                    <a id="modalExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-accent text-accentText text-xs font-bold hover:opacity-90 transition">
+                        <span>Leer fuente original</span>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Directorio de Fuentes Oficiales -->
+    <div id="sourcesModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="sourcesModalTitle">
+        <div class="bg-bgCard border border-borderCol rounded-xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-borderCol flex items-center justify-between gap-2 bg-bgSub/50">
+                <div>
+                    <h3 id="sourcesModalTitle" class="font-serif text-xl font-bold text-textMain">Directorio de Fuentes y Gacetas Oficiales</h3>
+                    <p class="text-xs text-textMuted">Accesos directos a instituciones públicas, bancos centrales, bolsas y prensa de referencia.</p>
+                </div>
+                <button id="closeSourcesModalBtn" type="button" class="p-1.5 rounded-md hover:bg-bgSub text-textMuted transition" aria-label="Cerrar fuentes">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div id="sourcesModalBody" class="p-4 sm:p-5 overflow-y-auto space-y-5 text-xs"></div>
+        </div>
+    </div>
+
+    <!-- Modal de Configuración: IA / Claude Pro / Automatización / Fuentes RSS -->
+    <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+        <div class="bg-bgCard border border-borderCol rounded-xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-borderCol flex items-center justify-between gap-2 bg-bgSub/50">
+                <div>
+                    <h3 id="settingsModalTitle" class="font-serif text-xl font-bold text-textMain">Configuración, Claude Pro y Automatización</h3>
+                    <p class="text-xs text-textMuted">Conecta tu IA, importa ediciones de Claude Pro o administra tus fuentes RSS y respaldos.</p>
+                </div>
+                <button id="closeSettingsModalBtn" type="button" class="p-1.5 rounded-md hover:bg-bgSub text-textMuted transition" aria-label="Cerrar configuración">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Pestañas de configuración -->
+            <div class="flex border-b border-borderCol bg-bgCard px-4 gap-1 overflow-x-auto no-scrollbar">
+                <button type="button" data-stab="ai" class="stab-btn px-3 py-2.5 text-xs font-bold border-b-2 border-accent text-textMain whitespace-nowrap">IA (Gemini / Claude)</button>
+                <button type="button" data-stab="claudepro" class="stab-btn px-3 py-2.5 text-xs font-bold border-b-2 border-transparent text-textMuted hover:text-textMain whitespace-nowrap">Claude Pro (JSON)</button>
+                <button type="button" data-stab="automation" class="stab-btn px-3 py-2.5 text-xs font-bold border-b-2 border-transparent text-textMuted hover:text-textMain whitespace-nowrap">Automatización Diaria</button>
+                <button type="button" data-stab="feeds" class="stab-btn px-3 py-2.5 text-xs font-bold border-b-2 border-transparent text-textMuted hover:text-textMain whitespace-nowrap">Fuentes RSS y Datos</button>
+            </div>
+
+            <div class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-4 text-xs">
+                <!-- Tab 1: IA API -->
+                <div id="stab-ai" class="stab-panel space-y-4">
+                    <div class="bg-bgSub/60 border border-borderCol rounded-lg p-3 text-textMuted leading-relaxed">
+                        <strong class="text-textMain">Privacidad:</strong> las claves API que ingreses aquí se guardan únicamente en el <code class="font-mono">localStorage</code> de tu navegador y nunca se suben al repositorio. Para automatización diaria segura usa <strong>GitHub Secrets</strong>.
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="aiProviderSelect" class="block font-bold mb-1 text-textMain">Proveedor de IA</label>
+                            <select id="aiProviderSelect" class="w-full px-3 py-2 rounded-md border border-borderCol bg-bgCard text-textMain">
+                                <option value="local">Modo local / offline (sin API key)</option>
+                                <option value="gemini">Google Gemini API</option>
+                                <option value="claude">Anthropic Claude API</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="aiModelInput" class="block font-bold mb-1 text-textMain">Modelo (opcional)</label>
+                            <input id="aiModelInput" type="text" placeholder="Ej. gemini-2.5-flash" class="w-full px-3 py-2 rounded-md border border-borderCol bg-bgCard text-textMain font-mono">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="aiApiKeyInput" class="block font-bold mb-1 text-textMain">API Key</label>
+                        <input id="aiApiKeyInput" type="password" placeholder="Pega tu clave API (se guarda localmente)" class="w-full px-3 py-2 rounded-md border border-borderCol bg-bgCard text-textMain font-mono">
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button id="saveAiConfigBtn" type="button" class="px-4 py-2 rounded-md bg-accent text-accentText font-bold hover:opacity-90 transition">Guardar configuración IA</button>
+                        <button id="clearAiKeyBtn" type="button" class="px-3 py-2 rounded-md border border-borderCol hover:border-accent text-textMain font-bold transition">Borrar API Key</button>
+                        <span id="aiConfigStatus" class="text-[11px] text-textMuted"></span>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Claude Pro -->
+                <div id="stab-claudepro" class="stab-panel hidden space-y-4">
+                    <p class="text-textMuted leading-relaxed">
+                        Con tu suscripción de <strong class="text-textMain">Claude Pro</strong> (sin pagar API extra), copia el prompt maestro personalizado para tu estado y región, ejecútalo en Claude con búsqueda web activa y pega abajo el JSON resultante.
+                    </p>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-textMain">1. Prompt Maestro para hoy</span>
+                            <button id="copyClaudePromptBtn" type="button" class="px-3 py-1 rounded bg-accent2 text-white font-bold text-[11px] hover:opacity-90 transition">Copiar Prompt</button>
+                        </div>
+                        <textarea id="claudePromptPreview" rows="6" readonly class="w-full p-2.5 font-mono text-[11px] bg-bgSub/60 border border-borderCol rounded-lg text-textMain"></textarea>
+                    </div>
+                    <div class="space-y-2 border-t border-borderCol pt-3">
+                        <div class="flex items-center justify-between flex-wrap gap-2">
+                            <span class="font-bold text-textMain">2. Importar edición JSON de Claude Pro</span>
+                            <label class="px-3 py-1 rounded border border-borderCol bg-bgCard hover:border-accent font-bold cursor-pointer">
+                                Subir archivo .json
+                                <input id="importJsonFile" type="file" accept=".json,application/json" class="hidden">
+                            </label>
+                        </div>
+                        <textarea id="importJsonInput" rows="6" placeholder='Pega aquí el JSON {"schemaVersion":"1.0", "briefs":[...], "news":[...]}' class="w-full p-2.5 font-mono text-[11px] bg-bgCard border border-borderCol rounded-lg text-textMain"></textarea>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <button id="importJsonBtn" type="button" class="px-4 py-2 rounded-md bg-accent text-accentText font-bold hover:opacity-90 transition">Cargar y guardar edición</button>
+                            <span id="importJsonStatus" class="text-[11px] text-textMuted"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 3: Automatización -->
+                <div id="stab-automation" class="stab-panel hidden space-y-4">
+                    <div class="bg-bgSub/60 border border-borderCol rounded-lg p-3.5 space-y-2 leading-relaxed">
+                        <h4 class="font-bold text-textMain text-sm">Automatización diaria gratuita (GitHub Actions + Pages)</h4>
+                        <p class="text-textMuted">Este proyecto ya incluye <code class="font-mono">scripts/fetch_daily_briefing.py</code> (sin dependencias externas) y <code class="font-mono">.github/workflows/daily-briefing.yml</code> programado todos los días a las <strong>06:00 AM (hora Centro de México)</strong>.</p>
+                        <ol class="list-decimal list-inside space-y-1 text-textMain">
+                            <li>Sube esta carpeta a un repositorio de GitHub.</li>
+                            <li>Activa <strong>Settings → Pages → Source: GitHub Actions</strong>.</li>
+                            <li>(Opcional) Agrega <code class="font-mono">GEMINI_API_KEY</code>, <code class="font-mono">ANTHROPIC_API_KEY</code> y/o <code class="font-mono">BANXICO_TOKEN</code> en <strong>Secrets → Actions</strong>.</li>
+                            <li>En <strong>Actions</strong>, corre el flujo una vez con <em>Run workflow</em>.</li>
+                        </ol>
+                    </div>
+                    <div class="bg-bgCard border border-borderCol rounded-lg p-3.5 space-y-2">
+                        <h4 class="font-bold text-textMain">Servidor local Windows (PowerShell)</h4>
+                        <p class="text-textMuted">Ejecuta este comando dentro de la carpeta del proyecto (no requiere Python ni Node.js):</p>
+                        <code class="block p-2 rounded bg-bgSub font-mono text-[11px] text-textMain">.\scripts\run_local_server.ps1</code>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button id="exportCurrentEditionBtn" type="button" class="px-3 py-2 rounded-md border border-borderCol bg-bgCard hover:border-accent font-bold text-textMain">Descargar edición actual (.json)</button>
+                        <button id="downloadTemplateBtn" type="button" class="px-3 py-2 rounded-md border border-borderCol bg-bgCard hover:border-accent2 font-bold text-textMain">Descargar plantilla JSON</button>
+                    </div>
+                </div>
+
+                <!-- Tab 4: Fuentes RSS y Respaldos -->
+                <div id="stab-feeds" class="stab-panel hidden space-y-4">
+                    <div>
+                        <h4 class="font-bold text-textMain mb-2">Agregar feed RSS personalizado</h4>
+                        <form id="addFeedForm" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                            <input id="customFeedName" type="text" placeholder="Nombre del medio" class="sm:col-span-3 px-2.5 py-1.5 rounded border border-borderCol bg-bgCard text-textMain" required>
+                            <input id="customFeedUrl" type="url" placeholder="https://.../rss.xml" class="sm:col-span-4 px-2.5 py-1.5 rounded border border-borderCol bg-bgCard text-textMain font-mono" required>
+                            <select id="customFeedLevel" class="sm:col-span-2 px-2 py-1.5 rounded border border-borderCol bg-bgCard text-textMain">
+                                <option value="Internacional">Internacional</option>
+                                <option value="México" selected>México</option>
+                                <option value="Estatal">Estatal</option>
+                                <option value="Regional">Regional</option>
+                            </select>
+                            <select id="customFeedCategory" class="sm:col-span-2 px-2 py-1.5 rounded border border-borderCol bg-bgCard text-textMain">
+                                <option value="Geopolítica">Geopolítica</option>
+                                <option value="Economía y Bolsas">Economía</option>
+                                <option value="Políticas Públicas">Políticas Púb.</option>
+                                <option value="Empresas">Empresas</option>
+                                <option value="Anuncios Oficiales">Oficiales</option>
+                            </select>
+                            <button type="submit" class="sm:col-span-1 px-2 py-1.5 rounded bg-accent2 text-white font-bold hover:opacity-90">+</button>
+                        </form>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-textMain mb-1.5">Mis feeds RSS personalizados</h4>
+                        <div id="customFeedsList" class="space-y-1.5"></div>
+                    </div>
+                    <div id="rssRefreshLogWrap" class="hidden bg-bgSub/60 border border-borderCol rounded-lg p-3">
+                        <h4 class="font-bold text-textMain mb-1">Último registro de actualización RSS</h4>
+                        <pre id="rssRefreshLog" class="text-[10px] font-mono text-textMuted whitespace-pre-wrap max-h-28 overflow-y-auto"></pre>
+                    </div>
+                    <div class="border-t border-borderCol pt-3 space-y-2">
+                        <h4 class="font-bold text-textMain">Respaldo de mis datos locales</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <button id="exportBackupBtn" type="button" class="px-3 py-1.5 rounded border border-borderCol bg-bgCard hover:border-accent font-bold text-textMain">Exportar respaldo</button>
+                            <label class="px-3 py-1.5 rounded border border-borderCol bg-bgCard hover:border-accent2 font-bold text-textMain cursor-pointer">
+                                Restaurar respaldo
+                                <input id="importBackupFile" type="file" accept=".json,application/json" class="hidden">
+                            </label>
+                            <button id="clearLocalDataBtn" type="button" class="px-3 py-1.5 rounded border border-red-400/60 text-red-600 font-bold hover:bg-red-500/10">Restablecer caché local</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Burbuja Flotante Interactiva: Pregúntale a la IA (FUERA de #previewModal) -->
+    <button id="openGeminiDrawerBtn" type="button" class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-accent2 text-white shadow-xl hover:opacity-95 hover:scale-105 active:scale-95 transition transform text-xs font-bold tracking-wide border border-white/20 no-print" aria-label="Abrir chat Pregúntale a la IA">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+        <span>Pregúntale a la IA</span>
+    </button>
+
+    <!-- Backdrop ligero solo en móvil -->
+    <div id="geminiDrawerBackdrop" class="fixed inset-0 z-40 hidden bg-black/30 backdrop-blur-sm sm:hidden no-print" aria-hidden="true"></div>
+
+    <!-- Ventana Emergente Compacta tipo Chatbot: Pregúntale a la IA -->
+    <aside id="geminiDrawer" class="fixed bottom-20 right-4 sm:right-5 z-50 w-[calc(100vw-2rem)] sm:w-[380px] h-[540px] max-h-[calc(100vh-6.5rem)] bg-bgCard border border-borderCol rounded-2xl shadow-2xl transform translate-y-6 opacity-0 pointer-events-none transition-all duration-200 flex flex-col overflow-hidden no-print" role="dialog" aria-modal="true" aria-labelledby="geminiDrawerTitle">
+        <div class="p-3.5 border-b border-borderCol flex items-center justify-between gap-2 bg-bgSub/60">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-accent2 text-white flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+                </div>
+                <div>
+                    <h3 id="geminiDrawerTitle" class="font-serif text-base font-bold text-textMain leading-tight">Pregúntale a la IA</h3>
+                    <p id="aiDrawerProviderLabel" class="text-[10px] text-textMuted">Modo local · configurable en ⚙</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-1">
+                <button id="clearAiChatBtn" type="button" class="px-2 py-1 rounded text-[10px] font-bold text-textMuted hover:bg-bgSub transition" title="Limpiar conversación">Limpiar</button>
+                <button id="closeGeminiDrawerBtn" type="button" class="p-1.5 rounded-full hover:bg-bgSub text-textMuted transition" aria-label="Cerrar chat">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="p-3 border-b border-borderCol space-y-2 bg-bgCard">
+            <div>
+                <label for="aiContextMode" class="block text-[10px] font-bold uppercase tracking-widest text-textMuted mb-1">Contexto</label>
+                <select id="aiContextMode" class="w-full px-2.5 py-1.5 text-xs font-semibold bg-bgSub border border-borderCol rounded-lg text-textMain focus:outline-none focus:ring-2 focus:ring-accent2">
+                    <option value="filtered">Las notas filtradas actuales</option>
+                    <option value="single">Una nota específica</option>
+                    <option value="saved">Mis notas guardadas</option>
+                    <option value="topics">Por tema(s) de interés</option>
+                </select>
+            </div>
+
+            <div id="aiSingleNoteWrap" class="hidden">
+                <select id="aiSingleNoteSelect" class="w-full px-2.5 py-1.5 text-xs bg-bgCard border border-borderCol rounded-lg text-textMain focus:outline-none focus:ring-2 focus:ring-accent2"></select>
+            </div>
+
+            <div id="aiTopicsWrap" class="hidden space-y-1">
+                <div class="grid grid-cols-2 gap-1 text-[11px]">
+                    <label class="flex items-center gap-1.5 bg-bgSub/60 px-2 py-1 rounded border border-borderCol cursor-pointer">
+                        <input type="checkbox" class="ai-topic-cb" value="Geopolítica" checked>
+                        <span>Geopolítica</span>
+                    </label>
+                    <label class="flex items-center gap-1.5 bg-bgSub/60 px-2 py-1 rounded border border-borderCol cursor-pointer">
+                        <input type="checkbox" class="ai-topic-cb" value="Economía y Bolsas" checked>
+                        <span>Economía y Bolsas</span>
+                    </label>
+                    <label class="flex items-center gap-1.5 bg-bgSub/60 px-2 py-1 rounded border border-borderCol cursor-pointer">
+                        <input type="checkbox" class="ai-topic-cb" value="Políticas Públicas">
+                        <span>Políticas Públicas</span>
+                    </label>
+                    <label class="flex items-center gap-1.5 bg-bgSub/60 px-2 py-1 rounded border border-borderCol cursor-pointer">
+                        <input type="checkbox" class="ai-topic-cb" value="Empresas">
+                        <span>Empresas</span>
+                    </label>
+                    <label class="flex items-center gap-1.5 bg-bgSub/60 px-2 py-1 rounded border border-borderCol cursor-pointer col-span-2">
+                        <input type="checkbox" class="ai-topic-cb" value="Anuncios Oficiales">
+                        <span>Anuncios Oficiales</span>
+                    </label>
+                </div>
+            </div>
+
+            <p id="aiContextSummary" class="text-[10px] font-mono text-textMuted bg-bgSub/40 px-2 py-1 rounded border border-borderCol/70">
+                Contexto: 0 nota(s) seleccionada(s)
+            </p>
+        </div>
+
+        <div id="aiChatMessages" class="flex-1 overflow-y-auto p-3 space-y-2.5 text-xs leading-relaxed">
+            <div class="bg-bgSub/70 border border-borderCol rounded-xl p-2.5 text-textMain">
+                <p class="font-bold text-accent2 mb-0.5">¡Hola! ¿Qué quieres analizar?</p>
+                <p class="text-textMuted text-[11px]">Elige el contexto arriba y pregúntame sobre resúmenes, impacto económico o proyecciones. Puedes activar Gemini o Claude en el botón ⚙ Configurar.</p>
+            </div>
+        </div>
+
+        <div class="p-3 border-t border-borderCol bg-bgCard space-y-2">
+            <div class="flex flex-wrap gap-1" id="aiQuickChips">
+                <button type="button" data-prompt="Dame un resumen ejecutivo concreto con los 3 puntos clave." class="ai-chip px-2 py-1 rounded-full text-[10px] font-semibold bg-bgSub hover:bg-accent2 hover:text-white text-textMain border border-borderCol transition">Resumen ejecutivo</button>
+                <button type="button" data-prompt="¿Qué impacto directo tiene esto en México y en mi estado seleccionado?" class="ai-chip px-2 py-1 rounded-full text-[10px] font-semibold bg-bgSub hover:bg-accent2 hover:text-white text-textMain border border-borderCol transition">Impacto local</button>
+                <button type="button" data-prompt="Proyección a 3–6 meses basada en estas noticias." class="ai-chip px-2 py-1 rounded-full text-[10px] font-semibold bg-bgSub hover:bg-accent2 hover:text-white text-textMain border border-borderCol transition">Proyección 3–6m</button>
+                <button type="button" data-prompt="Principales riesgos y oportunidades para empresas e inversionistas." class="ai-chip px-2 py-1 rounded-full text-[10px] font-semibold bg-bgSub hover:bg-accent2 hover:text-white text-textMain border border-borderCol transition">Riesgos</button>
+            </div>
+            <form id="aiChatForm" class="flex items-center gap-1.5">
+                <input id="aiQuestionInput" type="text" placeholder="Escribe tu pregunta..." class="flex-1 px-3 py-2 text-xs bg-bgSub border border-borderCol rounded-full text-textMain focus:outline-none focus:ring-2 focus:ring-accent2 placeholder:text-textMuted">
+                <button id="aiSendBtn" type="submit" class="px-3.5 py-2 rounded-full bg-accent2 text-white text-xs font-bold hover:opacity-90 transition shrink-0">
+                    Enviar
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <!-- Notificación Toast -->
+    <div id="toastContainer" class="fixed bottom-5 left-5 z-50 space-y-2 pointer-events-none no-print"></div>
+
+    <!-- Datos fallback locales compatibles con file:// (generados junto con data/*.json) -->
+    <script src="data/latest.js"></script>
+    <script src="data/markets.js"></script>
+    <script src="data/archive/index.js"></script>
+    <!-- Lógica principal -->
+    <script src="assets/app.js"></script>
+</body>
+</html>

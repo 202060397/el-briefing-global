@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "1.0",
+  "id": "2026-12-24",
+  "date": "2026-12-24",
+  "dateLabel": "Jueves, 24 de diciembre de 2026",
+  "generatedAt": "2026-12-24T19:00:00-06:00",
+  "editionType": "demo",
+  "sourceLabel": "Edición histórica demo (24 Dic 2026)",
+  "briefSubtitle": "Edición histórica de ayer • 3 claves",
+  "aiProviderUsed": null,
+  "briefs": [
+    {
+      "tag": "Global",
+      "text": "Sesión abreviada en Wall Street cierra en verde con liderazgo de semiconductores y software."
+    },
+    {
+      "tag": "México",
+      "text": "Inflación quincenal muestra moderación en mercancías alimenticias y servicios turísticos."
+    },
+    {
+      "tag": "Regional",
+      "text": "Repunte de ocupación y flujo comercial en el corredor Veracruz–Boca del Río."
+    }
+  ],
+  "news": [
+    {
+      "id": "y-1",
+      "level": "Internacional",
+      "stateName": null,
+      "regionLabel": null,
+      "category": "Economía y Bolsas",
+      "isOfficial": false,
+      "title": "S&P 500 y NASDAQ cierran jornada previa a Navidad con ganancias moderadas",
+      "summary": "El bajo volumen típico de la fecha no impidió compras selectivas en emisoras tecnológicas de gran capitalización.",
+      "what": "Los índices estadounidenses hilaron su tercera sesión al alza de la semana.",
+      "why": "Consolida un cierre de año positivo para fondos globales.",
+      "source": "Reuters",
+      "time": "12:10 hrs",
+      "publishedAt": "2026-12-24T12:10:00-06:00",
+      "url": "https://www.reuters.com/markets/",
+      "tags": ["spx", "ixic", "wall street"]
+    },
+    {
+      "id": "y-2",
+      "level": "México",
+      "stateName": null,
+      "regionLabel": null,
+      "category": "Anuncios Oficiales",
+      "isOfficial": true,
+      "title": "INEGI reporta moderación en el componente no subyacente de la inflación quincenal",
+      "summary": "Energéticos y algunos agropecuarios mostraron estabilidad frente al cierre del mes previo.",
+      "what": "Se divulgó el índice correspondiente a la primera quincena de diciembre.",
+      "why": "Insumo clave para las proyecciones de tasas de Banxico en 2027.",
+      "source": "INEGI / El Economista",
+      "time": "06:30 hrs",
+      "publishedAt": "2026-12-24T06:30:00-06:00",
+      "url": "https://www.inegi.org.mx/sala-de-prensa/",
+      "tags": ["inegi", "inflacion", "banxico"]
+    },
+    {
+      "id": "y-3",
+      "level": "México",
+      "stateName": null,
+      "regionLabel": null,
+      "category": "Políticas Públicas",
+      "isOfficial": false,
+      "title": "Cámara de Comercio analiza impacto del ajuste salarial 2027 en costos operativos de PyMEs",
+      "summary": "Organismos empresariales proponen incentivos de capacitación y digitalización para elevar productividad.",
+      "what": "Se presentaron estimaciones sectoriales por región económica de cara a enero.",
+      "why": "Factor central en los márgenes del sector servicios y consumo doméstico.",
+      "source": "El Financiero",
+      "time": "10:15 hrs",
+      "publishedAt": "2026-12-24T10:15:00-06:00",
+      "url": "https://www.elfinanciero.com.mx/",
+      "tags": ["pymes", "salario", "consumo", "politica publica"]
+    },
+    {
+      "id": "y-4",
+      "level": "Regional",
+      "stateName": "Veracruz",
+      "regionLabel": "Golfo y Corredor Interoceánico",
+      "category": "Geopolítica",
+      "isOfficial": true,
+      "title": "Estados del Golfo acuerdan agenda conjunta de logística energética para 2027",
+      "summary": "Se prevén mesas trimestrales para agilizar trámites portuarios y seguridad carretera.",
+      "what": "Secretarías de desarrollo económico firmaron minuta técnica virtual.",
+      "why": "Eleva la competitividad regional para nuevas inversiones.",
+      "source": "Al Calor Político",
+      "time": "11:00 hrs",
+      "publishedAt": "2026-12-24T11:00:00-06:00",
+      "url": "https://www.alcalorpolitico.com/",
+      "tags": ["golfo", "veracruz", "energia", "logistica"]
+    }
+  ]
+}

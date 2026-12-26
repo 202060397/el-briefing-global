@@ -1,0 +1,233 @@
+/* Variable global de escala de fuente para accesibilidad sin romper el layout */
+:root {
+    --font-scale: 1;
+    /* Paleta por defecto: Financial Times */
+    --bg-main: #FFF1E5;
+    --bg-card: #FFFFFF;
+    --bg-sub: #F3E5D8;
+    --text-main: #1A1A1A;
+    --text-muted: #5A534C;
+    --border-col: #D8C9BC;
+    --accent: #990F3D;
+    --accent-2: #0D7680;
+    --accent-text: #FFFFFF;
+    --header-bg: #FFF1E5;
+    --ticker-bg: #262A33;
+    --ticker-text: #F5F5F5;
+    --pos: #0D7A5F;
+    --neg: #C02626;
+    --pos-soft: rgba(13, 122, 95, 0.12);
+    --neg-soft: rgba(192, 38, 38, 0.12);
+    --official-bg: rgba(13, 118, 128, 0.12);
+    --official-text: #0A5A62;
+}
+
+/* Paleta 2: The Economist */
+[data-theme="economist"] {
+    --bg-main: #FFFFFF;
+    --bg-card: #F8F8F8;
+    --bg-sub: #EFEFEF;
+    --text-main: #111111;
+    --text-muted: #4D4D4D;
+    --border-col: #D4D4D4;
+    --accent: #E3120B;
+    --accent-2: #121212;
+    --accent-text: #FFFFFF;
+    --header-bg: #FFFFFF;
+    --ticker-bg: #111111;
+    --ticker-text: #FFFFFF;
+    --pos: #0F766E;
+    --neg: #E3120B;
+    --pos-soft: rgba(15, 118, 110, 0.12);
+    --neg-soft: rgba(227, 18, 11, 0.12);
+    --official-bg: rgba(17, 17, 17, 0.08);
+    --official-text: #111111;
+}
+
+/* Paleta 3: New York Times / Clásico */
+[data-theme="nyt"] {
+    --bg-main: #FAF8F5;
+    --bg-card: #FFFFFF;
+    --bg-sub: #F0ECE6;
+    --text-main: #121212;
+    --text-muted: #595959;
+    --border-col: #D6D0C6;
+    --accent: #121212;
+    --accent-2: #9A7B4F;
+    --accent-text: #FFFFFF;
+    --header-bg: #FAF8F5;
+    --ticker-bg: #121212;
+    --ticker-text: #FAF8F5;
+    --pos: #15803D;
+    --neg: #B91C1C;
+    --pos-soft: rgba(21, 128, 61, 0.12);
+    --neg-soft: rgba(185, 28, 28, 0.12);
+    --official-bg: rgba(154, 123, 79, 0.16);
+    --official-text: #6B522D;
+}
+
+/* Paleta 4: Bloomberg / Terminal (Modo Oscuro) */
+[data-theme="bloomberg"] {
+    --bg-main: #0F1115;
+    --bg-card: #171A21;
+    --bg-sub: #212630;
+    --text-main: #F3F4F6;
+    --text-muted: #9CA3AF;
+    --border-col: #2B313C;
+    --accent: #F59E0B;
+    --accent-2: #38BDF8;
+    --accent-text: #0F1115;
+    --header-bg: #0F1115;
+    --ticker-bg: #000000;
+    --ticker-text: #F3F4F6;
+    --pos: #10B981;
+    --neg: #F43F5E;
+    --pos-soft: rgba(16, 185, 129, 0.18);
+    --neg-soft: rgba(244, 63, 94, 0.18);
+    --official-bg: rgba(56, 189, 248, 0.16);
+    --official-text: #7DD3FC;
+}
+
+/* Paleta 5: Monocle / Nórdico */
+[data-theme="monocle"] {
+    --bg-main: #F4F3EF;
+    --bg-card: #FFFFFF;
+    --bg-sub: #E8E6DF;
+    --text-main: #1F2421;
+    --text-muted: #58605B;
+    --border-col: #CFD0C8;
+    --accent: #2D4F3E;
+    --accent-2: #B85D3B;
+    --accent-text: #FFFFFF;
+    --header-bg: #F4F3EF;
+    --ticker-bg: #1F2421;
+    --ticker-text: #F4F3EF;
+    --pos: #2D6A4F;
+    --neg: #B85D3B;
+    --pos-soft: rgba(45, 106, 79, 0.12);
+    --neg-soft: rgba(184, 93, 59, 0.14);
+    --official-bg: rgba(45, 79, 62, 0.12);
+    --official-text: #234031;
+}
+
+/* Clases escalables para accesibilidad de lectura (A- / A / A+) */
+.scaled-headline { font-size: calc(1.12rem * var(--font-scale)); line-height: 1.32; }
+.scaled-body { font-size: calc(0.88rem * var(--font-scale)); line-height: 1.58; }
+.scaled-brief { font-size: calc(0.9rem * var(--font-scale)); line-height: 1.55; }
+.scaled-analysis { font-size: calc(0.92rem * var(--font-scale)); line-height: 1.62; }
+
+/* Animación de la cinta de mercados */
+@keyframes ticker-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+.ticker-track {
+    display: flex;
+    width: max-content;
+    animation: ticker-scroll 46s linear infinite;
+}
+.ticker-track:hover {
+    animation-play-state: paused;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.pos-color { color: var(--pos); }
+.neg-color { color: var(--neg); }
+
+.bias-pos {
+    background-color: var(--pos-soft);
+    color: var(--pos);
+    border-color: var(--pos);
+}
+.bias-neg {
+    background-color: var(--neg-soft);
+    color: var(--neg);
+    border-color: var(--neg);
+}
+.bias-neu {
+    background-color: var(--bg-sub);
+    color: var(--text-main);
+    border-color: var(--border-col);
+}
+
+.badge-official {
+    background-color: var(--official-bg);
+    color: var(--official-text);
+    border-color: var(--official-text);
+}
+
+/* Ajuste sutil para notas marcadas como leídas */
+.article-read {
+    opacity: 0.72;
+}
+.article-read:hover {
+    opacity: 1;
+}
+
+/* Estándar de contraste para selects en modo oscuro */
+[data-theme="bloomberg"] select option {
+    background-color: #171A21;
+    color: #F3F4F6;
+}
+
+/* Transición del toast */
+.toast-enter {
+    opacity: 0;
+    transform: translateY(10px);
+}
+.toast-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Formato limpio para imprimir / guardar como PDF */
+@media print {
+    body {
+        background: #FFFFFF !important;
+        color: #111111 !important;
+    }
+    .no-print,
+    #openGeminiDrawerBtn,
+    #geminiDrawer,
+    #geminiDrawerBackdrop,
+    #previewModal,
+    #settingsModal,
+    #sourcesModal,
+    #toastContainer,
+    #tickerBar {
+        display: none !important;
+    }
+    header {
+        position: static !important;
+        border-bottom: 2px solid #111111 !important;
+        box-shadow: none !important;
+        background: #FFFFFF !important;
+    }
+    #newsGrid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+    }
+    article {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #CCCCCC !important;
+        opacity: 1 !important;
+    }
+    .print-url {
+        display: block !important;
+        font-size: 9px;
+        color: #444444;
+        word-break: break-all;
+        margin-top: 4px;
+    }
+    a::after {
+        content: "";
+    }
+}
+
+.print-url {
+    display: none;
+}

@@ -1,0 +1,78 @@
+name: Actualizar El Briefing Global
+
+on:
+  schedule:
+    # Todos los días a las 12:00 UTC = 06:00 AM CST (Hora Centro de México)
+    - cron: '0 12 * * *'
+  workflow_dispatch:
+    inputs:
+      skip_ai:
+        description: 'Omitir resumen IA aunque haya API key'
+        required: false
+        default: 'false'
+      states:
+        description: 'Estados específicos separados por coma (vacío = todos)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: briefing-daily
+  cancel-in-progress: false
+
+jobs:
+  update-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Ejecutar pipeline diario (RSS + Mercados + IA opcional)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BANXICO_TOKEN: ${{ secrets.BANXICO_TOKEN }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL || 'claude-sonnet-4-20250514' }}
+          BRIEFING_STATES: ${{ github.event.inputs.states || vars.BRIEFING_STATES || '' }}
+        run: |
+          EXTRA_ARGS=""
+          if [ "${{ github.event.inputs.skip_ai }}" = "true" ]; then
+            EXTRA_ARGS="--skip-ai"
+          fi
+          python scripts/fetch_daily_briefing.py $EXTRA_ARGS
+
+      - name: Guardar edición del día en el repositorio
+        run: |
+          git config user.name "briefing-bot"
+          git config user.email "briefing-bot@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "Sin cambios en data/."
+          else
+            git commit -m "chore: edición diaria $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+      - name: Publicar en GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Subir artefacto web
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Desplegar sitio
+        id: deployment
+        uses: actions/deploy-pages@v4

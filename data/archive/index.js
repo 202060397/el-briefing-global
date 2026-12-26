@@ -1,0 +1,20 @@
+window.BRIEFING_ARCHIVE_INDEX = {
+  "schemaVersion": "1.0",
+  "editions": [
+    {
+      "id": "2026-12-25",
+      "label": "Hoy (25 Dic 2026)",
+      "dateLabel": "Viernes, 25 de diciembre de 2026",
+      "editionType": "demo",
+      "path": "data/latest.json"
+    },
+    {
+      "id": "2026-12-24",
+      "label": "Ayer (24 Dic 2026)",
+      "dateLabel": "Jueves, 24 de diciembre de 2026",
+      "editionType": "demo",
+      "path": "data/archive/2026-12-24.json"
+    }
+  ]
+}
+;

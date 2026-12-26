@@ -1,0 +1,377 @@
+{
+  "schemaVersion": "1.0",
+  "states": {
+    "Veracruz": {
+      "region": "Golfo y Corredor Interoceánico",
+      "officialGazette": {
+        "name": "Gaceta Oficial de Veracruz",
+        "url": "https://www.veracruz.gob.mx/gaceta-oficial/"
+      },
+      "altOfficialUrl": "https://www.editoraveracruz.gob.mx/",
+      "localFeeds": [
+        {
+          "name": "Al Calor Político",
+          "url": "https://news.google.com/rss/search?q=Veracruz+(economia+OR+gobierno+OR+puerto+OR+inversion+OR+gaceta)&hl=es-419&gl=MX&ceid=MX:es-419",
+          "siteUrl": "https://www.alcalorpolitico.com/",
+          "category": "Políticas Públicas",
+          "isOfficial": false
+        },
+        {
+          "name": "Gobierno de Veracruz / Oficial",
+          "url": "https://news.google.com/rss/search?q=%22Gaceta+Oficial%22+Veracruz+OR+%22Gobierno+de+Veracruz%22+decreto+OR+licitacion&hl=es-419&gl=MX&ceid=MX:es-419",
+          "siteUrl": "https://www.veracruz.gob.mx/gaceta-oficial/",
+          "category": "Anuncios Oficiales",
+          "isOfficial": true
+        }
+      ],
+      "regionalQuery": "\"Corredor Interoceánico\" OR Coatzacoalcos OR \"Puerto de Veracruz\" OR Xalapa OR \"Golfo de México\" economia"
+    },
+    "Ciudad de México": {
+      "region": "Valle de México y Zona Centro",
+      "officialGazette": {
+        "name": "Gaceta Oficial CDMX",
+        "url": "https://data.consejeria.cdmx.gob.mx/"
+      },
+      "localFeeds": [
+        {
+          "name": "CDMX Economía y Gobierno",
+          "url": "https://news.google.com/rss/search?q=%22Ciudad+de+México%22+OR+CDMX+(economia+OR+inversion+OR+movilidad+OR+gaceta+OR+presupuesto)&hl=es-419&gl=MX&ceid=MX:es-419",
+          "siteUrl": "https://data.consejeria.cdmx.gob.mx/",
+          "category": "Políticas Públicas",
+          "isOfficial": false
+        },
+        {
+          "name": "Gaceta Oficial CDMX",
+          "url": "https://news.google.com/rss/search?q=%22Gaceta+Oficial%22+CDMX+OR+%22Gobierno+de+la+Ciudad+de+México%22+anuncio&hl=es-419&gl=MX&ceid=MX:es-419",
+          "siteUrl": "https://data.consejeria.cdmx.gob.mx/",
+          "category": "Anuncios Oficiales",
+          "isOfficial": true
+        }
+      ],
+      "regionalQuery": "\"Valle de México\" OR AIFA OR \"Zona Metropolitana\" inversion OR infraestructura OR energia"
+    },
+    "Nuevo León": {
+      "region": "Noreste y Corredor Industrial T-MEC",
+      "officialGazette": {
+        "name": "Periódico Oficial NL",
+        "url": "https://www.nl.gob.mx/"
+      },
+      "localFeeds": [
+        {
+          "name": "Nuevo León Industria y Gobierno",
+          "url": "https://news.google.com/rss/search?q=%22Nuevo+León%22+OR+Monterrey+(nearshoring+OR+inversion+OR+parques+industriales+OR+gobierno)&hl=es-419&gl=MX&ceid=MX:es-419",
+          "siteUrl": "https://www.elnorte.com/",
+          "category": "Empresas",
+          "isOfficial": false
+        }
+      ],
+      "regionalQuery": "Noreste México OR Saltillo OR \"Ramos Arizpe\" OR \"Laredo\" aduana OR Tamaulipas comercio"
+    },
+    "Jalisco": {
+      "region": "Occidente y Pacífico Industrial",
+      "officialGazette": {
+        "name": "Periódico Oficial de Jalisco",
+        "url": "https://periodicooficial.jalisco.gob.mx/"
+      },
+      "localFeeds": [
+        {
+          "name": "El Informador (Últimas Noticias)",
+          "url": "https://www.informador.mx/rss/ultimas-noticias.xml",
+          "siteUrl": "https://www.informador.mx/",
+          "category": "Políticas Públicas",
+          "isOfficial": false
+        },
+        {
+          "name": "Jalisco Economía y Tech",
+          "url": "https://news.google.com/rss/search?q=Jalisco+OR+Guadalajara+(economia+OR+tecnologia+OR+exportaciones+OR+inversion)&hl=es-419&gl=MX&ceid=MX:es-419",
+          "siteUrl": "https://www.informador.mx/",
+          "category": "Empresas",
+          "isOfficial": false
+        }
+      ],
+      "regionalQuery": "Occidente México OR Manzanillo puerto OR Guadalajara semiconductores OR Colima logistica"
+    },
+    "Puebla": {
+      "region": "Centro-Oriente y Eje Automotriz",
+      "officialGazette": {
+        "name": "Periódico Oficial de Puebla",
+        "url": "https://periodicooficial.puebla.gob.mx/"
+      },
+      "localFeeds": [
+        {
+          "name": "Puebla Economía y Automotriz",
+          "url": "https://news.google.com/rss/search?q=Puebla+(automotriz+OR+inversion+OR+gobierno+OR+economia+OR+parque+industrial)&hl=es-419&gl=MX&ceid=MX:es-419",
+          "siteUrl": "https://www.elsoldepuebla.com.mx/",
+          "category": "Empresas",
+          "isOfficial": false
+        }
+      ],
+      "regionalQuery": "Puebla Tlaxcala OR \"arco norte\" OR corredor centro oriente inversion OR energia"
+    },
+    "Yucatán": {
+      "region": "Península de Yucatán y Sureste",
+      "officialGazette": {
+        "name": "Diario Oficial de Yucatán",
+        "url": "https://www.yucatan.gob.mx/gobierno/diario_oficial.php"
+      },
+      "localFeeds": [
+        {
+          "name": "Yucatán y Puerto de Progreso",
+          "url": "https://news.google.com/rss/search?q=Yucatán+OR+Mérida+(economia+OR+%22Puerto+de+Progreso%22+OR+inversion+OR+gobierno)&hl=es-419&gl=MX&ceid=MX:es-419",
+          "siteUrl": "https://www.yucatan.com.mx/",
+          "category": "Políticas Públicas",
+          "isOfficial": false
+        }
+      ],
+      "regionalQuery": "\"Península de Yucatán\" OR \"Tren Maya\" carga OR Campeche OR \"Quintana Roo\" economia"
+    },
+    "Guanajuato": {
+      "region": "Corredor Industrial del Bajío",
+      "officialGazette": {
+        "name": "Periódico Oficial de Guanajuato",
+        "url": "https://periodico.guanajuato.gob.mx/"
+      },
+      "localFeeds": [
+        {
+          "name": "Guanajuato y Bajío Industrial",
+          "url": "https://news.google.com/rss/search?q=Guanajuato+OR+León+OR+Silao+(autopartes+OR+economia+OR+inversion+OR+gobierno)&hl=es-419&gl=MX&ceid=MX:es-419",
+          "siteUrl": "https://www.am.com.mx/",
+          "category": "Economía y Bolsas",
+          "isOfficial": false
+        }
+      ],
+      "regionalQuery": "Bajío (automotriz OR manufactura OR inversion OR energia OR agua) (Querétaro OR Aguascalientes)"
+    },
+    "Baja California": {
+      "region": "Frontera Noroeste y Pacífico",
+      "officialGazette": {
+        "name": "Periódico Oficial de Baja California",
+        "url": "https://www.bajacalifornia.gob.mx/"
+      },
+      "localFeeds": [
+        {
+          "name": "Baja California Comercio y Aduanas",
+          "url": "https://news.google.com/rss/search?q=%22Baja+California%22+OR+Tijuana+OR+Mexicali+(aduana+OR+maquiladora+OR+economia+OR+inversion)&hl=es-419&gl=MX&ceid=MX:es-419",
+          "siteUrl": "https://www.elimparcial.com/",
+          "category": "Geopolítica",
+          "isOfficial": false
+        }
+      ],
+      "regionalQuery": "Tijuana San Diego comercio OR Sonora nearshoring OR Ensenada puerto"
+    },
+    "Querétaro": {
+      "region": "Bajío Aeroespacial y Centros de Datos",
+      "officialGazette": {
+        "name": "La Sombra de Arteaga (Qro)",
+        "url": "https://lasombradearteaga.segobqueretaro.gob.mx/"
+      },
+      "localFeeds": [
+        {
+          "name": "Querétaro Economía y Data Centers",
+          "url": "https://news.google.com/rss/search?q=Querétaro+(%22data+center%22+OR+aeroespacial+OR+inversion+OR+economia+OR+energia)&hl=es-419&gl=MX&ceid=MX:es-419",
+          "siteUrl": "https://www.diariodequeretaro.com.mx/",
+          "category": "Empresas",
+          "isOfficial": false
+        }
+      ],
+      "regionalQuery": "Querétaro Guanajuato \"San Luis Potosí\" (industrial OR energia OR logistica)"
+    },
+    "Chihuahua": {
+      "region": "Frontera Norte y Manufactura Exportadora",
+      "officialGazette": {
+        "name": "Periódico Oficial de Chihuahua",
+        "url": "https://www.chihuahua.gob.mx/"
+      },
+      "localFeeds": [
+        {
+          "name": "Chihuahua y Ciudad Juárez Comercio",
+          "url": "https://news.google.com/rss/search?q=Chihuahua+OR+%22Ciudad+Juárez%22+(exportaciones+OR+aduana+OR+inversion+OR+mineria)&hl=es-419&gl=MX&ceid=MX:es-419",
+          "siteUrl": "https://www.eldiariodechihuahua.mx/",
+          "category": "Geopolítica",
+          "isOfficial": false
+        }
+      ],
+      "regionalQuery": "\"Ciudad Juárez\" \"El Paso\" OR frontera norte comercio OR Chihuahua energia"
+    },
+    "Estado de México": {
+      "region": "Valle de México y Corredor Logístico",
+      "officialGazette": {
+        "name": "Gaceta del Gobierno (Edomex)",
+        "url": "https://legislacion.edomex.gob.mx/gacetas"
+      },
+      "localFeeds": [
+        {
+          "name": "Estado de México Economía y Logística",
+          "url": "https://news.google.com/rss/search?q=%22Estado+de+México%22+OR+Toluca+(inversion+OR+parques+industriales+OR+gobierno+OR+economia)&hl=es-419&gl=MX&ceid=MX:es-419",
+          "siteUrl": "https://www.elsoldetoluca.com.mx/",
+          "category": "Políticas Públicas",
+          "isOfficial": false
+        }
+      ],
+      "regionalQuery": "Toluca CDMX OR Cuautitlán logistica OR AIFA carga"
+    },
+    "Tabasco": {
+      "region": "Sureste Energético y Golfo Sur",
+      "officialGazette": {
+        "name": "Periódico Oficial de Tabasco",
+        "url": "https://tabasco.gob.mx/PeriodicoOficial"
+      },
+      "localFeeds": [
+        {
+          "name": "Tabasco Energía y Gobierno",
+          "url": "https://news.google.com/rss/search?q=Tabasco+OR+Villahermosa+(Pemex+OR+energia+OR+refineria+OR+economia+OR+inversion)&hl=es-419&gl=MX&ceid=MX:es-419",
+          "siteUrl": "https://www.elheraldodetabasco.com.mx/",
+          "category": "Anuncios Oficiales",
+          "isOfficial": false
+        }
+      ],
+      "regionalQuery": "Dos Bocas OR Coatzacoalcos Tabasco OR Pemex sureste energia"
+    }
+  },
+  "feeds": [
+    {
+      "id": "dof-sumario",
+      "name": "Diario Oficial de la Federación (DOF)",
+      "level": "México",
+      "category": "Anuncios Oficiales",
+      "isOfficial": true,
+      "url": "https://dof.gob.mx/sumario.xml",
+      "siteUrl": "https://www.dof.gob.mx/",
+      "maxItems": 6,
+      "enabled": true
+    },
+    {
+      "id": "banxico-comunicados",
+      "name": "Banxico — Comunicados y Política Monetaria",
+      "level": "México",
+      "category": "Anuncios Oficiales",
+      "isOfficial": true,
+      "url": "https://news.google.com/rss/search?q=site:banxico.org.mx+OR+%22Banco+de+México%22+(comunicado+OR+%22tasa+de+interés%22+OR+minuta)&hl=es-419&gl=MX&ceid=MX:es-419",
+      "siteUrl": "https://www.banxico.org.mx/rss/rss.html",
+      "maxItems": 4,
+      "enabled": true
+    },
+    {
+      "id": "inegi-prensa",
+      "name": "INEGI — Sala de Prensa e Indicadores",
+      "level": "México",
+      "category": "Anuncios Oficiales",
+      "isOfficial": true,
+      "url": "https://news.google.com/rss/search?q=INEGI+(inflación+OR+PIB+OR+IGAE+OR+empleo+OR+comunicado)&hl=es-419&gl=MX&ceid=MX:es-419",
+      "siteUrl": "https://www.inegi.org.mx/sistemas/rss/",
+      "maxItems": 4,
+      "enabled": true
+    },
+    {
+      "id": "el-economista",
+      "name": "El Economista (México)",
+      "level": "México",
+      "category": "Economía y Bolsas",
+      "isOfficial": false,
+      "url": "https://www.eleconomista.com.mx/rss/ultimas-noticias",
+      "siteUrl": "https://www.eleconomista.com.mx/",
+      "maxItems": 6,
+      "enabled": true
+    },
+    {
+      "id": "el-financiero",
+      "name": "El Financiero (México)",
+      "level": "México",
+      "category": "Empresas",
+      "isOfficial": false,
+      "url": "https://www.elfinanciero.com.mx/arc/outboundfeeds/rss/?outputType=xml",
+      "siteUrl": "https://www.elfinanciero.com.mx/",
+      "maxItems": 6,
+      "enabled": true
+    },
+    {
+      "id": "expansion-economia",
+      "name": "Expansión — Economía",
+      "level": "México",
+      "category": "Políticas Públicas",
+      "isOfficial": false,
+      "url": "https://expansion.mx/rss/economia",
+      "siteUrl": "https://expansion.mx/economia",
+      "maxItems": 4,
+      "enabled": true
+    },
+    {
+      "id": "bbc-mundo",
+      "name": "BBC Mundo (Internacional)",
+      "level": "Internacional",
+      "category": "Geopolítica",
+      "isOfficial": false,
+      "url": "https://feeds.bbci.co.uk/mundo/rss.xml",
+      "siteUrl": "https://www.bbc.com/mundo",
+      "maxItems": 5,
+      "enabled": true
+    },
+    {
+      "id": "elpais-economia",
+      "name": "EL PAÍS — Economía",
+      "level": "Internacional",
+      "category": "Economía y Bolsas",
+      "isOfficial": false,
+      "url": "https://feeds.elpais.com/mrss-s/pages/elpais/portada/economia",
+      "siteUrl": "https://elpais.com/economia/",
+      "maxItems": 4,
+      "enabled": true
+    },
+    {
+      "id": "elpais-internacional",
+      "name": "EL PAÍS — Internacional",
+      "level": "Internacional",
+      "category": "Geopolítica",
+      "isOfficial": false,
+      "url": "https://feeds.elpais.com/mrss-s/pages/elpais/portada/internacional",
+      "siteUrl": "https://elpais.com/internacional/",
+      "maxItems": 4,
+      "enabled": true
+    },
+    {
+      "id": "expansion-mundo",
+      "name": "Expansión — Mundo",
+      "level": "Internacional",
+      "category": "Geopolítica",
+      "isOfficial": false,
+      "url": "https://expansion.mx/rss/mundo",
+      "siteUrl": "https://expansion.mx/mundo",
+      "maxItems": 4,
+      "enabled": true
+    },
+    {
+      "id": "cnbc-economy",
+      "name": "CNBC — Global Economy",
+      "level": "Internacional",
+      "category": "Economía y Bolsas",
+      "isOfficial": false,
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258",
+      "siteUrl": "https://www.cnbc.com/economy/",
+      "maxItems": 4,
+      "enabled": true
+    },
+    {
+      "id": "gnews-empresas-global",
+      "name": "Empresas y Bolsas Globales (Google News)",
+      "level": "Internacional",
+      "category": "Empresas",
+      "isOfficial": false,
+      "url": "https://news.google.com/rss/search?q=(Fed+OR+ECB+OR+NVIDIA+OR+Wall+Street+OR+oro+OR+petróleo)+(mercados+OR+bolsa+OR+tasas)&hl=es-419&gl=MX&ceid=MX:es-419",
+      "siteUrl": "https://news.google.com/",
+      "maxItems": 4,
+      "enabled": true
+    }
+  ],
+  "officialPortals": [
+    { "level": "Internacional", "name": "Federal Reserve (EE. UU.)", "url": "https://www.federalreserve.gov/newsevents/pressreleases.htm", "desc": "Comunicados FOMC y tasas" },
+    { "level": "Internacional", "name": "Banco Central Europeo (BCE)", "url": "https://www.ecb.europa.eu/press/html/index.en.html", "desc": "Política monetaria eurozona" },
+    { "level": "Internacional", "name": "FMI — Comunicados", "url": "https://www.imf.org/es/News", "desc": "Perspectivas económicas globales" },
+    { "level": "Internacional", "name": "Reuters Markets", "url": "https://www.reuters.com/markets/", "desc": "Noticias y precios globales" },
+    { "level": "Internacional", "name": "Financial Times", "url": "https://www.ft.com/", "desc": "Geopolítica y finanzas" },
+    { "level": "México", "name": "Diario Oficial de la Federación (DOF)", "url": "https://www.dof.gob.mx/", "desc": "Decretos, leyes y reglas fiscales" },
+    { "level": "México", "name": "Banxico — Comunicados", "url": "https://www.banxico.org.mx/publicaciones-y-prensa/comunicados/comunicados-prensa.html", "desc": "Política monetaria y FIX" },
+    { "level": "México", "name": "INEGI — Sala de Prensa", "url": "https://www.inegi.org.mx/sala-de-prensa/", "desc": "Inflación, PIB, empleo e IGAE" },
+    { "level": "México", "name": "SHCP — Prensa y Finanzas Públicas", "url": "https://www.gob.mx/shcp", "desc": "Presupuesto y deuda pública" },
+    { "level": "México", "name": "Bolsa Mexicana de Valores (BMV)", "url": "https://www.bmv.com.mx/", "desc": "Eventos relevantes de emisoras" }
+  ]
+}
