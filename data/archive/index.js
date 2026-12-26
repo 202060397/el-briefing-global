@@ -5,8 +5,8 @@ window.BRIEFING_ARCHIVE_INDEX = {
       "id": "2026-12-25",
       "label": "Hoy (25 Dic 2026)",
       "dateLabel": "Viernes, 25 de diciembre de 2026",
-      "editionType": "demo",
-      "path": "data/latest.json"
+      "editionType": "automated",
+      "path": "data/archive/2026-12-25.json"
     },
     {
       "id": "2026-12-24",
@@ -16,5 +16,4 @@ window.BRIEFING_ARCHIVE_INDEX = {
       "path": "data/archive/2026-12-24.json"
     }
   ]
-}
-;
+};
