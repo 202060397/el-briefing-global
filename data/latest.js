@@ -1,11 +1,11 @@
 window.BRIEFING_LIVE_DATA = {
   "schemaVersion": "1.0",
-  "id": "2026-12-25",
-  "date": "2026-12-25",
-  "dateLabel": "Viernes, 25 de diciembre de 2026",
-  "generatedAt": "2026-12-25T22:40:36.507815-06:00",
+  "id": "2026-12-26",
+  "date": "2026-12-26",
+  "dateLabel": "Sábado, 26 de diciembre de 2026",
+  "generatedAt": "2026-12-26T06:40:07.915815-06:00",
   "editionType": "automated",
-  "sourceLabel": "Automatizada · 25 fuentes · 22:40 hrs",
+  "sourceLabel": "Automatizada · 25 fuentes · 06:40 hrs",
   "briefSubtitle": "Edición automatizada · 65 notas verificadas",
   "aiProviderUsed": null,
   "feedMeta": {
@@ -31,7 +31,7 @@ window.BRIEFING_LIVE_DATA = {
   "briefs": [
     {
       "tag": "Global",
-      "text": "China advierte de un caos económico mundial por la ley estadounidense sobre chips (BBC Mundo (Internacional))."
+      "text": "Al menos 17 muertos en Esmeraldas, Ecuador, tras lluvias intensas vinculadas a El Niño (BBC Mundo (Internacional))."
     },
     {
       "tag": "México",
@@ -39,7 +39,7 @@ window.BRIEFING_LIVE_DATA = {
     },
     {
       "tag": "Estatal",
-      "text": "Reportan avistamiento de buque de guerra de EU frente a costa de Cuba (El Informador (Últimas Noticias))."
+      "text": "Clima del puerto de Veracruz: probabilidad de lluvia y temperaturas del 26 de diciembre (Infobae)."
     }
   ],
   "news": [
@@ -55,8 +55,8 @@ window.BRIEFING_LIVE_DATA = {
       "what": "Decreto por el que se expropia por causa de utilidad pública la superficie de 04-79-23 hectáreas del ejido \"El Cafetal\", municipio de Bacalar, estado de Quintana Roo, a favor de Tren Maya, S.A. de C.V.",
       "why": "Publicación o comunicado oficial (Diario Oficial de la Federación (DOF)) con posible impacto normativo, presupuestal o regulatorio en el ámbito federal.",
       "source": "Diario Oficial de la Federación (DOF)",
-      "time": "22:40 hrs",
-      "publishedAt": "2026-12-25T22:40:36.507815-06:00",
+      "time": "06:40 hrs",
+      "publishedAt": "2026-12-26T06:40:07.915815-06:00",
       "url": "https://dof.gob.mx/nota_detalle.php?codigo=5808897&fecha=24%2F12%2F2026",
       "tags": [
         "méxico",
@@ -75,8 +75,8 @@ window.BRIEFING_LIVE_DATA = {
       "what": "Convenio de Coordinación que celebran la Secretaría de Gobernación y el Instituto Electoral del Estado de Campeche, para promover la adopción, el uso y la certificación de la Clave Única de Registro de Población (CURP), entre las personas usuarias del IEEC.",
       "why": "Publicación o comunicado oficial (Diario Oficial de la Federación (DOF)) con posible impacto normativo, presupuestal o regulatorio en el ámbito federal.",
       "source": "Diario Oficial de la Federación (DOF)",
-      "time": "22:40 hrs",
-      "publishedAt": "2026-12-25T22:40:36.507815-06:00",
+      "time": "06:40 hrs",
+      "publishedAt": "2026-12-26T06:40:07.915815-06:00",
       "url": "https://dof.gob.mx/nota_detalle.php?codigo=5808900&fecha=24%2F12%2F2026",
       "tags": [
         "méxico",
@@ -95,8 +95,8 @@ window.BRIEFING_LIVE_DATA = {
       "what": "Aviso por el que se da a conocer que la Secretaría de Hacienda y Crédito Público autoriza al Servicio de Protección Federal, órgano administrativo desconcentrado de la Secretaría de Seguridad y Protección Ciudadana, las tarifas de productos y aprovechamientos para el ejercicio…",
       "why": "Publicación o comunicado oficial (Diario Oficial de la Federación (DOF)) con posible impacto normativo, presupuestal o regulatorio en el ámbito federal.",
       "source": "Diario Oficial de la Federación (DOF)",
-      "time": "22:40 hrs",
-      "publishedAt": "2026-12-25T22:40:36.507815-06:00",
+      "time": "06:40 hrs",
+      "publishedAt": "2026-12-26T06:40:07.915815-06:00",
       "url": "https://dof.gob.mx/nota_detalle.php?codigo=5808902&fecha=24%2F12%2F2026",
       "tags": [
         "méxico",
@@ -116,8 +116,8 @@ window.BRIEFING_LIVE_DATA = {
       "what": "Convenio por el que se prorroga la vigencia del diverso que celebran la Secretaría de Hacienda y Crédito Público y el Estado de Sonora, para la internación e importación temporal de vehículos al Estado de Sonora, publicado en el Diario Oficial de la Federación el 25 de noviembre…",
       "why": "Publicación o comunicado oficial (Diario Oficial de la Federación (DOF)) con posible impacto normativo, presupuestal o regulatorio en el ámbito federal.",
       "source": "Diario Oficial de la Federación (DOF)",
-      "time": "22:40 hrs",
-      "publishedAt": "2026-12-25T22:40:36.507815-06:00",
+      "time": "06:40 hrs",
+      "publishedAt": "2026-12-26T06:40:07.915815-06:00",
       "url": "https://dof.gob.mx/nota_detalle.php?codigo=5808904&fecha=24%2F12%2F2026",
       "tags": [
         "méxico",
@@ -126,60 +126,174 @@ window.BRIEFING_LIVE_DATA = {
       ]
     },
     {
-      "id": "rss-9b01829209a5",
+      "id": "rss-55f309d3047a",
       "level": "Estatal",
-      "stateName": "Jalisco",
-      "regionLabel": "Occidente y Pacífico Industrial",
+      "stateName": "Veracruz",
+      "regionLabel": "Golfo y Corredor Interoceánico",
+      "category": "Geopolítica",
+      "isOfficial": false,
+      "title": "Clima del puerto de Veracruz: probabilidad de lluvia y temperaturas del 26 de diciembre",
+      "summary": "Clima del puerto de Veracruz: probabilidad de lluvia y temperaturas del 26 de diciembre Infobae",
+      "what": "Clima del puerto de Veracruz: probabilidad de lluvia y temperaturas del 26 de diciembre Infobae",
+      "why": "Contexto estratégico que conviene seguir para anticipar ajustes económicos, comerciales o regulatorios.",
+      "source": "Infobae",
+      "time": "06:16 hrs",
+      "publishedAt": "2026-12-26T06:16:00-06:00",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOV3R3WlpDZTA5ZVdWbUhpSXJ4bjBaN2JkWXVxNDlCa1J6UnZkdGRBVnV6VDdXNjJxY3JCLXR2cVBobU9OWWZ6RHdLSHJyRWEzNUtnUk50R21EZWdvXzdETUk5Mk9vMzRjNmRWSWg5el93YVl4Y3RpSHdwSWFSYUk0c0M3N2dQcXloclkxd2V4M3hVSnk4UG9PODYxQi1TWE1taEo3WlIySU9KZmlDam51NVNIbWlKdkNMVDhvSTFnam4zX2xqaDlVbdIB4wFBVV95cUxNb21sQjRIa05Fb0Q1eUN6ZENoZW1iVXE0Smd4WV9pTjFvWjlEV2tsaVBYSVlWd2dtSkhsZnI2QVJpRjR0eHA1QlJ4TEJaUVIzQUJ2bDdIck5KeEtBUVYxQmI4LS1wMVRHZXRQNGhRX0Y2NEtwT3JKbEZnMkd2bTRaSlM4UjVWemlySE5WZWsybDFXbGlKSWhRRUdpQ3BBMzJRZ01qTlRNVUxmZVp4eUZ5c1RqUllVZjk5V3dfXzJIclh3UE9LRUxHZDc4eE82MFRxTmI2d0F5eHNRMW9rM0EyOVVyMA?oc=5",
+      "tags": [
+        "estatal"
+      ]
+    },
+    {
+      "id": "rss-6fccbc01124a",
+      "level": "Internacional",
+      "stateName": null,
+      "regionLabel": null,
+      "category": "Geopolítica",
+      "isOfficial": false,
+      "title": "Al menos 17 muertos en Esmeraldas, Ecuador, tras lluvias intensas vinculadas a El Niño",
+      "summary": "Las lluvias torrenciales se han relacionado al fenómeno climático El Niño que, de acuerdo con los expertos, es el más fuerte desde que comenzaron los registros modernos.",
+      "what": "Las lluvias torrenciales se han relacionado al fenómeno climático El Niño que, de acuerdo con los expertos, es el más fuerte desde que comenzaron los registros modernos.",
+      "why": "Contexto estratégico que conviene seguir para anticipar ajustes económicos, comerciales o regulatorios.",
+      "source": "BBC Mundo (Internacional)",
+      "time": "06:06 hrs",
+      "publishedAt": "2026-12-26T06:06:51-06:00",
+      "url": "https://www.bbc.com/mundo/articles/c9622zv2yyd0o?at_medium=RSS&at_campaign=rss",
+      "tags": [
+        "internacional"
+      ]
+    },
+    {
+      "id": "rss-8b37ece29d46",
+      "level": "México",
+      "stateName": null,
+      "regionLabel": null,
       "category": "Economía y Bolsas",
       "isOfficial": false,
-      "title": "Reportan avistamiento de buque de guerra de EU frente a costa de Cuba",
-      "summary": "Estados Unidos estableció una ruta especial para vuelos internacionales hacia Miami mientras Trump evalúa posibles acciones contra Cuba",
-      "what": "Estados Unidos estableció una ruta especial para vuelos internacionales hacia Miami mientras Trump evalúa posibles acciones contra Cuba",
+      "title": "¿Dónde hará más frío este sábado 26 de diciembre en México?",
+      "summary": "El clima este sábado estará marcado por el ingreso del frente frío 15, temperaturas bajo cero en 19 estados y lluvias fuertes en cuatro entidades del sureste mexicano, de acuerdo con el SMN.",
+      "what": "El clima este sábado estará marcado por el ingreso del frente frío 15, temperaturas bajo cero en 19 estados y lluvias fuertes en cuatro entidades del sureste mexicano, de acuerdo con el SMN.",
       "why": "Señal relevante para valuaciones bursátiles, tasas de interés, materias primas o tipo de cambio USD/MXN.",
-      "source": "El Informador (Últimas Noticias)",
-      "time": "22:25 hrs",
-      "publishedAt": "2026-12-25T22:25:00-06:00",
-      "url": "https://www.informador.mx/internacional/reportan-avistamiento-de-buque-de-guerra-de-eu-frente-a-costa-de-cuba-20261225-0071.html",
+      "source": "El Economista (México)",
+      "time": "06:00 hrs",
+      "publishedAt": "2026-12-26T06:00:00-06:00",
+      "url": "https://www.eleconomista.com.mx/estados/hara-frio-sabado-26-diciembre-mexico-20261226-850731.html",
       "tags": [
-        "estatal"
+        "méxico"
       ]
     },
     {
-      "id": "rss-fd64331b53c5",
+      "id": "rss-640856f7d970",
+      "level": "México",
+      "stateName": null,
+      "regionLabel": null,
+      "category": "Economía y Bolsas",
+      "isOfficial": false,
+      "title": "Ely Guerra dará concierto gratuito en el Zócalo este sábado: horario y actividades",
+      "summary": "Como parte del festival Luces de Invierno 2026, la cantante mexicana encabezará la jornada musical del 26 de diciembre en la Plaza de la Constitución. Caroh y La Texana también se presentarán.",
+      "what": "Como parte del festival Luces de Invierno 2026, la cantante mexicana encabezará la jornada musical del 26 de diciembre en la Plaza de la Constitución. Caroh y La Texana también se presentarán.",
+      "why": "Señal relevante para valuaciones bursátiles, tasas de interés, materias primas o tipo de cambio USD/MXN.",
+      "source": "El Economista (México)",
+      "time": "06:00 hrs",
+      "publishedAt": "2026-12-26T06:00:00-06:00",
+      "url": "https://www.eleconomista.com.mx/arteseideas/ely-guerra-dara-concierto-gratuito-zocalo-sabado-horario-actividades-20261226-850730.html",
+      "tags": [
+        "méxico"
+      ]
+    },
+    {
+      "id": "rss-5c25f6c21a03",
+      "level": "Internacional",
+      "stateName": null,
+      "regionLabel": null,
+      "category": "Geopolítica",
+      "isOfficial": false,
+      "title": "\"El hijo del oligarca\": la misteriosa muerte de un joven de 19 años que relata uno de los mejores libros de 2026",
+      "summary": "El fascinante libro del periodista y autor estadounidense Patrick Radden Keefe sobre la muerte verídica de Zac Brettler a los 19 años fue el éxito literario más aclamado del año.",
+      "what": "El fascinante libro del periodista y autor estadounidense Patrick Radden Keefe sobre la muerte verídica de Zac Brettler a los 19 años fue el éxito literario más aclamado del año.",
+      "why": "Contexto estratégico que conviene seguir para anticipar ajustes económicos, comerciales o regulatorios.",
+      "source": "BBC Mundo (Internacional)",
+      "time": "04:25 hrs",
+      "publishedAt": "2026-12-26T04:25:37-06:00",
+      "url": "https://www.bbc.com/mundo/articles/cq0llgpy6g00o?at_medium=RSS&at_campaign=rss",
+      "tags": [
+        "internacional"
+      ]
+    },
+    {
+      "id": "rss-e7fd56494036",
       "level": "Estatal",
       "stateName": "Jalisco",
       "regionLabel": "Occidente y Pacífico Industrial",
       "category": "Políticas Públicas",
       "isOfficial": false,
-      "title": "Cómo proteger tus cuentas bancarias si te roban el teléfono",
-      "summary": "El robo de un celular puede poner en riesgo información personal y financiera",
-      "what": "El robo de un celular puede poner en riesgo información personal y financiera",
+      "title": "J.K. Rowling defiende la elección de Paapa Essiedu como Snape en la serie de Harry Potter",
+      "summary": "La autora de Harry Potter insistió, a través de una serie de publicaciones en X, en que el actor británico-ghanés es ideal para el papel debido a su gran entendimiento sobre la complejidad del personaje",
+      "what": "La autora de Harry Potter insistió, a través de una serie de publicaciones en X, en que el actor británico-ghanés es ideal para el papel debido a su gran entendimiento sobre la complejidad del personaje",
       "why": "Incidencia directa en reglas económicas, tasas, gasto público o incentivos de inversión para empresas y ciudadanos.",
       "source": "El Informador (Últimas Noticias)",
-      "time": "22:15 hrs",
-      "publishedAt": "2026-12-25T22:15:00-06:00",
-      "url": "https://www.informador.mx/economia/como-proteger-tus-cuentas-bancarias-si-te-roban-el-telefono-20261223-0107.html",
+      "time": "03:40 hrs",
+      "publishedAt": "2026-12-26T03:40:00-06:00",
+      "url": "https://www.informador.mx/entretenimiento/series-jk-rowling-defiende-la-eleccion-de-paapa-essiedu-como-snape-en-la-serie-de-harry-potter-20261226-0020.html",
       "tags": [
         "estatal"
       ]
     },
     {
-      "id": "rss-b98c644c551c",
+      "id": "rss-74a424769b17",
       "level": "Estatal",
       "stateName": "Jalisco",
       "regionLabel": "Occidente y Pacífico Industrial",
       "category": "Políticas Públicas",
       "isOfficial": false,
-      "title": "Victoria navideña para los Charros en Nayarit",
-      "summary": "Con una destacada actuación de Luis Iván Rodríguez, los Charros vencieron 4-0 a Jaguares en el primer juego de la serie",
-      "what": "Con una destacada actuación de Luis Iván Rodríguez, los Charros vencieron 4-0 a Jaguares en el primer juego de la serie",
+      "title": "\"Last Christmas\" hace récord a 10 años de la muerte de George Michael",
+      "summary": "El emblemático tema navideño volvió a colocarse en lo más alto de las listas de popularidad del Reino Unido por tercera ocasión",
+      "what": "El emblemático tema navideño volvió a colocarse en lo más alto de las listas de popularidad del Reino Unido por tercera ocasión",
       "why": "Incidencia directa en reglas económicas, tasas, gasto público o incentivos de inversión para empresas y ciudadanos.",
       "source": "El Informador (Últimas Noticias)",
-      "time": "22:10 hrs",
-      "publishedAt": "2026-12-25T22:10:00-06:00",
-      "url": "https://www.informador.mx/deportes/charros-de-jalisco-blanquea-a-jaguares-de-nayarit-en-navidad-20261225-0069.html",
+      "time": "03:20 hrs",
+      "publishedAt": "2026-12-26T03:20:00-06:00",
+      "url": "https://www.informador.mx/entretenimiento/musica-last-christmashace-record-en-listas-britanicas-a-10-anos-de-la-muerte-de-george-michael-20261226-0019.html",
       "tags": [
         "estatal"
+      ]
+    },
+    {
+      "id": "rss-17721ca1259f",
+      "level": "Estatal",
+      "stateName": "Jalisco",
+      "regionLabel": "Occidente y Pacífico Industrial",
+      "category": "Geopolítica",
+      "isOfficial": false,
+      "title": "Un muerto y trece heridos en Kiev en ataque ruso tras terminar la tregua de Navidad",
+      "summary": "El alcalde de la capital de Ucrania, Vitali Klichkó, señaló que partes de la ciudad se quedaron sin suministro de agua como consecuencia del ataque",
+      "what": "El alcalde de la capital de Ucrania, Vitali Klichkó, señaló que partes de la ciudad se quedaron sin suministro de agua como consecuencia del ataque",
+      "why": "Contexto estratégico que conviene seguir para anticipar ajustes económicos, comerciales o regulatorios.",
+      "source": "El Informador (Últimas Noticias)",
+      "time": "02:25 hrs",
+      "publishedAt": "2026-12-26T02:25:00-06:00",
+      "url": "https://www.informador.mx/internacional/guerra-un-muerto-y-trece-heridos-en-kiev-en-ataque-ruso-tras-terminar-la-tregua-de-navidad-20261226-0018.html",
+      "tags": [
+        "estatal"
+      ]
+    },
+    {
+      "id": "rss-d582dc0ccc1f",
+      "level": "Internacional",
+      "stateName": null,
+      "regionLabel": null,
+      "category": "Geopolítica",
+      "isOfficial": false,
+      "title": "6 factores que explican el sorpresivo y espectacular colapso de la Unión Soviética hace 35 años (y su impacto hasta nuestros días)",
+      "summary": "La Unión de Repúblicas Socialistas Soviéticas (URSS) era un enorme y poderoso Estado integrado por 15 repúblicas, que llegó a tener una enorme influencia política, económica y tecnológica. ¿Cómo se explica su disolución tan rápida e inesperada, que se oficializó en la Navidad de…",
+      "what": "La Unión de Repúblicas Socialistas Soviéticas (URSS) era un enorme y poderoso Estado integrado por 15 repúblicas, que llegó a tener una enorme influencia política, económica y tecnológica. ¿Cómo se explica su disolución tan rápida e inesperada, que se oficializó en la Navidad de…",
+      "why": "Contexto estratégico que conviene seguir para anticipar ajustes económicos, comerciales o regulatorios.",
+      "source": "BBC Mundo (Internacional)",
+      "time": "22:59 hrs",
+      "publishedAt": "2026-12-25T22:59:27-06:00",
+      "url": "https://www.bbc.com/mundo/articles/c65y178j7zx5o?at_medium=RSS&at_campaign=rss",
+      "tags": [
+        "internacional"
       ]
     },
     {
@@ -395,44 +509,6 @@ window.BRIEFING_LIVE_DATA = {
       ]
     },
     {
-      "id": "rss-50954a56cee1",
-      "level": "México",
-      "stateName": null,
-      "regionLabel": null,
-      "category": "Economía y Bolsas",
-      "isOfficial": false,
-      "title": "Al menos 17 muertos por deslizamientos de tierra en Ecuador tras lluvias intensas",
-      "summary": "Las precipitaciones, que comenzaron durante la Nochebuena y se prolongaron hasta el viernes, también provocaron inundaciones, desbordamientos de ríos, daños en viviendas y bloqueos de carreteras.",
-      "what": "Las precipitaciones, que comenzaron durante la Nochebuena y se prolongaron hasta el viernes, también provocaron inundaciones, desbordamientos de ríos, daños en viviendas y bloqueos de carreteras.",
-      "why": "Señal relevante para valuaciones bursátiles, tasas de interés, materias primas o tipo de cambio USD/MXN.",
-      "source": "El Economista (México)",
-      "time": "19:44 hrs",
-      "publishedAt": "2026-12-25T19:44:26-06:00",
-      "url": "https://www.eleconomista.com.mx/internacionales/17-muertos-deslizamientos-tierra-ecuador-lluvias-intensas-20261225-850745.html",
-      "tags": [
-        "méxico"
-      ]
-    },
-    {
-      "id": "rss-15065c7403fb",
-      "level": "México",
-      "stateName": null,
-      "regionLabel": null,
-      "category": "Políticas Públicas",
-      "isOfficial": false,
-      "title": "Estados Unidos aspira a reconfigurar el comercio internacional",
-      "summary": "Un sistema económico internacional reequilibrado conllevaría unos aranceles promedio de EU más altos, una mayor apertura del mercado y un aumento del consumo interno de otras economías, y medidas para abordar el exceso de capacidad, de acuerdo con la USTR.",
-      "what": "Un sistema económico internacional reequilibrado conllevaría unos aranceles promedio de EU más altos, una mayor apertura del mercado y un aumento del consumo interno de otras economías, y medidas para abordar el exceso de capacidad, de acuerdo con la USTR.",
-      "why": "Incidencia directa en reglas económicas, tasas, gasto público o incentivos de inversión para empresas y ciudadanos.",
-      "source": "El Economista (México)",
-      "time": "19:17 hrs",
-      "publishedAt": "2026-12-25T19:17:33-06:00",
-      "url": "https://www.eleconomista.com.mx/empresas/estados-unidos-aspira-reconfigurar-comercio-internacional-20261225-850744.html",
-      "tags": [
-        "méxico"
-      ]
-    },
-    {
       "id": "rss-4f7824ffcb55",
       "level": "Internacional",
       "stateName": null,
@@ -447,25 +523,6 @@ window.BRIEFING_LIVE_DATA = {
       "time": "18:01 hrs",
       "publishedAt": "2026-12-25T18:01:10-06:00",
       "url": "https://www.bbc.com/mundo/watch/cm1dd3evvpx4o?at_medium=RSS&at_campaign=rss",
-      "tags": [
-        "internacional"
-      ]
-    },
-    {
-      "id": "rss-e031d402a829",
-      "level": "Internacional",
-      "stateName": null,
-      "regionLabel": null,
-      "category": "Geopolítica",
-      "isOfficial": false,
-      "title": "La historia sobre un acto de bondad que se hizo viral la Navidad pasada (y cómo siguieron sus vidas)",
-      "summary": "Rob y Dianne Parsons invitaron a un hombre a su casa y vivió con ellos durante 45 años.",
-      "what": "Rob y Dianne Parsons invitaron a un hombre a su casa y vivió con ellos durante 45 años.",
-      "why": "Contexto estratégico que conviene seguir para anticipar ajustes económicos, comerciales o regulatorios.",
-      "source": "BBC Mundo (Internacional)",
-      "time": "16:28 hrs",
-      "publishedAt": "2026-12-25T16:28:14-06:00",
-      "url": "https://www.bbc.com/mundo/articles/cmy99qd3jznxo?at_medium=RSS&at_campaign=rss",
       "tags": [
         "internacional"
       ]
@@ -491,61 +548,23 @@ window.BRIEFING_LIVE_DATA = {
       ]
     },
     {
-      "id": "rss-a7c42de4294e",
-      "level": "Internacional",
-      "stateName": null,
-      "regionLabel": null,
-      "category": "Economía y Bolsas",
-      "isOfficial": false,
-      "title": "La verdadera historia de Nicolas Flamel y la piedra filosofal, una de las mayores leyendas de la química",
-      "summary": "El mito de Nicolás y Pernelle Flamel, parisinos medievales que supuestamente fabricaron oro con una «piedra filosofal», desató una obsesión que duró siglos.",
-      "what": "El mito de Nicolás y Pernelle Flamel, parisinos medievales que supuestamente fabricaron oro con una «piedra filosofal», desató una obsesión que duró siglos.",
-      "why": "Señal relevante para valuaciones bursátiles, tasas de interés, materias primas o tipo de cambio USD/MXN.",
-      "source": "BBC Mundo (Internacional)",
-      "time": "06:31 hrs",
-      "publishedAt": "2026-12-25T06:31:34-06:00",
-      "url": "https://www.bbc.com/mundo/articles/c39wzq97grnjo?at_medium=RSS&at_campaign=rss",
-      "tags": [
-        "internacional",
-        "oro"
-      ]
-    },
-    {
-      "id": "rss-73cd44069294",
+      "id": "rss-ce241c32cb9b",
       "level": "Estatal",
-      "stateName": "Veracruz",
-      "regionLabel": "Golfo y Corredor Interoceánico",
-      "category": "Geopolítica",
+      "stateName": "Tabasco",
+      "regionLabel": "Sureste Energético y Golfo Sur",
+      "category": "Empresas",
       "isOfficial": false,
-      "title": "El puerto de Veracruz: la probabilidad de lluvia de este 25 de diciembre",
-      "summary": "El puerto de Veracruz: la probabilidad de lluvia de este 25 de diciembre Infobae",
-      "what": "El puerto de Veracruz: la probabilidad de lluvia de este 25 de diciembre Infobae",
-      "why": "Contexto estratégico que conviene seguir para anticipar ajustes económicos, comerciales o regulatorios.",
-      "source": "Infobae",
-      "time": "06:16 hrs",
-      "publishedAt": "2026-12-25T06:16:00-06:00",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPdzFWLUNLUlN5T0FsOUZpWHZKQmhUVVlDZ3otZmJ1bkUyQTY5SE1VOHIzUGZyTXlHQzMzak1uZEE1eUY2R1RlQUFvUTN3WUZuWWtOZE5zZnQ1RVFxczNwUnNtb1NSQ3VKMS1Ed3ZYY3lkLWVRZFl1NEk3cHZ4V0ZRQjNkTDMtTUNrRmF1cFhZR0dkUEpTTE56SHB6bF9malJQNDZndEFpRWhhUFp3QWJVMHoxX0nSAc8BQVVfeXFMTktTWnNtaDRQOTN3TEU2YjZMM2ppa1czQnVXdzh6V3ZIeGtwSHpTSmwyR2xlQm10cHp3V1BMVmZCOUJFVEJQMFVPSlpIRG00ZUhhVEJfNGd0LXBfeWNiamVuWkFLYjNOVVRGTjVJTkk5Q0otMFNNeThZdkpGWnZDSS1aZW9kek1QZWwyVzJVRW1LQXhPcld2Sk5aNDRGNkUwc1YycEVxYkNVTEVzM0JyN3RsU1BQbElCZWVaZktWS09ETk1Bc0xiUzZOd29Mc1hz?oc=5",
+      "title": "Presidenta Claudia Sheinbaum supervisa modernización de la Batería de Separación Agave en Tabasco como parte del fortalecimiento de Pemex",
+      "summary": "Presidenta Claudia Sheinbaum supervisa modernización de la Batería de Separación Agave en Tabasco como parte del fortalecimiento de Pemex Gob MX",
+      "what": "Presidenta Claudia Sheinbaum supervisa modernización de la Batería de Separación Agave en Tabasco como parte del fortalecimiento de Pemex Gob MX",
+      "why": "Indicador del desempeño corporativo, cadenas de suministro, empleo o flujos de capital sectorial.",
+      "source": "Gob MX",
+      "time": "23:04 hrs",
+      "publishedAt": "2026-12-24T23:04:41-06:00",
+      "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxOSlJLZkNwbDNOcGMyU1p2NzBoc05BZUVjZTBTYllZOWpZTjJfRTZxQy00YjhlTF9HTm1Db0wwbGJKMndHNHp4U3lscm1hbGhvWEVzT3JuRHZNTlZIRzlpNlUtVDVwUFpQbzczbTQ5UV9UNFdwSU9mQ19pdTlFa1V6TzRJTHRFUkY0bDlDX09lRXBvZDR2SGtncmR2SUQ2TkIyQU1ya1JNYi1samF5Njl6X0ZMSTBjQkRGQjdsb1dzWVhpLVZsUlhqOTRGUjlJaU5BSFJ6R05rT3hQVEhZYk5aMzZpdURpa0FPYVpEZEFEaFQ2aFBzTzlpLVB6UVhNZHI3UGZGU2VTd3NzVXhMMWFmZGdPSVdQdw?oc=5",
       "tags": [
-        "estatal"
-      ]
-    },
-    {
-      "id": "rss-18ce59017713",
-      "level": "Internacional",
-      "stateName": null,
-      "regionLabel": null,
-      "category": "Geopolítica",
-      "isOfficial": false,
-      "title": "La niña de 8 años que hace más de un siglo logró que un diario de EE.UU. afirmara que Papá Noel existe",
-      "summary": "En 1897 un periódico de Nueva York recibió una carta con una pregunta comprometedora. La respuesta que publicó fue mucho más allá de alimentar un mito: ofreció razones para seguir creyendo.",
-      "what": "En 1897 un periódico de Nueva York recibió una carta con una pregunta comprometedora. La respuesta que publicó fue mucho más allá de alimentar un mito: ofreció razones para seguir creyendo.",
-      "why": "Contexto estratégico que conviene seguir para anticipar ajustes económicos, comerciales o regulatorios.",
-      "source": "BBC Mundo (Internacional)",
-      "time": "06:03 hrs",
-      "publishedAt": "2026-12-25T06:03:36-06:00",
-      "url": "https://www.bbc.com/mundo/articles/ck987z0m3ejeo?at_medium=RSS&at_campaign=rss",
-      "tags": [
-        "internacional"
+        "estatal",
+        "petroleo"
       ]
     },
     {
@@ -706,22 +725,23 @@ window.BRIEFING_LIVE_DATA = {
       ]
     },
     {
-      "id": "rss-9e7e218d0cd4",
+      "id": "rss-94802b531f76",
       "level": "Estatal",
       "stateName": "Jalisco",
       "regionLabel": "Occidente y Pacífico Industrial",
-      "category": "Geopolítica",
+      "category": "Economía y Bolsas",
       "isOfficial": false,
-      "title": "COMCE pide apoyo para fortalecer exportaciones no electrónicas en Jalisco",
-      "summary": "COMCE pide apoyo para fortalecer exportaciones no electrónicas en Jalisco El Economista",
-      "what": "COMCE pide apoyo para fortalecer exportaciones no electrónicas en Jalisco El Economista",
-      "why": "Contexto estratégico que conviene seguir para anticipar ajustes económicos, comerciales o regulatorios.",
+      "title": "Jalisco podría alcanzar exportaciones por 90,000 millones de dólares en 2026: INDEX Occidente",
+      "summary": "Jalisco podría alcanzar exportaciones por 90,000 millones de dólares en 2026: INDEX Occidente El Economista",
+      "what": "Jalisco podría alcanzar exportaciones por 90,000 millones de dólares en 2026: INDEX Occidente El Economista",
+      "why": "Señal relevante para valuaciones bursátiles, tasas de interés, materias primas o tipo de cambio USD/MXN.",
       "source": "El Economista",
-      "time": "18:41 hrs",
-      "publishedAt": "2026-12-23T18:41:07-06:00",
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOOGs4Tmx3d0hwRnNLVUFPZTctN1RmQnM5c1JSNjhVZ0dJUk9xalg1LW5DcE9SQjVKTUdtM1BadXlCUWRVaUNRWkVhS3JNZ2VVX2VCQzhhaGUwTU84aWFZUlR1cU03MDhuNmRPQUtkaEF6ODFmZE1McGhST2QxVzJKV3FSN1Z6bGNPd1ZnVFAyNVlNZ3RqX1NoamlUbGkwU3dMTlQzeFVKTkNTeU9jQjBnVXdqMlg5OVRMOWt2QkZMdnLSAcYBQVVfeXFMUG5HVmZQY3hoMmlCTGk3MlRzUVFOd1lqTmRwRG9rMHVrY2VfM0MzQ1JzYlpuUWJjTGQ1SFNXM2wwaGI3STM2S3lkeF94VVJwQlVQbTU2T3h3akR3cEVXNzRXVTdMaW91Ql9tb3hhUE9jVEc2eXlsSnhEVmpUNU0wQlZtdzg1bWw5NG43X0JwWko3aWRIMnZ2VW1BaTV2bG1memlxT01Ra2IzX0JPUnlPeHQwNFg3X24taEZ0UC1tUnNUZk0zVmpB?oc=5",
+      "time": "16:13 hrs",
+      "publishedAt": "2026-12-23T16:13:18-06:00",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOY2F1b1ZKQVJQNzVKdmx6dWJLS0otRVNpWmJValplR1dkODBOM0lvZ2lWZXF0Mk1uYzNYUUF2YVd2OV96T196dXRLeVdibTE4LXdrM21MYW91ZGtXVkpNSWFhRWdVUkg1YV9JaWNmV3R4ZmJuQjNpa2FCSC0xaVNnTUY1Rlg2QVZLT1c5ZGJzRlRIU0hlQ1J5QTM2MlBZb3pMdWkwZmJrcHVReTlXa2M3dWExMVJPQ3A0Q1EyNUdGSWzSAcYBQVVfeXFMT0NQQnlyQVJyMUZpWkdxOGdfc1ZiLVNGWUZXT3pQaVJwNFZhbTVGdlZmV3VwV2lfOEJROVJuS0IyenB2UUU1U0dqUXBGLTA3THpFU2hvcUpkLVpwUlFRbzUwaXFIQWRqOVphNGpwUlJfdGpLbGtUNlk0eTJISnBaT00waElsYlE1a1Exc1BrQlpYRlM1TjRtbl9WUUNSX3N5dzlfS0EtRzdtMEdTRjFmTm5naENKTDFNSTl2WXFfWVJnVGhmQXlB?oc=5",
       "tags": [
-        "estatal"
+        "estatal",
+        "usdmxn"
       ]
     },
     {
@@ -923,10 +943,10 @@ window.BRIEFING_LIVE_DATA = {
       "category": "Anuncios Oficiales",
       "isOfficial": false,
       "title": "Centla Energy busca revivir campo petrolero que brilló en los años 70",
-      "summary": "Centla Energy busca revivir campo petrolero que brilló en los años 70 MILENIO",
-      "what": "Centla Energy busca revivir campo petrolero que brilló en los años 70 MILENIO",
-      "why": "Publicación o comunicado oficial (MILENIO) con posible impacto normativo, presupuestal o regulatorio en Tabasco.",
-      "source": "MILENIO",
+      "summary": "Centla Energy busca revivir campo petrolero que brilló en los años 70 Milenio",
+      "what": "Centla Energy busca revivir campo petrolero que brilló en los años 70 Milenio",
+      "why": "Publicación o comunicado oficial (Milenio) con posible impacto normativo, presupuestal o regulatorio en Tabasco.",
+      "source": "Milenio",
       "time": "13:21 hrs",
       "publishedAt": "2026-12-22T13:21:00-06:00",
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQV1N3UjhjUkU4QkRmOWZ1Y0ZTZG51SEx5NW5hbG5rVWVmZHdUTUJOM2VqcmQ4TFU5Tlc2STdwa3FBanVMUUJBTTJDakxTV3hDeHdEX3ZpYWFSRXhjSHVkZlNVcTVSbWNHRXNaaXZKWkJoMWJmclBFMHM2UjhOai1XLUFGMUZXX09jMVR4dTZqcGwwSVl6TlN1N2ZR0gGaAUFVX3lxTE5jWjdJdW5UUGFubU0xN19rZ2ZoUDRHbWxFc21hMmoxbklEcUVjNm5WblB6SmhJZFg5c1FGMXNIVG1xanZFU0w5cFlxMm1SNkk1cTZsMEoxUzVpYmRoeGZYOW1pNUdLUG9ZbEdDSng5XzVNRU10dmFNVGxwZnRtMGpJdFdMOGdqcGJtcWxQbGkwLXVjdVF2dzlRYkE?oc=5",
@@ -970,26 +990,6 @@ window.BRIEFING_LIVE_DATA = {
       "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNODAxR2ZEcXVHVktONm14NTlpakdtYk1oQ1JzdGlIYXl2NXcxQ1ZqRWRGX0djTnB2WjZoT0tiM1NuakFMT3NtNElmbXE2eXAzV19HZFBLN0N3bUZCNFl2d3JhZGxGM05HdWlLaTBLWFl1MVJIZjdjNlFpRl9NOFo3TlFRSkFsUFhaVWdXdmVUNXRqb2xTWmk2dno5b25PZVRSLS1UZHMydHI4NEJtMWtQMG1Sc2FvNDROeFpRZ3BBUTl0TnNGV1E?oc=5",
       "tags": [
         "estatal"
-      ]
-    },
-    {
-      "id": "rss-ce241c32cb9b",
-      "level": "Estatal",
-      "stateName": "Tabasco",
-      "regionLabel": "Sureste Energético y Golfo Sur",
-      "category": "Empresas",
-      "isOfficial": false,
-      "title": "Presidenta Claudia Sheinbaum supervisa modernización de la Batería de Separación Agave en Tabasco como parte del fortalecimiento de Pemex",
-      "summary": "Presidenta Claudia Sheinbaum supervisa modernización de la Batería de Separación Agave en Tabasco como parte del fortalecimiento de Pemex Gob MX",
-      "what": "Presidenta Claudia Sheinbaum supervisa modernización de la Batería de Separación Agave en Tabasco como parte del fortalecimiento de Pemex Gob MX",
-      "why": "Indicador del desempeño corporativo, cadenas de suministro, empleo o flujos de capital sectorial.",
-      "source": "Gob MX",
-      "time": "04:54 hrs",
-      "publishedAt": "2026-12-22T04:54:53-06:00",
-      "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxOSlJLZkNwbDNOcGMyU1p2NzBoc05BZUVjZTBTYllZOWpZTjJfRTZxQy00YjhlTF9HTm1Db0wwbGJKMndHNHp4U3lscm1hbGhvWEVzT3JuRHZNTlZIRzlpNlUtVDVwUFpQbzczbTQ5UV9UNFdwSU9mQ19pdTlFa1V6TzRJTHRFUkY0bDlDX09lRXBvZDR2SGtncmR2SUQ2TkIyQU1ya1JNYi1samF5Njl6X0ZMSTBjQkRGQjdsb1dzWVhpLVZsUlhqOTRGUjlJaU5BSFJ6R05rT3hQVEhZYk5aMzZpdURpa0FPYVpEZEFEaFQ2aFBzTzlpLVB6UVhNZHI3UGZGU2VTd3NzVXhMMWFmZGdPSVdQdw?oc=5",
-      "tags": [
-        "estatal",
-        "petroleo"
       ]
     },
     {
@@ -1147,25 +1147,6 @@ window.BRIEFING_LIVE_DATA = {
       ]
     },
     {
-      "id": "rss-090053249340",
-      "level": "Regional",
-      "stateName": "Veracruz",
-      "regionLabel": "Golfo y Corredor Interoceánico",
-      "category": "Geopolítica",
-      "isOfficial": false,
-      "title": "Sheinbaum prepara estrategia para impulsar inversión pública y privada el próximo año",
-      "summary": "Sheinbaum prepara estrategia para impulsar inversión pública y privada el próximo año Diario del Istmo",
-      "what": "Sheinbaum prepara estrategia para impulsar inversión pública y privada el próximo año Diario del Istmo",
-      "why": "Afecta la dinámica logística, energética o comercial de la región Golfo y Corredor Interoceánico.",
-      "source": "Diario del Istmo",
-      "time": "13:46 hrs",
-      "publishedAt": "2026-12-17T13:46:52-06:00",
-      "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNWkxZb25SajA5dmxwa3c3enFHQWt5MGl3dGlabkRtOUZYMlJEOWdJZXJBQXlmekdpejVER3BTdUY2OXNBOWNrMXp2dGI3QV9SdFhYM3Z6dnFtb3BTRHZERFhYSmxyZTNOX1pFNGVaTXVrLTg1TUNEejUyTUdPWUdnYWRPMmh1X1pWcExlMTRVMFQ5OW04Y3dtaEU3dDlONzhzSGp3ZmFDcDNMOEpESVJVUmVBYzRoQll6Z0xwbkRRMnFxSXhoRDlCb3RCMkxSUGxOdEpaTnRGUlFRMmV0X0NHdXRpQll5d0xyRWZF?oc=5",
-      "tags": [
-        "regional"
-      ]
-    },
-    {
       "id": "rss-3760a632c0e0",
       "level": "Regional",
       "stateName": "Chihuahua",
@@ -1180,6 +1161,25 @@ window.BRIEFING_LIVE_DATA = {
       "time": "10:29 hrs",
       "publishedAt": "2026-12-17T10:29:17-06:00",
       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPQUdsMGZ5RTJGWW85QS0zSHB0ckhWdkM0TkNReGQyUFppbk9YRWFQaWpEa0FiSU9zRmk4Z09wVXdmMnRVeDVxbHJCdTdNWURBckFtRkJ5NVFEbHNCMzZpSEZpMEpRTXRDeDRKS3RGeTZ4VVplT0VzazdpbkNVNWdSLU15bnRhWk8wN0xtRTNmZncxeW9vc0RhTEs1LXNLbWl2LVQ2U0Q2Y0hCUS1JS0p0cGNKQTJKM1pZVkFGaktR?oc=5",
+      "tags": [
+        "regional"
+      ]
+    },
+    {
+      "id": "rss-a4e8191f4ef5",
+      "level": "Regional",
+      "stateName": "Veracruz",
+      "regionLabel": "Golfo y Corredor Interoceánico",
+      "category": "Geopolítica",
+      "isOfficial": false,
+      "title": "Refinería Dos Bocas impulsa empleos y desarrollo económico: Gobernadora",
+      "summary": "Refinería Dos Bocas impulsa empleos y desarrollo económico: Gobernadora Crónica de Xalapa",
+      "what": "Refinería Dos Bocas impulsa empleos y desarrollo económico: Gobernadora Crónica de Xalapa",
+      "why": "Afecta la dinámica logística, energética o comercial de la región Golfo y Corredor Interoceánico.",
+      "source": "Crónica de Xalapa",
+      "time": "16:55 hrs",
+      "publishedAt": "2026-12-16T16:55:11-06:00",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOYnFOZk1ZX1BVS1lIMFNwaTk5SHBRTUR4Q2c3ZWJYV1hZYjJOY3FkTU9GYlUxNTFOU1Q5MElDNEs0TzVVSGhoUXpSS21UaURCQ21qQkRwcDRVLU5YMjI3V0duUVliaHZTSDhzSWFlZmNaTXBCVjhHUW9SZzYxR1UyQ3VabEkzVUdpMlQ0QnpjVDhFbFhNcHNPYWRHMDRUQzU4dnY1Nw?oc=5",
       "tags": [
         "regional"
       ]

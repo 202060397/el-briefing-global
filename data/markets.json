@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
-  "asOf": "2026-12-25T22:40:36.507815-06:00",
-  "asOfLabel": "Yahoo Finance · 25 Dec 2026, 22:40 hrs",
+  "asOf": "2026-12-26T06:40:07.915815-06:00",
+  "asOfLabel": "Yahoo Finance · 26 Dec 2026, 06:40 hrs",
   "mode": "live",
   "macroIndicators": [
     {
@@ -3123,8 +3123,8 @@
       "yahooSymbol": "MXN=X",
       "name": "Dólar / Peso MXN",
       "exchange": "FX",
-      "price": 19.84,
-      "changePct": -0.34,
+      "price": 19.85,
+      "changePct": -0.31,
       "currency": "$",
       "unit": "",
       "high52": "$20.14",
@@ -3138,7 +3138,7 @@
         19.94,
         19.94,
         19.91,
-        19.84
+        19.85
       ],
       "bias": "Neutral",
       "analysis": "El peso mexicano se mantiene firme debajo de 20.00 por dólar gracias al diferencial de tasas y flujo constante de remesas y exportaciones.",
@@ -3172,7 +3172,7 @@
             "21 Dic",
             "22 Dic",
             "23 Dic",
-            "25 Dic"
+            "26 Dic"
           ],
           "values": [
             19.6,
@@ -3196,7 +3196,7 @@
             19.94,
             19.94,
             19.91,
-            19.84
+            19.85
           ]
         },
         "3M": {
@@ -3224,7 +3224,7 @@
             "14 Dic",
             "16 Dic",
             "21 Dic",
-            "25 Dic"
+            "26 Dic"
           ],
           "values": [
             17.75,
@@ -3250,7 +3250,7 @@
             19.8,
             19.99,
             19.94,
-            19.84
+            19.85
           ]
         },
         "6M": {
@@ -3280,7 +3280,7 @@
             "3 Dic",
             "10 Dic",
             "17 Dic",
-            "25 Dic"
+            "26 Dic"
           ],
           "values": [
             17.5,
@@ -3308,7 +3308,7 @@
             19.7,
             20.0,
             19.92,
-            19.84
+            19.85
           ]
         },
         "1A": {
@@ -3338,7 +3338,7 @@
             17.24,
             18.42,
             19.08,
-            19.84
+            19.85
           ]
         },
         "5A": {
@@ -3384,7 +3384,7 @@
             17.53,
             17.34,
             18.77,
-            19.84
+            19.85
           ]
         }
       }
