@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0",
-  "id": "2026-12-26",
-  "date": "2026-12-26",
-  "dateLabel": "Sábado, 26 de diciembre de 2026",
-  "generatedAt": "2026-12-26T06:40:07.915815-06:00",
+  "id": "2026-12-27",
+  "date": "2026-12-27",
+  "dateLabel": "Domingo, 27 de diciembre de 2026",
+  "generatedAt": "2026-12-27T06:42:59.775366-06:00",
   "editionType": "automated",
-  "sourceLabel": "Automatizada · 25 fuentes · 06:40 hrs",
+  "sourceLabel": "Automatizada · 25 fuentes · 06:42 hrs",
   "briefSubtitle": "Edición automatizada · 65 notas verificadas",
   "aiProviderUsed": null,
   "feedMeta": {
@@ -31,7 +31,7 @@
   "briefs": [
     {
       "tag": "Global",
-      "text": "Al menos 17 muertos en Esmeraldas, Ecuador, tras lluvias intensas vinculadas a El Niño (BBC Mundo (Internacional))."
+      "text": "Un buque de guerra de EE.UU. es visto frente a las costas de Cuba en medio de tensiones con el gobierno de la isla (BBC Mundo (Internacional))."
     },
     {
       "tag": "México",
@@ -39,7 +39,7 @@
     },
     {
       "tag": "Estatal",
-      "text": "Clima del puerto de Veracruz: probabilidad de lluvia y temperaturas del 26 de diciembre (Infobae)."
+      "text": "Mhoni Vidente: Horóscopo hoy domingo 27 de diciembre (El Informador (Últimas Noticias))."
     }
   ],
   "news": [
@@ -55,8 +55,8 @@
       "what": "Decreto por el que se expropia por causa de utilidad pública la superficie de 04-79-23 hectáreas del ejido \"El Cafetal\", municipio de Bacalar, estado de Quintana Roo, a favor de Tren Maya, S.A. de C.V.",
       "why": "Publicación o comunicado oficial (Diario Oficial de la Federación (DOF)) con posible impacto normativo, presupuestal o regulatorio en el ámbito federal.",
       "source": "Diario Oficial de la Federación (DOF)",
-      "time": "06:40 hrs",
-      "publishedAt": "2026-12-26T06:40:07.915815-06:00",
+      "time": "06:42 hrs",
+      "publishedAt": "2026-12-27T06:42:59.775366-06:00",
       "url": "https://dof.gob.mx/nota_detalle.php?codigo=5808897&fecha=24%2F12%2F2026",
       "tags": [
         "méxico",
@@ -75,8 +75,8 @@
       "what": "Convenio de Coordinación que celebran la Secretaría de Gobernación y el Instituto Electoral del Estado de Campeche, para promover la adopción, el uso y la certificación de la Clave Única de Registro de Población (CURP), entre las personas usuarias del IEEC.",
       "why": "Publicación o comunicado oficial (Diario Oficial de la Federación (DOF)) con posible impacto normativo, presupuestal o regulatorio en el ámbito federal.",
       "source": "Diario Oficial de la Federación (DOF)",
-      "time": "06:40 hrs",
-      "publishedAt": "2026-12-26T06:40:07.915815-06:00",
+      "time": "06:42 hrs",
+      "publishedAt": "2026-12-27T06:42:59.775366-06:00",
       "url": "https://dof.gob.mx/nota_detalle.php?codigo=5808900&fecha=24%2F12%2F2026",
       "tags": [
         "méxico",
@@ -95,8 +95,8 @@
       "what": "Aviso por el que se da a conocer que la Secretaría de Hacienda y Crédito Público autoriza al Servicio de Protección Federal, órgano administrativo desconcentrado de la Secretaría de Seguridad y Protección Ciudadana, las tarifas de productos y aprovechamientos para el ejercicio…",
       "why": "Publicación o comunicado oficial (Diario Oficial de la Federación (DOF)) con posible impacto normativo, presupuestal o regulatorio en el ámbito federal.",
       "source": "Diario Oficial de la Federación (DOF)",
-      "time": "06:40 hrs",
-      "publishedAt": "2026-12-26T06:40:07.915815-06:00",
+      "time": "06:42 hrs",
+      "publishedAt": "2026-12-27T06:42:59.775366-06:00",
       "url": "https://dof.gob.mx/nota_detalle.php?codigo=5808902&fecha=24%2F12%2F2026",
       "tags": [
         "méxico",
@@ -116,8 +116,8 @@
       "what": "Convenio por el que se prorroga la vigencia del diverso que celebran la Secretaría de Hacienda y Crédito Público y el Estado de Sonora, para la internación e importación temporal de vehículos al Estado de Sonora, publicado en el Diario Oficial de la Federación el 25 de noviembre…",
       "why": "Publicación o comunicado oficial (Diario Oficial de la Federación (DOF)) con posible impacto normativo, presupuestal o regulatorio en el ámbito federal.",
       "source": "Diario Oficial de la Federación (DOF)",
-      "time": "06:40 hrs",
-      "publishedAt": "2026-12-26T06:40:07.915815-06:00",
+      "time": "06:42 hrs",
+      "publishedAt": "2026-12-27T06:42:59.775366-06:00",
       "url": "https://dof.gob.mx/nota_detalle.php?codigo=5808904&fecha=24%2F12%2F2026",
       "tags": [
         "méxico",
@@ -126,22 +126,481 @@
       ]
     },
     {
-      "id": "rss-55f309d3047a",
+      "id": "rss-450d044baaac",
+      "level": "Estatal",
+      "stateName": "Jalisco",
+      "regionLabel": "Occidente y Pacífico Industrial",
+      "category": "Políticas Públicas",
+      "isOfficial": false,
+      "title": "Mhoni Vidente: Horóscopo hoy domingo 27 de diciembre",
+      "summary": "Este domingo 27 de diciembre de 2026, la energía astral te invita a cerrar ciclos y preparar tu camino hacia el 2027",
+      "what": "Este domingo 27 de diciembre de 2026, la energía astral te invita a cerrar ciclos y preparar tu camino hacia el 2027",
+      "why": "Incidencia directa en reglas económicas, tasas, gasto público o incentivos de inversión para empresas y ciudadanos.",
+      "source": "El Informador (Últimas Noticias)",
+      "time": "06:22 hrs",
+      "publishedAt": "2026-12-27T06:22:00-06:00",
+      "url": "https://www.informador.mx/entretenimiento/mhoni-vidente-horoscopo-hoy-domingo-27-de-diciembre-20261227-0019.html",
+      "tags": [
+        "estatal"
+      ]
+    },
+    {
+      "id": "rss-ed2bce7ce324",
       "level": "Estatal",
       "stateName": "Veracruz",
       "regionLabel": "Golfo y Corredor Interoceánico",
       "category": "Geopolítica",
       "isOfficial": false,
-      "title": "Clima del puerto de Veracruz: probabilidad de lluvia y temperaturas del 26 de diciembre",
-      "summary": "Clima del puerto de Veracruz: probabilidad de lluvia y temperaturas del 26 de diciembre Infobae",
-      "what": "Clima del puerto de Veracruz: probabilidad de lluvia y temperaturas del 26 de diciembre Infobae",
+      "title": "Suspenden la navegación en costas del puerto Veracruz por Norte fuerte ¿De cuánto?",
+      "summary": "Suspenden la navegación en costas del puerto Veracruz por Norte fuerte ¿De cuánto? xeu.mx",
+      "what": "Suspenden la navegación en costas del puerto Veracruz por Norte fuerte ¿De cuánto? xeu.mx",
       "why": "Contexto estratégico que conviene seguir para anticipar ajustes económicos, comerciales o regulatorios.",
-      "source": "Infobae",
+      "source": "xeu.mx",
       "time": "06:16 hrs",
-      "publishedAt": "2026-12-26T06:16:00-06:00",
-      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOV3R3WlpDZTA5ZVdWbUhpSXJ4bjBaN2JkWXVxNDlCa1J6UnZkdGRBVnV6VDdXNjJxY3JCLXR2cVBobU9OWWZ6RHdLSHJyRWEzNUtnUk50R21EZWdvXzdETUk5Mk9vMzRjNmRWSWg5el93YVl4Y3RpSHdwSWFSYUk0c0M3N2dQcXloclkxd2V4M3hVSnk4UG9PODYxQi1TWE1taEo3WlIySU9KZmlDam51NVNIbWlKdkNMVDhvSTFnam4zX2xqaDlVbdIB4wFBVV95cUxNb21sQjRIa05Fb0Q1eUN6ZENoZW1iVXE0Smd4WV9pTjFvWjlEV2tsaVBYSVlWd2dtSkhsZnI2QVJpRjR0eHA1QlJ4TEJaUVIzQUJ2bDdIck5KeEtBUVYxQmI4LS1wMVRHZXRQNGhRX0Y2NEtwT3JKbEZnMkd2bTRaSlM4UjVWemlySE5WZWsybDFXbGlKSWhRRUdpQ3BBMzJRZ01qTlRNVUxmZVp4eUZ5c1RqUllVZjk5V3dfXzJIclh3UE9LRUxHZDc4eE82MFRxTmI2d0F5eHNRMW9rM0EyOVVyMA?oc=5",
+      "publishedAt": "2026-12-27T06:16:00-06:00",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNOHR1dDFyTzkzUlZyZ2szRXlVZWNmU2l2YWtFQm9uWE1xSm5vckZQcnlLUWQyZE1mUVBfSkZpVEVGNmowX0hIbHo0ZVc4ekpWMkxsOFZhSUFkS2JYV3VJcTYxRUptbjBMMUt6SDZzUGFFUUZib3YyMGZDeW9wX1FoNnpfR2R3VUdlX3NCTDNmZ0xfZFNJUlJqM3Y5UTdjRHJoeHJINXYwc0xqcm1KQ1NaWQ?oc=5",
       "tags": [
         "estatal"
+      ]
+    },
+    {
+      "id": "rss-d3aea5e2fb40",
+      "level": "México",
+      "stateName": null,
+      "regionLabel": null,
+      "category": "Economía y Bolsas",
+      "isOfficial": false,
+      "title": "Último domingo del año traerá temperaturas de hasta -15 grados en México; ¿qué estados serán los más afectados?",
+      "summary": "El Servicio Meteorológico Nacional prevé un nuevo descenso de las temperaturas en gran parte del país, así como un evento de “Norte” con rachas de hasta 120 km/h y lluvias intensas en cuatro estados.",
+      "what": "El Servicio Meteorológico Nacional prevé un nuevo descenso de las temperaturas en gran parte del país, así como un evento de “Norte” con rachas de hasta 120 km/h y lluvias intensas en cuatro estados.",
+      "why": "Señal relevante para valuaciones bursátiles, tasas de interés, materias primas o tipo de cambio USD/MXN.",
+      "source": "El Economista (México)",
+      "time": "06:00 hrs",
+      "publishedAt": "2026-12-27T06:00:00-06:00",
+      "url": "https://www.eleconomista.com.mx/estados/ultimo-domingo-ano-traera-temperaturas-15-grados-mexico-estados-seran-afectados-20261227-850811.html",
+      "tags": [
+        "méxico",
+        "oro"
+      ]
+    },
+    {
+      "id": "rss-5244b33fcd70",
+      "level": "México",
+      "stateName": null,
+      "regionLabel": null,
+      "category": "Economía y Bolsas",
+      "isOfficial": false,
+      "title": "México después del Covid-19: ¿qué tan preparado está el país para enfrentar otra pandemia?",
+      "summary": "México obtuvo un financiamiento de 25 millones de dólares para fortalecer la vigilancia epidemiológica y la detección temprana de enfermedades con potencial pandémico.",
+      "what": "México obtuvo un financiamiento de 25 millones de dólares para fortalecer la vigilancia epidemiológica y la detección temprana de enfermedades con potencial pandémico.",
+      "why": "Señal relevante para valuaciones bursátiles, tasas de interés, materias primas o tipo de cambio USD/MXN.",
+      "source": "El Economista (México)",
+      "time": "06:00 hrs",
+      "publishedAt": "2026-12-27T06:00:00-06:00",
+      "url": "https://www.eleconomista.com.mx/politica/mexico-covid-19-preparado-pais-enfrentar-pandemia-20261227-850499.html",
+      "tags": [
+        "méxico",
+        "usdmxn"
+      ]
+    },
+    {
+      "id": "rss-dfe079607dd3",
+      "level": "Internacional",
+      "stateName": null,
+      "regionLabel": null,
+      "category": "Geopolítica",
+      "isOfficial": false,
+      "title": "Un buque de guerra de EE.UU. es visto frente a las costas de Cuba en medio de tensiones con el gobierno de la isla",
+      "summary": "El USS Hershel \"Woody\" Williams llevaba en su cubierta cuatro helicópteros de la unidad que participó en la captura de Nicolás Maduro en Venezuela hace casi un año.",
+      "what": "El USS Hershel \"Woody\" Williams llevaba en su cubierta cuatro helicópteros de la unidad que participó en la captura de Nicolás Maduro en Venezuela hace casi un año.",
+      "why": "Contexto estratégico que conviene seguir para anticipar ajustes económicos, comerciales o regulatorios.",
+      "source": "BBC Mundo (Internacional)",
+      "time": "03:21 hrs",
+      "publishedAt": "2026-12-27T03:21:42-06:00",
+      "url": "https://www.bbc.com/mundo/articles/cke88e7l3572o?at_medium=RSS&at_campaign=rss",
+      "tags": [
+        "internacional"
+      ]
+    },
+    {
+      "id": "rss-ce11a87e1c85",
+      "level": "Estatal",
+      "stateName": "Jalisco",
+      "regionLabel": "Occidente y Pacífico Industrial",
+      "category": "Políticas Públicas",
+      "isOfficial": false,
+      "title": "Clima en Chapala hoy: el pronóstico para el domingo 27 de diciembre de 2026",
+      "summary": "Conoce el pronóstico del clima para la ciudad de Chapala",
+      "what": "Conoce el pronóstico del clima para la ciudad de Chapala",
+      "why": "Incidencia directa en reglas económicas, tasas, gasto público o incentivos de inversión para empresas y ciudadanos.",
+      "source": "El Informador (Últimas Noticias)",
+      "time": "02:02 hrs",
+      "publishedAt": "2026-12-27T02:02:17-06:00",
+      "url": "https://www.informador.mx/jalisco/clima-en-chapala-hoy-el-pronostico-para-el-domingo-27-de-diciembre-de-2026-20261227-0015.html",
+      "tags": [
+        "estatal"
+      ]
+    },
+    {
+      "id": "rss-a784a102652e",
+      "level": "Estatal",
+      "stateName": "Jalisco",
+      "regionLabel": "Occidente y Pacífico Industrial",
+      "category": "Políticas Públicas",
+      "isOfficial": false,
+      "title": "Clima en El Salto hoy: el pronóstico para el domingo 27 de diciembre de 2026",
+      "summary": "Conoce el pronóstico del clima para la ciudad de El Salto",
+      "what": "Conoce el pronóstico del clima para la ciudad de El Salto",
+      "why": "Incidencia directa en reglas económicas, tasas, gasto público o incentivos de inversión para empresas y ciudadanos.",
+      "source": "El Informador (Últimas Noticias)",
+      "time": "02:02 hrs",
+      "publishedAt": "2026-12-27T02:02:17-06:00",
+      "url": "https://www.informador.mx/jalisco/clima-en-el-salto-hoy-el-pronostico-para-el-domingo-27-de-diciembre-de-2026-20261227-0014.html",
+      "tags": [
+        "estatal"
+      ]
+    },
+    {
+      "id": "rss-8c5b9ceed4e5",
+      "level": "Internacional",
+      "stateName": null,
+      "regionLabel": null,
+      "category": "Geopolítica",
+      "isOfficial": false,
+      "title": "Por qué las superpotencias del mundo son más frágiles de lo que parecen",
+      "summary": "¿Podría un cambio repentino producirse más rápidamente de lo que nadie piensa?, pregunta el editor de asuntos internacionales de la BBC.",
+      "what": "¿Podría un cambio repentino producirse más rápidamente de lo que nadie piensa?, pregunta el editor de asuntos internacionales de la BBC.",
+      "why": "Contexto estratégico que conviene seguir para anticipar ajustes económicos, comerciales o regulatorios.",
+      "source": "BBC Mundo (Internacional)",
+      "time": "23:02 hrs",
+      "publishedAt": "2026-12-26T23:02:38-06:00",
+      "url": "https://www.bbc.com/mundo/articles/cw1llnn0jyqzo?at_medium=RSS&at_campaign=rss",
+      "tags": [
+        "internacional"
+      ]
+    },
+    {
+      "id": "rss-9ae919c5ff80",
+      "level": "México",
+      "stateName": null,
+      "regionLabel": null,
+      "category": "Empresas",
+      "isOfficial": false,
+      "title": "STPS anuncia inspecciones a La Esperanza tras señalamientos por presunta explotación laboral",
+      "summary": "La STPS compartió un comunicado donde confirmó la investigación en contra de la panadería La Esperanza",
+      "what": "La STPS compartió un comunicado donde confirmó la investigación en contra de la panadería La Esperanza",
+      "why": "Indicador del desempeño corporativo, cadenas de suministro, empleo o flujos de capital sectorial.",
+      "source": "El Financiero (México)",
+      "time": "22:04 hrs",
+      "publishedAt": "2026-12-26T22:04:36-06:00",
+      "url": "https://www.elfinanciero.com.mx/food-and-drink/2026/12/26/stps-anuncia-inspecciones-a-la-esperanza-tras-senalamientos-por-presunta-explotacion-laboral/",
+      "tags": [
+        "méxico"
+      ]
+    },
+    {
+      "id": "rss-6f0a0f964171",
+      "level": "México",
+      "stateName": null,
+      "regionLabel": null,
+      "category": "Geopolítica",
+      "isOfficial": false,
+      "title": "¿Qué sabemos de Osvaldo Ponce, el mexicano que se unió al Ejército ruso y fue capturado por Ucrania?",
+      "summary": "Osvaldo Ponce Casillas fue identificado por la iniciativa ucraniana 'Quiero Vivir' como el primer mexicano capturado, luego de ser reclutado por el Ejército ruso.",
+      "what": "Osvaldo Ponce Casillas fue identificado por la iniciativa ucraniana 'Quiero Vivir' como el primer mexicano capturado, luego de ser reclutado por el Ejército ruso.",
+      "why": "Contexto estratégico que conviene seguir para anticipar ajustes económicos, comerciales o regulatorios.",
+      "source": "El Financiero (México)",
+      "time": "21:47 hrs",
+      "publishedAt": "2026-12-26T21:47:01-06:00",
+      "url": "https://www.elfinanciero.com.mx/mundo/2026/12/26/lo-que-sabemos-de-osvaldo-ponce-casillas-el-mexicano-que-se-unio-al-ejercito-ruso-y-fue-capturado-por-ucrania/",
+      "tags": [
+        "méxico"
+      ]
+    },
+    {
+      "id": "rss-51c872ac0b65",
+      "level": "México",
+      "stateName": null,
+      "regionLabel": null,
+      "category": "Empresas",
+      "isOfficial": false,
+      "title": "‘Gusto verte’: Peña Nieto reaparece junto a Daniel Guillén ‘El Tigre’, militante del PVEM en SLP",
+      "summary": "Daniel Guillén Sánchez, quien hasta hace unos días era representante del gobierno de San Luis Potosí en CDMX, compartió una fotografía con el expresidente Enrique Peña Nieto.",
+      "what": "Daniel Guillén Sánchez, quien hasta hace unos días era representante del gobierno de San Luis Potosí en CDMX, compartió una fotografía con el expresidente Enrique Peña Nieto.",
+      "why": "Indicador del desempeño corporativo, cadenas de suministro, empleo o flujos de capital sectorial.",
+      "source": "El Financiero (México)",
+      "time": "21:38 hrs",
+      "publishedAt": "2026-12-26T21:38:15-06:00",
+      "url": "https://www.elfinanciero.com.mx/estados/2026/12/26/gusto-verte-pena-nieto-reaparece-junto-daniel-guillen-el-tigre-militante-del-pvem-en-slp/",
+      "tags": [
+        "méxico"
+      ]
+    },
+    {
+      "id": "rss-1edc07efadee",
+      "level": "México",
+      "stateName": null,
+      "regionLabel": null,
+      "category": "Empresas",
+      "isOfficial": false,
+      "title": "Tres pruebas para la salud de México en 2027",
+      "summary": "Este 1 de enero comenzará la primera etapa del Servicio Universal de Salud (SUS), una iniciativa que busca superar décadas de fragmentación institucional y facilitar el acceso a servicios médicos públicos.",
+      "what": "Este 1 de enero comenzará la primera etapa del Servicio Universal de Salud (SUS), una iniciativa que busca superar décadas de fragmentación institucional y facilitar el acceso a servicios médicos públicos.",
+      "why": "Indicador del desempeño corporativo, cadenas de suministro, empleo o flujos de capital sectorial.",
+      "source": "El Financiero (México)",
+      "time": "21:29 hrs",
+      "publishedAt": "2026-12-26T21:29:16-06:00",
+      "url": "https://www.elfinanciero.com.mx/opinion/arturo-castillo/2026/12/26/tres-pruebas-para-la-salud-de-mexico-en-2027/",
+      "tags": [
+        "méxico"
+      ]
+    },
+    {
+      "id": "rss-6f964d8b1c2e",
+      "level": "México",
+      "stateName": null,
+      "regionLabel": null,
+      "category": "Empresas",
+      "isOfficial": false,
+      "title": "Samuel García aclara investigación de la ASF en su contra: ‘No hay nada que esconder, soy incorruptible’",
+      "summary": "Samuel García explicó otro proceso legal que se tiene en su contra. “Una denuncia del PRI y el PAN que presentaron en marzo del 2024, me acusan de desvío, peculado y como 10 delitos y ya se demostró que no hay tal desvío y por eso se me dio el no ejercicio de la acción penal…",
+      "what": "Samuel García explicó otro proceso legal que se tiene en su contra. “Una denuncia del PRI y el PAN que presentaron en marzo del 2024, me acusan de desvío, peculado y como 10 delitos y ya se demostró que no hay tal desvío y por eso se me dio el no ejercicio de la acción penal…",
+      "why": "Indicador del desempeño corporativo, cadenas de suministro, empleo o flujos de capital sectorial.",
+      "source": "El Financiero (México)",
+      "time": "21:15 hrs",
+      "publishedAt": "2026-12-26T21:15:11-06:00",
+      "url": "https://www.elfinanciero.com.mx/estados/2026/12/26/samuel-garcia-aclara-investigacion-de-la-asf-en-su-contra-no-hay-nada-que-escorder-soy-incorruptible/",
+      "tags": [
+        "méxico"
+      ]
+    },
+    {
+      "id": "rss-6b69dbe99b23",
+      "level": "México",
+      "stateName": null,
+      "regionLabel": null,
+      "category": "Empresas",
+      "isOfficial": false,
+      "title": "¡Los memes reciben su carta a Hogwarts! Los mejores de la serie de ‘Harry Potter’",
+      "summary": "Desde la hora de estreno hasta una escena de Vernon Dursley, los primeros capítulos de Harry Potter generaron inspiración para la creación de memes.",
+      "what": "Desde la hora de estreno hasta una escena de Vernon Dursley, los primeros capítulos de Harry Potter generaron inspiración para la creación de memes.",
+      "why": "Indicador del desempeño corporativo, cadenas de suministro, empleo o flujos de capital sectorial.",
+      "source": "El Financiero (México)",
+      "time": "21:12 hrs",
+      "publishedAt": "2026-12-26T21:12:55-06:00",
+      "url": "https://www.elfinanciero.com.mx/entretenimiento/2026/12/26/los-mejores-memes-de-los-primeros-capitulos-de-la-serie-de-harry-potter/",
+      "tags": [
+        "méxico"
+      ]
+    },
+    {
+      "id": "rss-cb364bd2824e",
+      "level": "México",
+      "stateName": null,
+      "regionLabel": null,
+      "category": "Economía y Bolsas",
+      "isOfficial": false,
+      "title": "Receta de birria de res estilo Jalisco: Los secretos de su consomé y su sabor",
+      "summary": "Una combinación de chiles secos, especias tostadas y cortes de carne con hueso es la base de una buena birria. La cocción lenta permite obtener una carne suave y un consomé de sabor profundo.",
+      "what": "Una combinación de chiles secos, especias tostadas y cortes de carne con hueso es la base de una buena birria. La cocción lenta permite obtener una carne suave y un consomé de sabor profundo.",
+      "why": "Señal relevante para valuaciones bursátiles, tasas de interés, materias primas o tipo de cambio USD/MXN.",
+      "source": "El Economista (México)",
+      "time": "21:04 hrs",
+      "publishedAt": "2026-12-26T21:04:09-06:00",
+      "url": "https://www.eleconomista.com.mx/bistronomie/receta-birria-res-estilo-jalisco-secretos-consome-sabor-20261226-850806.html",
+      "tags": [
+        "méxico"
+      ]
+    },
+    {
+      "id": "rss-bf6e283e7287",
+      "level": "México",
+      "stateName": null,
+      "regionLabel": null,
+      "category": "Economía y Bolsas",
+      "isOfficial": false,
+      "title": "El Niño golpea a América Latina con decenas de muertos, inundaciones y temperaturas récord",
+      "summary": "Bolivia, Paraguay, Brasil, Ecuador y Perú enfrentan los efectos del episodio de El Niño más intenso desde que comenzaron los registros modernos en 1950, según la OMM.",
+      "what": "Bolivia, Paraguay, Brasil, Ecuador y Perú enfrentan los efectos del episodio de El Niño más intenso desde que comenzaron los registros modernos en 1950, según la OMM.",
+      "why": "Señal relevante para valuaciones bursátiles, tasas de interés, materias primas o tipo de cambio USD/MXN.",
+      "source": "El Economista (México)",
+      "time": "20:57 hrs",
+      "publishedAt": "2026-12-26T20:57:06-06:00",
+      "url": "https://www.eleconomista.com.mx/internacionales/nino-golpea-america-latina-decenas-muertos-inundaciones-temperaturas-record-20261226-850807.html",
+      "tags": [
+        "méxico"
+      ]
+    },
+    {
+      "id": "rss-9b018ed76ec1",
+      "level": "México",
+      "stateName": null,
+      "regionLabel": null,
+      "category": "Economía y Bolsas",
+      "isOfficial": false,
+      "title": "Denuncian agresión sexual a mexicanas bajo custodia migratoria",
+      "summary": "Las acusaciones se dan a escasos días de que la presidenta Claudia Sheinbaum condenara la muerte de un connacional cuando estaba en poder de agentes estadounidenses, con lo que ya suman 19 mexicanos fallecidos durante detenciones migratorias desde el regreso de Donald Trump al…",
+      "what": "Las acusaciones se dan a escasos días de que la presidenta Claudia Sheinbaum condenara la muerte de un connacional cuando estaba en poder de agentes estadounidenses, con lo que ya suman 19 mexicanos fallecidos durante detenciones migratorias desde el regreso de Donald Trump al…",
+      "why": "Señal relevante para valuaciones bursátiles, tasas de interés, materias primas o tipo de cambio USD/MXN.",
+      "source": "El Economista (México)",
+      "time": "20:38 hrs",
+      "publishedAt": "2026-12-26T20:38:49-06:00",
+      "url": "https://www.eleconomista.com.mx/videos/denuncian-agresion-sexual-mexicanas-custodia-migratoria-20261226-850804.html",
+      "tags": [
+        "méxico"
+      ]
+    },
+    {
+      "id": "rss-519b4008133e",
+      "level": "México",
+      "stateName": null,
+      "regionLabel": null,
+      "category": "Economía y Bolsas",
+      "isOfficial": false,
+      "title": "Ciclotón Navideño 2026 en CDMX: ruta, horarios y vialidades que debes tomar en cuenta este domingo 27 de diciembre",
+      "summary": "La Ciudad de México celebrará el Ciclotón Navideño con un circuito de 66 kilómetros que recorrerá algunas de las principales avenidas de la capital.",
+      "what": "La Ciudad de México celebrará el Ciclotón Navideño con un circuito de 66 kilómetros que recorrerá algunas de las principales avenidas de la capital.",
+      "why": "Señal relevante para valuaciones bursátiles, tasas de interés, materias primas o tipo de cambio USD/MXN.",
+      "source": "El Economista (México)",
+      "time": "20:26 hrs",
+      "publishedAt": "2026-12-26T20:26:48-06:00",
+      "url": "https://www.eleconomista.com.mx/politica/cicloton-navideno-2026-cdmx-ruta-horarios-vialidades-debes-tomar-cuenta-domingo-27-diciembre-20261226-850801.html",
+      "tags": [
+        "méxico"
+      ]
+    },
+    {
+      "id": "rss-1bd04e96d1e2",
+      "level": "Regional",
+      "stateName": "Veracruz",
+      "regionLabel": "Golfo y Corredor Interoceánico",
+      "category": "Geopolítica",
+      "isOfficial": false,
+      "title": "Precio del gas LP: ¿Cuánto costará en Xalapa y Veracruz durante la última semana del 2026?",
+      "summary": "Precio del gas LP: ¿Cuánto costará en Xalapa y Veracruz durante la última semana del 2026? Imagen del Golfo",
+      "what": "Precio del gas LP: ¿Cuánto costará en Xalapa y Veracruz durante la última semana del 2026? Imagen del Golfo",
+      "why": "Afecta la dinámica logística, energética o comercial de la región Golfo y Corredor Interoceánico.",
+      "source": "Imagen del Golfo",
+      "time": "18:14 hrs",
+      "publishedAt": "2026-12-26T18:14:28-06:00",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPUk9YclFKcDFiY0dXaFFvdW9aTmxvSlJ3WDFlZG41c0lVVnZFSnB3UnVUY3c4ZWxRRjBfcy01Z1VBVnc1VGlGcUxfclNxa0QzX2pfOU5GMWQ3bjFiaFRWOHB5NmlVdjlySk9VUXRhWEZyaWhiWVNQTmNJemo2c05kR1lpaDNWcDE3aG93VndfTVYxRWdjbHZiZ1pqQlFrTzJtcDFjbjA5U3RiSV9JQVRlVThicnFQTTc0R3cxWmw2UTg3RHZXN0w3cmJFMGhhUFJzS2lWYnB3SUHSAd4BQVVfeXFMTXh3RUxPaHRlNXI1aWJNY3J5X2pYWWhNUkk4WjBhV25uYzNRZF9fMURzMnpHdnVhd2lqbU1sNU5aenBNUVpDcjB5MHBvVUk4b0kyMWxLaEYwVkZHek9DdE5ndTA1NGlFWkdISTlHRGUtV0xPWUdyYWp6REt6ZTNhTXZJNlYweUtocmdwdkZ4bUdhT3cwSUNzc3l3dUVjZ20yVWQ4WlVkeWVVMVNfdzdiNEU2WjgtTDNvTE9GbnZ0N3l4eXY4Q1V1aTlhR0I3V1RIMDA2eEpQeUR6eTBhNG5n?oc=5",
+      "tags": [
+        "regional"
+      ]
+    },
+    {
+      "id": "rss-720863db0b18",
+      "level": "Estatal",
+      "stateName": "Veracruz",
+      "regionLabel": "Golfo y Corredor Interoceánico",
+      "category": "Políticas Públicas",
+      "isOfficial": false,
+      "title": "En Veracruz protestan contra cateos y clausuras de anexos; acusan a la FGE de extorsiones",
+      "summary": "En Veracruz protestan contra cateos y clausuras de anexos; acusan a la FGE de extorsiones La Jornada",
+      "what": "En Veracruz protestan contra cateos y clausuras de anexos; acusan a la FGE de extorsiones La Jornada",
+      "why": "Incidencia directa en reglas económicas, tasas, gasto público o incentivos de inversión para empresas y ciudadanos.",
+      "source": "La Jornada",
+      "time": "14:36 hrs",
+      "publishedAt": "2026-12-26T14:36:00-06:00",
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQQWg0b1pLSzRaaFRMSk9IVmg4MXRnQTRVYVdGaXF6eEFWdE1RbGFteTNpV0lXS193YkFIN2t3MzBiYV8yQWlzWkoyV3BzM0JkcDdqaHVpOXlJZUx4TTVWODBYMlNYc2dDeGEyQlB4QWRHSU1wSUNtNXAzZ0tFREtZYXZ1NWJoT0pURjJRcGFRaUpNS0pGU0ZpdDV6YTdialBLeXRCc3RFV29TYl81U2pTa3VYRllUcmNwSDY0dW5IeGRUUjVnLVdBdERwa1MyWDVjc2tObWNRM1dlUQ?oc=5",
+      "tags": [
+        "estatal"
+      ]
+    },
+    {
+      "id": "rss-279fb605f075",
+      "level": "Regional",
+      "stateName": "Veracruz",
+      "regionLabel": "Golfo y Corredor Interoceánico",
+      "category": "Geopolítica",
+      "isOfficial": false,
+      "title": "Insumos de la canasta básica cierran el año al alza en Coatzacoalcos l VIDEO",
+      "summary": "Insumos de la canasta básica cierran el año al alza en Coatzacoalcos l VIDEO Diario del Istmo",
+      "what": "Insumos de la canasta básica cierran el año al alza en Coatzacoalcos l VIDEO Diario del Istmo",
+      "why": "Afecta la dinámica logística, energética o comercial de la región Golfo y Corredor Interoceánico.",
+      "source": "Diario del Istmo",
+      "time": "12:10 hrs",
+      "publishedAt": "2026-12-26T12:10:08-06:00",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOZTBaMmRYc1JXM1VlMWZzUkM2ak1NVVg2My14N2xnVDdSX05OcWFVMXFWTUxyWTFRLTVjS0F1b2hNa2pjWVhVRHZ0SVJEZzM3Wmh4Nm4zdG44Y2dYSjg2d2NBWFU1RHVucm8wN3hEblk0NWlIODAwbUM0cENUZElnNl9kS3I4UHMzLUg3Y1hTVF9HclJCQmFYblVtTkFUQmU3WE1OTzFOM2pUMjZJdFdXVmdweWVMbkZvNUlhclhUclpjeEdFNXVR?oc=5",
+      "tags": [
+        "regional"
+      ]
+    },
+    {
+      "id": "rss-6a8721302dad",
+      "level": "Regional",
+      "stateName": "Guanajuato",
+      "regionLabel": "Corredor Industrial del Bajío",
+      "category": "Geopolítica",
+      "isOfficial": false,
+      "title": "Cierres industriales en México 2026: qué dejan para el Bajío",
+      "summary": "Cierres industriales en México 2026: qué dejan para el Bajío Alternativo.MX",
+      "what": "Cierres industriales en México 2026: qué dejan para el Bajío Alternativo.MX",
+      "why": "Afecta la dinámica logística, energética o comercial de la región Corredor Industrial del Bajío.",
+      "source": "Alternativo.MX",
+      "time": "11:30 hrs",
+      "publishedAt": "2026-12-26T11:30:00-06:00",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBnakRaYTdSX1FzbGhOUUFYQzBISmJ5QXhrdGdJc0ZXSmZaTldzUTJlcmNqeklLUTczOWNGS1plbXM2NU1xZGlTbF9qaHV6Y0l3djJEaVFqYlpBMG5LNFpZX2lwbE12VG9lbzhMSml0WQ?oc=5",
+      "tags": [
+        "regional"
+      ]
+    },
+    {
+      "id": "rss-dd599c20f88b",
+      "level": "Internacional",
+      "stateName": null,
+      "regionLabel": null,
+      "category": "Geopolítica",
+      "isOfficial": false,
+      "title": "La rareza evolutiva del hoacín, el \"pájaro apestoso\" amazónico que come como una vaca",
+      "summary": "El hoatzin nace con garras en las alas, trepa a los árboles, nada antes de poder volar y digiere la comida como una vaca. Su evolución sigue siendo un enigma para los científicos.",
+      "what": "El hoatzin nace con garras en las alas, trepa a los árboles, nada antes de poder volar y digiere la comida como una vaca. Su evolución sigue siendo un enigma para los científicos.",
+      "why": "Contexto estratégico que conviene seguir para anticipar ajustes económicos, comerciales o regulatorios.",
+      "source": "BBC Mundo (Internacional)",
+      "time": "11:01 hrs",
+      "publishedAt": "2026-12-26T11:01:53-06:00",
+      "url": "https://www.bbc.com/mundo/articles/cv988dnlr1ywo?at_medium=RSS&at_campaign=rss",
+      "tags": [
+        "internacional"
+      ]
+    },
+    {
+      "id": "rss-af95bdf2fb67",
+      "level": "México",
+      "stateName": null,
+      "regionLabel": null,
+      "category": "Políticas Públicas",
+      "isOfficial": false,
+      "title": "El negocio de los fideicomisos crece bajo la lupa de Banxico y el GAFI",
+      "summary": "Tras el reacomodo por la salida de CIBanco, Actinver ocupa el primer lugar en la administración fiduciaria; bancos se preparan para mayores exigencias en la identificación del origen de recursos y de los beneficiarios",
+      "what": "Tras el reacomodo por la salida de CIBanco, Actinver ocupa el primer lugar en la administración fiduciaria; bancos se preparan para mayores exigencias en la identificación del origen de recursos y de los beneficiarios",
+      "why": "Incidencia directa en reglas económicas, tasas, gasto público o incentivos de inversión para empresas y ciudadanos.",
+      "source": "Expansión — Economía",
+      "time": "09:30 hrs",
+      "publishedAt": "2026-12-26T09:30:30-06:00",
+      "url": "https://expansion.mx/economia/2026/12/26/el-negocio-de-los-fideicomisos-crece-bajo-la-lupa-de-banxico-y-el-gafi",
+      "tags": [
+        "méxico",
+        "banxico"
+      ]
+    },
+    {
+      "id": "rss-22cda042379d",
+      "level": "Regional",
+      "stateName": "Veracruz",
+      "regionLabel": "Golfo y Corredor Interoceánico",
+      "category": "Geopolítica",
+      "isOfficial": false,
+      "title": "Xalapa, estos son hechos que vivió la ciudad entre mayo y agosto de 2026",
+      "summary": "Xalapa, estos son hechos que vivió la ciudad entre mayo y agosto de 2026 Imagen del Golfo",
+      "what": "Xalapa, estos son hechos que vivió la ciudad entre mayo y agosto de 2026 Imagen del Golfo",
+      "why": "Afecta la dinámica logística, energética o comercial de la región Golfo y Corredor Interoceánico.",
+      "source": "Imagen del Golfo",
+      "time": "07:00 hrs",
+      "publishedAt": "2026-12-26T07:00:00-06:00",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQRXlZRnhZVEpjTzFMSHp3S3Y4ZmlmZGxIOWhyRGEzTWlEZHZGM3lDS0NLNHVIRmdPT2pERVlYVmg3SWxIZGRHRzBSSldnNjJabi1zN2s5TW9MWV9heExsZzVYYkhmMHdCbmlIVVJySVFVY0lXWk1nTnpBNlJKOURGbmNldUhRSTlxZlN2aUV0MVVlQmVFc3BGb0NVYVU5Q2Y3SUlaSVk3VkNrY0NJR2R3UGE0SHNXbnhmcm9yMtIBwgFBVV95cUxQZXhtaU95LTFzSnFNM0x0bmpNTUhwT0JlTVlLR2FONTVHcnU2Vld4V0pleElhc0hHQllid1pRTzhyb3NoZFdmTV9TNXlvbGVhTFNpMDdYUFNVcGNFNkxnQ2ZtLTFEaGN6OWdONXZCTmJycXh4bUo2RVN4OUxfQlpSZkp0eGpFT0VnMTVyRkxOM21HeEtDUmNTWngyQ2xlek1LdFZ2QktlRGJ0VlNKSzFMRWYySlNSZVl5RkRLLTRpWThxQQ?oc=5",
+      "tags": [
+        "regional"
       ]
     },
     {
@@ -164,120 +623,6 @@
       ]
     },
     {
-      "id": "rss-8b37ece29d46",
-      "level": "México",
-      "stateName": null,
-      "regionLabel": null,
-      "category": "Economía y Bolsas",
-      "isOfficial": false,
-      "title": "¿Dónde hará más frío este sábado 26 de diciembre en México?",
-      "summary": "El clima este sábado estará marcado por el ingreso del frente frío 15, temperaturas bajo cero en 19 estados y lluvias fuertes en cuatro entidades del sureste mexicano, de acuerdo con el SMN.",
-      "what": "El clima este sábado estará marcado por el ingreso del frente frío 15, temperaturas bajo cero en 19 estados y lluvias fuertes en cuatro entidades del sureste mexicano, de acuerdo con el SMN.",
-      "why": "Señal relevante para valuaciones bursátiles, tasas de interés, materias primas o tipo de cambio USD/MXN.",
-      "source": "El Economista (México)",
-      "time": "06:00 hrs",
-      "publishedAt": "2026-12-26T06:00:00-06:00",
-      "url": "https://www.eleconomista.com.mx/estados/hara-frio-sabado-26-diciembre-mexico-20261226-850731.html",
-      "tags": [
-        "méxico"
-      ]
-    },
-    {
-      "id": "rss-640856f7d970",
-      "level": "México",
-      "stateName": null,
-      "regionLabel": null,
-      "category": "Economía y Bolsas",
-      "isOfficial": false,
-      "title": "Ely Guerra dará concierto gratuito en el Zócalo este sábado: horario y actividades",
-      "summary": "Como parte del festival Luces de Invierno 2026, la cantante mexicana encabezará la jornada musical del 26 de diciembre en la Plaza de la Constitución. Caroh y La Texana también se presentarán.",
-      "what": "Como parte del festival Luces de Invierno 2026, la cantante mexicana encabezará la jornada musical del 26 de diciembre en la Plaza de la Constitución. Caroh y La Texana también se presentarán.",
-      "why": "Señal relevante para valuaciones bursátiles, tasas de interés, materias primas o tipo de cambio USD/MXN.",
-      "source": "El Economista (México)",
-      "time": "06:00 hrs",
-      "publishedAt": "2026-12-26T06:00:00-06:00",
-      "url": "https://www.eleconomista.com.mx/arteseideas/ely-guerra-dara-concierto-gratuito-zocalo-sabado-horario-actividades-20261226-850730.html",
-      "tags": [
-        "méxico"
-      ]
-    },
-    {
-      "id": "rss-5c25f6c21a03",
-      "level": "Internacional",
-      "stateName": null,
-      "regionLabel": null,
-      "category": "Geopolítica",
-      "isOfficial": false,
-      "title": "\"El hijo del oligarca\": la misteriosa muerte de un joven de 19 años que relata uno de los mejores libros de 2026",
-      "summary": "El fascinante libro del periodista y autor estadounidense Patrick Radden Keefe sobre la muerte verídica de Zac Brettler a los 19 años fue el éxito literario más aclamado del año.",
-      "what": "El fascinante libro del periodista y autor estadounidense Patrick Radden Keefe sobre la muerte verídica de Zac Brettler a los 19 años fue el éxito literario más aclamado del año.",
-      "why": "Contexto estratégico que conviene seguir para anticipar ajustes económicos, comerciales o regulatorios.",
-      "source": "BBC Mundo (Internacional)",
-      "time": "04:25 hrs",
-      "publishedAt": "2026-12-26T04:25:37-06:00",
-      "url": "https://www.bbc.com/mundo/articles/cq0llgpy6g00o?at_medium=RSS&at_campaign=rss",
-      "tags": [
-        "internacional"
-      ]
-    },
-    {
-      "id": "rss-e7fd56494036",
-      "level": "Estatal",
-      "stateName": "Jalisco",
-      "regionLabel": "Occidente y Pacífico Industrial",
-      "category": "Políticas Públicas",
-      "isOfficial": false,
-      "title": "J.K. Rowling defiende la elección de Paapa Essiedu como Snape en la serie de Harry Potter",
-      "summary": "La autora de Harry Potter insistió, a través de una serie de publicaciones en X, en que el actor británico-ghanés es ideal para el papel debido a su gran entendimiento sobre la complejidad del personaje",
-      "what": "La autora de Harry Potter insistió, a través de una serie de publicaciones en X, en que el actor británico-ghanés es ideal para el papel debido a su gran entendimiento sobre la complejidad del personaje",
-      "why": "Incidencia directa en reglas económicas, tasas, gasto público o incentivos de inversión para empresas y ciudadanos.",
-      "source": "El Informador (Últimas Noticias)",
-      "time": "03:40 hrs",
-      "publishedAt": "2026-12-26T03:40:00-06:00",
-      "url": "https://www.informador.mx/entretenimiento/series-jk-rowling-defiende-la-eleccion-de-paapa-essiedu-como-snape-en-la-serie-de-harry-potter-20261226-0020.html",
-      "tags": [
-        "estatal"
-      ]
-    },
-    {
-      "id": "rss-74a424769b17",
-      "level": "Estatal",
-      "stateName": "Jalisco",
-      "regionLabel": "Occidente y Pacífico Industrial",
-      "category": "Políticas Públicas",
-      "isOfficial": false,
-      "title": "\"Last Christmas\" hace récord a 10 años de la muerte de George Michael",
-      "summary": "El emblemático tema navideño volvió a colocarse en lo más alto de las listas de popularidad del Reino Unido por tercera ocasión",
-      "what": "El emblemático tema navideño volvió a colocarse en lo más alto de las listas de popularidad del Reino Unido por tercera ocasión",
-      "why": "Incidencia directa en reglas económicas, tasas, gasto público o incentivos de inversión para empresas y ciudadanos.",
-      "source": "El Informador (Últimas Noticias)",
-      "time": "03:20 hrs",
-      "publishedAt": "2026-12-26T03:20:00-06:00",
-      "url": "https://www.informador.mx/entretenimiento/musica-last-christmashace-record-en-listas-britanicas-a-10-anos-de-la-muerte-de-george-michael-20261226-0019.html",
-      "tags": [
-        "estatal"
-      ]
-    },
-    {
-      "id": "rss-17721ca1259f",
-      "level": "Estatal",
-      "stateName": "Jalisco",
-      "regionLabel": "Occidente y Pacífico Industrial",
-      "category": "Geopolítica",
-      "isOfficial": false,
-      "title": "Un muerto y trece heridos en Kiev en ataque ruso tras terminar la tregua de Navidad",
-      "summary": "El alcalde de la capital de Ucrania, Vitali Klichkó, señaló que partes de la ciudad se quedaron sin suministro de agua como consecuencia del ataque",
-      "what": "El alcalde de la capital de Ucrania, Vitali Klichkó, señaló que partes de la ciudad se quedaron sin suministro de agua como consecuencia del ataque",
-      "why": "Contexto estratégico que conviene seguir para anticipar ajustes económicos, comerciales o regulatorios.",
-      "source": "El Informador (Últimas Noticias)",
-      "time": "02:25 hrs",
-      "publishedAt": "2026-12-26T02:25:00-06:00",
-      "url": "https://www.informador.mx/internacional/guerra-un-muerto-y-trece-heridos-en-kiev-en-ataque-ruso-tras-terminar-la-tregua-de-navidad-20261226-0018.html",
-      "tags": [
-        "estatal"
-      ]
-    },
-    {
       "id": "rss-d582dc0ccc1f",
       "level": "Internacional",
       "stateName": null,
@@ -292,237 +637,6 @@
       "time": "22:59 hrs",
       "publishedAt": "2026-12-25T22:59:27-06:00",
       "url": "https://www.bbc.com/mundo/articles/c65y178j7zx5o?at_medium=RSS&at_campaign=rss",
-      "tags": [
-        "internacional"
-      ]
-    },
-    {
-      "id": "rss-aba1ccf8325f",
-      "level": "México",
-      "stateName": null,
-      "regionLabel": null,
-      "category": "Geopolítica",
-      "isOfficial": false,
-      "title": "¿Por qué delito está preso Pablo Lyle, actor que está por recuperar su libertad?",
-      "summary": "Pablo Lyle está por salir de prisión en Estados Unidos. Este es el delito por el que fue condenado y los motivos del adelanto de su liberación.",
-      "what": "Pablo Lyle está por salir de prisión en Estados Unidos. Este es el delito por el que fue condenado y los motivos del adelanto de su liberación.",
-      "why": "Contexto estratégico que conviene seguir para anticipar ajustes económicos, comerciales o regulatorios.",
-      "source": "El Financiero (México)",
-      "time": "21:12 hrs",
-      "publishedAt": "2026-12-25T21:12:20-06:00",
-      "url": "https://www.elfinanciero.com.mx/espectaculos/2026/12/25/por-que-delito-esta-preso-pablo-lyle-actor-que-esta-por-recuperar-su-libertad/",
-      "tags": [
-        "méxico"
-      ]
-    },
-    {
-      "id": "rss-002fb627afd8",
-      "level": "México",
-      "stateName": null,
-      "regionLabel": null,
-      "category": "Empresas",
-      "isOfficial": false,
-      "title": "Tragedia en Perú: Alud sepulta autobuses y deja 73 muertos; continúa búsqueda de desaparecidos",
-      "summary": "Una avalancha de lodo y rocas sepultó vehículos, incluidos dos autobuses de pasajeros, en la Carretera Interoceánica Sur, en Perú.",
-      "what": "Una avalancha de lodo y rocas sepultó vehículos, incluidos dos autobuses de pasajeros, en la Carretera Interoceánica Sur, en Perú.",
-      "why": "Indicador del desempeño corporativo, cadenas de suministro, empleo o flujos de capital sectorial.",
-      "source": "El Financiero (México)",
-      "time": "21:08 hrs",
-      "publishedAt": "2026-12-25T21:08:48-06:00",
-      "url": "https://www.elfinanciero.com.mx/mundo/2026/12/25/tragedia-en-peru-alud-sepulta-autobuses-y-deja-73-muertos-continua-busqueda-de-desaparecidos/",
-      "tags": [
-        "méxico"
-      ]
-    },
-    {
-      "id": "rss-b79d64b0a575",
-      "level": "México",
-      "stateName": null,
-      "regionLabel": null,
-      "category": "Economía y Bolsas",
-      "isOfficial": false,
-      "title": "Chile anuncia la apertura de 19 tomas de riego tras cierre por la polémica con Anglo American",
-      "summary": "La ministra de Salud, May Chomali, confirmó que la medida empezará a revertir el cierre preventivo de estos puntos de captación, en vigor desde el pasado 19 de diciembre.",
-      "what": "La ministra de Salud, May Chomali, confirmó que la medida empezará a revertir el cierre preventivo de estos puntos de captación, en vigor desde el pasado 19 de diciembre.",
-      "why": "Señal relevante para valuaciones bursátiles, tasas de interés, materias primas o tipo de cambio USD/MXN.",
-      "source": "El Economista (México)",
-      "time": "20:59 hrs",
-      "publishedAt": "2026-12-25T20:59:21-06:00",
-      "url": "https://www.eleconomista.com.mx/internacionales/chile-anuncia-apertura-19-tomas-riego-cierre-polemica-anglo-american-20261225-850749.html",
-      "tags": [
-        "méxico"
-      ]
-    },
-    {
-      "id": "rss-ca4d8925ef26",
-      "level": "México",
-      "stateName": null,
-      "regionLabel": null,
-      "category": "Empresas",
-      "isOfficial": false,
-      "title": "No llegaron al ‘recalentado’: Detienen a 4 miembros del Cártel de Sinaloa que trabajaban para ‘El Ministro’",
-      "summary": "La captura de cuatro presuntos miembros de Los Mayos y el decomiso de armamento y vehículos representaron un golpe económico de casi 6 millones de pesos para la organización criminal.",
-      "what": "La captura de cuatro presuntos miembros de Los Mayos y el decomiso de armamento y vehículos representaron un golpe económico de casi 6 millones de pesos para la organización criminal.",
-      "why": "Indicador del desempeño corporativo, cadenas de suministro, empleo o flujos de capital sectorial.",
-      "source": "El Financiero (México)",
-      "time": "20:56 hrs",
-      "publishedAt": "2026-12-25T20:56:42-06:00",
-      "url": "https://www.elfinanciero.com.mx/estados/2026/12/25/detienen-a-4-miembros-del-cartel-de-sinaloa-que-trabajaban-para-el-ministro/",
-      "tags": [
-        "méxico"
-      ]
-    },
-    {
-      "id": "rss-00357905df44",
-      "level": "México",
-      "stateName": null,
-      "regionLabel": null,
-      "category": "Empresas",
-      "isOfficial": false,
-      "title": "Sheinbaum alerta por clima extremo en México: Frente frío 14 y tormenta invernal traerán heladas y lluvias",
-      "summary": "Sheinbaum advirtió sobre las condiciones meteorológicas que afectarán al país por el frente frío 14 y la segunda tormenta invernal de la temporada.",
-      "what": "Sheinbaum advirtió sobre las condiciones meteorológicas que afectarán al país por el frente frío 14 y la segunda tormenta invernal de la temporada.",
-      "why": "Indicador del desempeño corporativo, cadenas de suministro, empleo o flujos de capital sectorial.",
-      "source": "El Financiero (México)",
-      "time": "20:55 hrs",
-      "publishedAt": "2026-12-25T20:55:32-06:00",
-      "url": "https://www.elfinanciero.com.mx/nacional/2026/12/25/sheinbaum-alerta-por-clima-extremo-en-mexico-frente-frio-14-y-tormenta-invernal-traeran-heladas-y-lluvias/",
-      "tags": [
-        "méxico",
-        "oro"
-      ]
-    },
-    {
-      "id": "rss-9dc33912f224",
-      "level": "México",
-      "stateName": null,
-      "regionLabel": null,
-      "category": "Economía y Bolsas",
-      "isOfficial": false,
-      "title": "Chile se querella contra minera Anglo American por derrame tóxico en dos ríos",
-      "summary": "El gobierno de José Antonio Kast presentó una querella contra Anglo American tras el vertido de más de 241 millones de litros de solución ácida en dos ríos.",
-      "what": "El gobierno de José Antonio Kast presentó una querella contra Anglo American tras el vertido de más de 241 millones de litros de solución ácida en dos ríos.",
-      "why": "Señal relevante para valuaciones bursátiles, tasas de interés, materias primas o tipo de cambio USD/MXN.",
-      "source": "El Economista (México)",
-      "time": "20:45 hrs",
-      "publishedAt": "2026-12-25T20:45:48-06:00",
-      "url": "https://www.eleconomista.com.mx/internacionales/chile-querella-minera-anglo-american-derrame-toxico-dos-rios-20261225-850748.html",
-      "tags": [
-        "méxico"
-      ]
-    },
-    {
-      "id": "rss-8ea673b5f192",
-      "level": "México",
-      "stateName": null,
-      "regionLabel": null,
-      "category": "Economía y Bolsas",
-      "isOfficial": false,
-      "title": "Prepara tu PET-taka: así debes armar la mochila de emergencia para perros y gatos",
-      "summary": "La Secretaría de Seguridad Ciudadana (SSC) de la Ciudad de México recomendó revisar la mochila cada seis meses para reemplazar agua, medicamentos o alimentos próximos a caducar o vencidos.",
-      "what": "La Secretaría de Seguridad Ciudadana (SSC) de la Ciudad de México recomendó revisar la mochila cada seis meses para reemplazar agua, medicamentos o alimentos próximos a caducar o vencidos.",
-      "why": "Señal relevante para valuaciones bursátiles, tasas de interés, materias primas o tipo de cambio USD/MXN.",
-      "source": "El Economista (México)",
-      "time": "20:30 hrs",
-      "publishedAt": "2026-12-25T20:30:17-06:00",
-      "url": "https://www.eleconomista.com.mx/politica/prepara-pet-taka-asi-debes-armar-mochila-emergencia-perros-gatos-20261225-850747.html",
-      "tags": [
-        "méxico"
-      ]
-    },
-    {
-      "id": "rss-faf57d8e6805",
-      "level": "Internacional",
-      "stateName": null,
-      "regionLabel": null,
-      "category": "Políticas Públicas",
-      "isOfficial": false,
-      "title": "China advierte de un caos económico mundial por la ley estadounidense sobre chips",
-      "summary": "Trump ha reconocido que la legislación \"probablemente provocaría una guerra comercial a gran escala, y algo peor\".",
-      "what": "Trump ha reconocido que la legislación \"probablemente provocaría una guerra comercial a gran escala, y algo peor\".",
-      "why": "Incidencia directa en reglas económicas, tasas, gasto público o incentivos de inversión para empresas y ciudadanos.",
-      "source": "BBC Mundo (Internacional)",
-      "time": "20:22 hrs",
-      "publishedAt": "2026-12-25T20:22:33-06:00",
-      "url": "https://www.bbc.com/mundo/articles/cqd00edzlkgdo?at_medium=RSS&at_campaign=rss",
-      "tags": [
-        "internacional",
-        "sse",
-        "ia"
-      ]
-    },
-    {
-      "id": "rss-fbfd522bad64",
-      "level": "México",
-      "stateName": null,
-      "regionLabel": null,
-      "category": "Empresas",
-      "isOfficial": false,
-      "title": "‘Feliz Navidad desde el universo’: NASA comparte foto de un ‘árbol cósmico’ a 2 mil 500 años luz",
-      "summary": "La imagen realza el parecido con un árbol de Navidad mediante la elección de colores y la rotación.",
-      "what": "La imagen realza el parecido con un árbol de Navidad mediante la elección de colores y la rotación.",
-      "why": "Indicador del desempeño corporativo, cadenas de suministro, empleo o flujos de capital sectorial.",
-      "source": "El Financiero (México)",
-      "time": "20:01 hrs",
-      "publishedAt": "2026-12-25T20:01:56-06:00",
-      "url": "https://www.elfinanciero.com.mx/ciencia/2026/12/25/feliz-navidad-desde-el-universo-nasa-comparte-foto-de-un-arbol-cosmico-a-2-mil-500-anos-luz/",
-      "tags": [
-        "méxico"
-      ]
-    },
-    {
-      "id": "rss-1aa97773a40f",
-      "level": "México",
-      "stateName": null,
-      "regionLabel": null,
-      "category": "Economía y Bolsas",
-      "isOfficial": false,
-      "title": "Detienen a conductor de camioneta por explosión de pirotecnia durante funeral en la GAM",
-      "summary": "El hombre de 52 años fue presentado ante el Ministerio Público tras una explosión de fuegos artificiales que provocó quemaduras a su hijo de 15 años y al propio conductor.",
-      "what": "El hombre de 52 años fue presentado ante el Ministerio Público tras una explosión de fuegos artificiales que provocó quemaduras a su hijo de 15 años y al propio conductor.",
-      "why": "Señal relevante para valuaciones bursátiles, tasas de interés, materias primas o tipo de cambio USD/MXN.",
-      "source": "El Economista (México)",
-      "time": "20:01 hrs",
-      "publishedAt": "2026-12-25T20:01:14-06:00",
-      "url": "https://www.eleconomista.com.mx/estados/detienen-conductor-camioneta-explosion-pirotecnia-funeral-gam-20261225-850746.html",
-      "tags": [
-        "méxico"
-      ]
-    },
-    {
-      "id": "rss-a9e19b6b6bcb",
-      "level": "México",
-      "stateName": null,
-      "regionLabel": null,
-      "category": "Empresas",
-      "isOfficial": false,
-      "title": "Un accidente más por pirotecnia: Reportan menor con quemaduras de segundo grado en Gustavo A. Madero",
-      "summary": "El menor de edad que jugaba con pirotecnia fue valorado por paramédicos del ERUM y lo trasladaron al hospital para atenderlo.",
-      "what": "El menor de edad que jugaba con pirotecnia fue valorado por paramédicos del ERUM y lo trasladaron al hospital para atenderlo.",
-      "why": "Indicador del desempeño corporativo, cadenas de suministro, empleo o flujos de capital sectorial.",
-      "source": "El Financiero (México)",
-      "time": "19:59 hrs",
-      "publishedAt": "2026-12-25T19:59:19-06:00",
-      "url": "https://www.elfinanciero.com.mx/cdmx/2026/12/25/un-accidente-mas-por-pirotecnia-reportan-menor-con-quemaduras-de-segundo-grado-en-gustavo-a-madero/",
-      "tags": [
-        "méxico"
-      ]
-    },
-    {
-      "id": "rss-4f7824ffcb55",
-      "level": "Internacional",
-      "stateName": null,
-      "regionLabel": null,
-      "category": "Geopolítica",
-      "isOfficial": false,
-      "title": "Cómo el Imperio romano logró convertir una fiesta pagana en la Navidad",
-      "summary": "Cada 25 de diciembre, millones de personas en todo el mundo celebran el nacimiento de Jesús, pero esta fecha ya tenía un significado religioso en la antigua Roma.",
-      "what": "Cada 25 de diciembre, millones de personas en todo el mundo celebran el nacimiento de Jesús, pero esta fecha ya tenía un significado religioso en la antigua Roma.",
-      "why": "Contexto estratégico que conviene seguir para anticipar ajustes económicos, comerciales o regulatorios.",
-      "source": "BBC Mundo (Internacional)",
-      "time": "18:01 hrs",
-      "publishedAt": "2026-12-25T18:01:10-06:00",
-      "url": "https://www.bbc.com/mundo/watch/cm1dd3evvpx4o?at_medium=RSS&at_campaign=rss",
       "tags": [
         "internacional"
       ]
@@ -623,27 +737,6 @@
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPeU5VZV8zYTMwX1haNzI5U2lyWElwckZUOW1zaXNvMDhuZkxoRm9UM09HNjhGQnlSRV9VOHV1bHgzUUtlRWh5NmVRYXR4OUtZOXQ4VmZpWDRrNDVmaDd4ZXdZUS0xLV83ancxZWstSEpxLU9ZZVhLTHlWbFZuYW1lS1FsMXNXcDBLcUJzNnlxXy1xSDdXbXFFSXJnMDJCUGJM?oc=5",
       "tags": [
         "estatal"
-      ]
-    },
-    {
-      "id": "rss-54e3ead6b669",
-      "level": "México",
-      "stateName": null,
-      "regionLabel": null,
-      "category": "Políticas Públicas",
-      "isOfficial": false,
-      "title": "China considera que proyecto de ley de EU sobre los chips \"perjudica gravemente\" las relaciones bilaterales",
-      "summary": "El país asiático advierte que la iniciativa aprobada por el Congreso estadounidense pone en riesgo los acuerdos comerciales entre ambas potencias y la cooperación tecnológica internacional.",
-      "what": "El país asiático advierte que la iniciativa aprobada por el Congreso estadounidense pone en riesgo los acuerdos comerciales entre ambas potencias y la cooperación tecnológica internacional.",
-      "why": "Incidencia directa en reglas económicas, tasas, gasto público o incentivos de inversión para empresas y ciudadanos.",
-      "source": "Expansión — Economía",
-      "time": "10:22 hrs",
-      "publishedAt": "2026-12-24T10:22:50-06:00",
-      "url": "https://expansion.mx/economia/2026/12/24/china-considera-que-proyecto-de-ley-de-eu-sobre-los-chips-perjudica-gravemente-las-relaciones-bilaterales",
-      "tags": [
-        "méxico",
-        "sse",
-        "ia"
       ]
     },
     {
@@ -799,25 +892,6 @@
       "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQbWFDV2dlSGhmTFZBVkV0QW9TSjNTZ0hEWS0zOGtXUDF2QjhIczdkbzlYUFIyS0UybWVmWWhMbmJVRUJlMEFzbzlGLWNfS1ZYMkFLeHgwSTFkMVhzcm96MnpHbzhKNEthUXRRSnA5WkdUYVhJNl9PZFFDNDM3Y0hibDUxX2NCbGVWQlctVGE2Z3hOcU5wWXRvZGxoR2VrUG9mV0ZIZ2pieHdKd2pHRm9rNjVpTnkwWWp5MlpmcjdlemZFb25JS0tMNkdKWkw1QjgtOHk4SEdWaWYzSXVILXk1LWJDRGdkMFHSAewBQVVfeXFMTXFQVkhuWm1ObDk1UkUzTjhHek1XZlJvdXhRdFZ2dTVQUndobmN0Y2MzV1JRdU1COWNNMDJ3WFJwZHZxOWVkMFhRSlBYa192U0NwYU1yeGZvdkpUQ2hDaXdjWHZRbnlzcGJXcFZEMk5wZUhwTmF5NDVBZmswVU5pR0FYbXkwOG1LdjBpT2t1Y012VERQWFdlMVJyMmdyb3dmSUVLZmdRelJnbGZjQ2ZLSTFNeEtUeWx1Vnl4d3BMdHBpbkp0djgyZUw4VmowWC1iMWlKcFhobmg4a3hZNE85SVNUYlduT3h6X3Z4Snk?oc=5",
       "tags": [
         "regional"
-      ]
-    },
-    {
-      "id": "rss-c60fad9bb127",
-      "level": "Estatal",
-      "stateName": "Veracruz",
-      "regionLabel": "Golfo y Corredor Interoceánico",
-      "category": "Políticas Públicas",
-      "isOfficial": false,
-      "title": "Veracruz es uno de los seis estados contemplados por el Gobierno de México para la construcción de nuevos centros penitenciarios, para atender la sobrepoblación, fortalecer la seguridad y…",
-      "summary": "Veracruz es uno de los seis estados contemplados por el Gobierno de México para la construcción de nuevos centros penitenciarios, para atender la sobrepoblación, fortalecer la seguridad y mejorar las condiciones de reinserción social. #PorAmorAVeracruz Facebook",
-      "what": "Veracruz es uno de los seis estados contemplados por el Gobierno de México para la construcción de nuevos centros penitenciarios, para atender la sobrepoblación, fortalecer la seguridad y mejorar las condiciones de reinserción social. #PorAmorAVeracruz Facebook",
-      "why": "Incidencia directa en reglas económicas, tasas, gasto público o incentivos de inversión para empresas y ciudadanos.",
-      "source": "Facebook",
-      "time": "10:05 hrs",
-      "publishedAt": "2026-12-23T10:05:08-06:00",
-      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNNk1uOG1ZeWRUYUh4NXBJYnVpcjJxQ1lHc0JvcWQxTlF5SmZnZUhSZGhxSFdmVXNlcHA2RUtpLWpKTW9SX1pTVGoyZVdBTDJPQXoxeGxCMUUwYjBxdUpSUlFWd0h1blc1VElWUkZrVXRmS1h6QXRSMmNKSEN2d3U2OWdTbW5iRml1NFpwR0ZpbGd6Z3lxbHhjTHdZdG9RU25kQXpTSnNIRUF6VnhyNlllY1hoZDViUDlVT3RhczJKZzJXOU5RR3VwUXZwRV9qa2pNNFkyYm5FbW52QmZJc1pn?oc=5",
-      "tags": [
-        "estatal"
       ]
     },
     {
@@ -1090,25 +1164,6 @@
       ]
     },
     {
-      "id": "rss-136acd541101",
-      "level": "Regional",
-      "stateName": "Puebla",
-      "regionLabel": "Centro-Oriente y Eje Automotriz",
-      "category": "Geopolítica",
-      "isOfficial": false,
-      "title": "Durante esta noche se prevén lluvias con tormentas y posible caída de granizo en el occidente, centro, oriente y sur de México",
-      "summary": "Durante esta noche se prevén lluvias con tormentas y posible caída de granizo en el occidente, centro, oriente y sur de México Gob MX",
-      "what": "Durante esta noche se prevén lluvias con tormentas y posible caída de granizo en el occidente, centro, oriente y sur de México Gob MX",
-      "why": "Afecta la dinámica logística, energética o comercial de la región Centro-Oriente y Eje Automotriz.",
-      "source": "Gob MX",
-      "time": "01:29 hrs",
-      "publishedAt": "2026-12-21T01:29:22-06:00",
-      "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxPbzZGQl9hNGxfd2Nnc0lWRG9tTWhteWZ2MFRVdXlQa0kzQno2cE92ZFAyUTlhY2VGcDA3S0ZQLW5pSzBYSWZxVUo5U0pKMXNqbXdCQU9vZXF3TU5XX01nSnlnQjFoaW8yRnJWTmZxbWV4SVZsRF9jQXpaRVVFb0Y4ZGdLa1E4dGdKWkxGZ1dRRDU4dkNvNFM4WkZrM1VHb1hMeVY3Vk5uX1VLeURsUzktcEVORUFRRG5XWW1NeGFSVWtnUm1YdDVodERQblZRX01jUUlVejNjU2E3d0M5bmpSVFROTUt2VHRJd3RaRXM0aHR4dmFrQ0Y5ajNZUWdEa1hDMGVvbEM2RjQ?oc=5",
-      "tags": [
-        "regional"
-      ]
-    },
-    {
       "id": "rss-e4285a9fb49c",
       "level": "Regional",
       "stateName": "Yucatán",
@@ -1166,25 +1221,6 @@
       ]
     },
     {
-      "id": "rss-a4e8191f4ef5",
-      "level": "Regional",
-      "stateName": "Veracruz",
-      "regionLabel": "Golfo y Corredor Interoceánico",
-      "category": "Geopolítica",
-      "isOfficial": false,
-      "title": "Refinería Dos Bocas impulsa empleos y desarrollo económico: Gobernadora",
-      "summary": "Refinería Dos Bocas impulsa empleos y desarrollo económico: Gobernadora Crónica de Xalapa",
-      "what": "Refinería Dos Bocas impulsa empleos y desarrollo económico: Gobernadora Crónica de Xalapa",
-      "why": "Afecta la dinámica logística, energética o comercial de la región Golfo y Corredor Interoceánico.",
-      "source": "Crónica de Xalapa",
-      "time": "16:55 hrs",
-      "publishedAt": "2026-12-16T16:55:11-06:00",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOYnFOZk1ZX1BVS1lIMFNwaTk5SHBRTUR4Q2c3ZWJYV1hZYjJOY3FkTU9GYlUxNTFOU1Q5MElDNEs0TzVVSGhoUXpSS21UaURCQ21qQkRwcDRVLU5YMjI3V0duUVliaHZTSDhzSWFlZmNaTXBCVjhHUW9SZzYxR1UyQ3VabEkzVUdpMlQ0QnpjVDhFbFhNcHNPYWRHMDRUQzU4dnY1Nw?oc=5",
-      "tags": [
-        "regional"
-      ]
-    },
-    {
       "id": "rss-c89ad69b782d",
       "level": "Regional",
       "stateName": "Puebla",
@@ -1204,39 +1240,20 @@
       ]
     },
     {
-      "id": "rss-f66313a39efb",
+      "id": "rss-b3bd235b08ce",
       "level": "Regional",
-      "stateName": "Veracruz",
-      "regionLabel": "Golfo y Corredor Interoceánico",
+      "stateName": "Puebla",
+      "regionLabel": "Centro-Oriente y Eje Automotriz",
       "category": "Geopolítica",
       "isOfficial": false,
-      "title": "Precio de la gasolina en Xalapa: esto costará del 13 al 20 de diciembre",
-      "summary": "Precio de la gasolina en Xalapa: esto costará del 13 al 20 de diciembre Imagen del Golfo",
-      "what": "Precio de la gasolina en Xalapa: esto costará del 13 al 20 de diciembre Imagen del Golfo",
-      "why": "Afecta la dinámica logística, energética o comercial de la región Golfo y Corredor Interoceánico.",
-      "source": "Imagen del Golfo",
+      "title": "Armenta anuncia Ecobús Puebla–Cholula con inversión de mil millones de pesos",
+      "summary": "Armenta anuncia Ecobús Puebla–Cholula con inversión de mil millones de pesos 24-horas",
+      "what": "Armenta anuncia Ecobús Puebla–Cholula con inversión de mil millones de pesos 24-horas",
+      "why": "Afecta la dinámica logística, energética o comercial de la región Centro-Oriente y Eje Automotriz.",
+      "source": "24-horas",
       "time": "02:00 hrs",
-      "publishedAt": "2026-12-13T02:00:00-06:00",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOVnU2M05NMTQwMFBRWGl0YXUxeWlXaVdSZFRmVk1HeUNaT19LVkliVGx0QlJkVGJoTjI2bnFrX0VhNTNEaWhJa3JsMzRyUnNPeVVYMDBvUkJNdHBRNjJxUktNVzNxSVJMSERSVmx0WTlhcHMtVEdNWVNRT2FGYzhFcG5uQkEwZmVsa1NaZ1AtT01icm9zOVloOGR5Y0dFaFlqamNDUzRGaGRFRlNKMlBKaW1iZ9IBuAFBVV95cUxQdEhZc3VKamY2X0hqaTdRZkQ5SFZGbXFfd3pNcEV2Y1BPbFoxSk9aLXNPV1NkYzE1ZVF3RzVZUE5HVUlkalZaR3FDUUkyQzNCNnNUbFE1MmdDV1lqLVQxeEo4Yk5SY1pjSTlZT1dpV3pleUhhd1U4M3d4UDVPOEpubFdKSndRR1FieVFSc3ZTMEl1V2xBNXNpdlFxclNDemtJRDZwa0ZFT0d6cTBIc1FTWGU0SnpsSjlG?oc=5",
-      "tags": [
-        "regional"
-      ]
-    },
-    {
-      "id": "rss-a2e3c64e93ae",
-      "level": "Regional",
-      "stateName": "Veracruz",
-      "regionLabel": "Golfo y Corredor Interoceánico",
-      "category": "Geopolítica",
-      "isOfficial": false,
-      "title": "Precio del gas LP: Esto costará en Xalapa y todo Veracruz del 13 al 19 de diciembre",
-      "summary": "Precio del gas LP: Esto costará en Xalapa y todo Veracruz del 13 al 19 de diciembre Imagen del Golfo",
-      "what": "Precio del gas LP: Esto costará en Xalapa y todo Veracruz del 13 al 19 de diciembre Imagen del Golfo",
-      "why": "Afecta la dinámica logística, energética o comercial de la región Golfo y Corredor Interoceánico.",
-      "source": "Imagen del Golfo",
-      "time": "02:00 hrs",
-      "publishedAt": "2026-12-13T02:00:00-06:00",
-      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOd1N5UzRxTlk0bU15SVdDdXZPaGU0cDBuUk54a1ZFbnMwWFJnWUt6YUlNOFFuYjAwQU5OZ2xLM2VNcnZRSGsyXzNyT3huRy1sY2hGRUd5N1djREdHeFZOUnN2NWV0b0tUYmp2RTkzb0ZPWG9kNVVtb09pVXI4MGl5TmhxaklaeHV3dlI4YlJXOVFXT0RaUnZfOUZDclBLTzJJT3JraVRhTnlsNktOYVNZT01hR180a19OdlBydnIwMXhWSWUtTWZMX3BNVUNpTnlIWkHSAdcBQVVfeXFMTjhRajFXeVcyYVJZYklwY0p0cWpxZzhJZWtLSUNiN191LTh0VmktVmZ5QUFWemU2VzVNbnhSTWxlUktOVTNIUjZ5REw4QU9KRGpGS0UtZDE0cng5Wk1CSGJad3ZHbXpHb3ZMUUxxVnZna0x3THdIekkxRGw5c2I2SmFnVFEzdTR0dXVnbU9qVnJrTTZTeVhMUTNxWWZabnVGMjRyNjZiNHZTVERERFdMY25fR0xXejVoSzRKVXpZaHktclRkeFduSnRBSVpzM0RaVjlFMnM3UzQ?oc=5",
+      "publishedAt": "2026-12-14T02:00:00-06:00",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPQXAwZE5UaWp4QkduTXlLU2hXaDVldVRlVmpGb0o2dUdIREZ6dlAza1lKSW1yYVh0b2RpU0tNb1pOdWNaYnhFa0xReDRhZHpPV29xSHE2SUFRci1wUEFLdW9VSVM0NnkwaFgwUnBVd0hxMXZnSG4zTVJBSFdoQU9qTFBzS2Fob2tTamhQaGJlM2RzTkpaQXpzd3hGQkVZODJoaFVJeHQ5alI?oc=5",
       "tags": [
         "regional"
       ]
@@ -1275,25 +1292,6 @@
       "time": "02:00 hrs",
       "publishedAt": "2026-12-13T02:00:00-06:00",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOaExPUS0tN2ZkVm5fYXAwaVAzYVJXMXYzQ1p6ZzNRSVRicm41cVpTYzMxc0ZXT0hpOW90RnBFMFFRLUtldi13cjZQUHJaRGpDMHRYLUFXWHpxeFh3ZngzYUxCeGRaSjBiNnN1OW1LWXllNE5MMXpFbEItcTZQTEphaGhrbkZCbTFWbThxNzdGSFc3YTAyWXFjbXpIeW5xSHUyLVpMRElMNWhqby12RzdrWWVjU2xQQQ?oc=5",
-      "tags": [
-        "regional"
-      ]
-    },
-    {
-      "id": "rss-5f4d9354bc63",
-      "level": "Regional",
-      "stateName": "Nuevo León",
-      "regionLabel": "Noreste y Corredor Industrial T-MEC",
-      "category": "Empresas",
-      "isOfficial": false,
-      "title": "Nuevo León y Tamaulipas: una alianza industrial y logística rumbo a 2027",
-      "summary": "Nuevo León y Tamaulipas: una alianza industrial y logística rumbo a 2027 Líder Empresarial",
-      "what": "Nuevo León y Tamaulipas: una alianza industrial y logística rumbo a 2027 Líder Empresarial",
-      "why": "Indicador del desempeño corporativo, cadenas de suministro, empleo o flujos de capital sectorial.",
-      "source": "Líder Empresarial",
-      "time": "13:37 hrs",
-      "publishedAt": "2026-12-11T13:37:56-06:00",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOcFAxMUU5N1ZtMERMZVJxNTVwTlZXX0tCNUNBYU90LXBnNTlaM2NfT2Iwd2hnN0tRcmlZWjJLWFZRdG0zMzkzUkhET01jTGMxZWYwSVgtaUtPaEROdHRVMy1vQzNBY2VuYXVrbUxNQS0wYk00U0ZDQnAxM3hPTkdNSHF3U0lPeGwyZnZBNVFSdlEtdUhRNmY0MEszallJOXR4emxLUFlLTnI?oc=5",
       "tags": [
         "regional"
       ]

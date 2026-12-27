@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
-  "asOf": "2026-12-26T06:40:07.915815-06:00",
-  "asOfLabel": "Yahoo Finance · 26 Dec 2026, 06:40 hrs",
+  "asOf": "2026-12-27T06:42:59.775366-06:00",
+  "asOfLabel": "Yahoo Finance · 27 Dec 2026, 06:42 hrs",
   "mode": "live",
   "macroIndicators": [
     {
@@ -1400,8 +1400,8 @@
       "yahooSymbol": "GC=F",
       "name": "Oro (Spot)",
       "exchange": "COMMODITIES",
-      "price": 3646.7,
-      "changePct": 0.78,
+      "price": 3651.5,
+      "changePct": 0.91,
       "currency": "$",
       "unit": "/oz",
       "high52": "$5,586.20/oz",
@@ -1415,7 +1415,7 @@
         3635.9,
         3607.3,
         3618.6,
-        3646.7
+        3651.5
       ],
       "bias": "Alcista moderado",
       "analysis": "El oro marca máximos históricos impulsado por compras sostenidas de bancos centrales y búsqueda de cobertura geopolítica rumbo a 2027.",
@@ -1475,7 +1475,7 @@
             3635.9,
             3607.3,
             3618.6,
-            3646.7
+            3651.5
           ]
         },
         "3M": {
@@ -1529,7 +1529,7 @@
             3689.6,
             3638.8,
             3635.9,
-            3646.7
+            3651.5
           ]
         },
         "6M": {
@@ -1587,13 +1587,13 @@
             3770.9,
             3745.8,
             3734.6,
-            3646.7
+            3651.5
           ]
         },
         "1A": {
           "labels": [
             "Dic 25",
-            "Ene 26",
+            "Feb 26",
             "Mar 26",
             "Abr 26",
             "May 26",
@@ -1606,18 +1606,18 @@
             "Dic 26"
           ],
           "values": [
-            4552.7,
-            4745.1,
-            5134.7,
-            4684.7,
-            4730.7,
+            4343.6,
+            4652.6,
+            5078.7,
+            4777.2,
+            4728.7,
             4114.0,
-            4051.8,
+            3992.1,
             4473.7,
             4424.9,
             4150.0,
             3515.4,
-            3646.7
+            3651.5
           ]
         },
         "5A": {
@@ -1663,7 +1663,7 @@
             4629.6,
             4107.0,
             4186.7,
-            3646.7
+            3651.5
           ]
         }
       }
@@ -1673,8 +1673,8 @@
       "yahooSymbol": "SI=F",
       "name": "Plata (Spot)",
       "exchange": "COMMODITIES",
-      "price": 42.75,
-      "changePct": 3.12,
+      "price": 42.81,
+      "changePct": 3.25,
       "currency": "$",
       "unit": "/oz",
       "high52": "$121.30/oz",
@@ -1688,7 +1688,7 @@
         41.92,
         40.98,
         41.46,
-        42.42
+        42.81
       ],
       "bias": "Alcista moderado",
       "analysis": "La plata supera los $42.50/oz combinando demanda de refugio monetario con fuerte uso industrial en paneles solares y electrónica.",
@@ -1748,7 +1748,7 @@
             41.92,
             40.98,
             41.46,
-            42.42
+            42.81
           ]
         },
         "3M": {
@@ -1802,7 +1802,7 @@
             41.73,
             41.38,
             41.92,
-            42.42
+            42.81
           ]
         },
         "6M": {
@@ -1860,13 +1860,13 @@
             45.93,
             43.9,
             43.32,
-            42.42
+            42.81
           ]
         },
         "1A": {
           "labels": [
             "Dic 25",
-            "Ene 26",
+            "Feb 26",
             "Mar 26",
             "Abr 26",
             "May 26",
@@ -1879,18 +1879,18 @@
             "Dic 26"
           ],
           "values": [
-            76.49,
-            78.29,
-            82.63,
-            71.83,
-            80.39,
+            69.86,
+            76.78,
+            81.69,
+            75.22,
+            85.49,
             63.88,
-            57.11,
+            55.9,
             66.12,
             66.56,
             57.42,
             41.03,
-            42.42
+            42.81
           ]
         },
         "5A": {
@@ -1936,7 +1936,7 @@
             73.53,
             57.59,
             60.1,
-            42.75
+            42.81
           ]
         }
       }
@@ -1951,7 +1951,7 @@
       "currency": "",
       "unit": "x",
       "high52": "88.03x",
-      "low52": "85.97x",
+      "low52": "85.30x",
       "cap": "—",
       "volPe": "Ratio",
       "spark": [
@@ -1961,7 +1961,7 @@
         86.73,
         88.03,
         87.28,
-        85.97
+        85.3
       ],
       "bias": "Neutral",
       "analysis": "El ratio desciende hacia 85.3x, reflejando que la plata ha tenido un desempeño relativamente más fuerte que el oro en el cierre de año.",
@@ -1977,8 +1977,8 @@
       "yahooSymbol": "CL=F",
       "name": "Petróleo WTI",
       "exchange": "ENERGÍA",
-      "price": 80.93,
-      "changePct": -0.44,
+      "price": 80.63,
+      "changePct": -0.81,
       "currency": "$",
       "unit": "/bbl",
       "high52": "$119.48/bbl",
@@ -1992,7 +1992,7 @@
         81.94,
         84.34,
         81.29,
-        80.93
+        80.63
       ],
       "bias": "Neutral",
       "analysis": "El crudo se mantiene en rango acotado equilibrando disciplina de oferta de la OPEP+ frente a una demanda global moderada.",
@@ -2050,7 +2050,7 @@
             81.94,
             84.34,
             81.29,
-            80.93
+            80.63
           ]
         },
         "3M": {
@@ -2104,7 +2104,7 @@
             77.52,
             78.34,
             81.94,
-            80.93
+            80.63
           ]
         },
         "6M": {
@@ -2162,13 +2162,13 @@
             84.36,
             81.91,
             81.51,
-            80.93
+            80.63
           ]
         },
         "1A": {
           "labels": [
             "Dic 25",
-            "Ene 26",
+            "Feb 26",
             "Mar 26",
             "Abr 26",
             "May 26",
@@ -2181,18 +2181,18 @@
             "Dic 26"
           ],
           "values": [
-            56.74,
-            65.21,
-            74.66,
-            112.95,
-            95.42,
+            58.08,
+            62.14,
+            81.01,
+            94.41,
+            98.07,
             87.71,
-            79.6,
+            78.95,
             84.5,
             100.3,
             97.15,
             83.98,
-            80.93
+            80.63
           ]
         },
         "5A": {
@@ -2238,7 +2238,7 @@
             105.07,
             84.67,
             90.42,
-            80.93
+            80.63
           ]
         }
       }
@@ -2280,7 +2280,7 @@
       "name": "Cobre",
       "exchange": "METALES",
       "price": 5.51,
-      "changePct": 1.89,
+      "changePct": 1.88,
       "currency": "$",
       "unit": "/lb",
       "high52": "$6.83/lb",
@@ -2294,7 +2294,7 @@
         5.42,
         5.39,
         5.41,
-        5.45
+        5.51
       ],
       "bias": "Alcista moderado",
       "analysis": "Demanda estructural por redes eléctricas, centros de datos y electromovilidad sostiene el precio del cobre.",
@@ -2352,7 +2352,7 @@
             5.416,
             5.3885,
             5.411,
-            5.455
+            5.5125
           ]
         },
         "3M": {
@@ -2406,7 +2406,7 @@
             5.235,
             5.2225,
             5.416,
-            5.455
+            5.5125
           ]
         },
         "6M": {
@@ -2464,13 +2464,13 @@
             5.618,
             5.475,
             5.4115,
-            5.455
+            5.5125
           ]
         },
         "1A": {
           "labels": [
             "Dic 25",
-            "Ene 26",
+            "Feb 26",
             "Mar 26",
             "Abr 26",
             "May 26",
@@ -2483,18 +2483,18 @@
             "Dic 26"
           ],
           "values": [
-            5.7665,
-            5.897,
-            5.855,
-            5.5445,
-            6.249,
+            5.4905,
+            5.8015,
+            5.753,
+            5.7595,
+            6.4135,
             6.259,
-            6.2935,
+            6.296,
             6.604,
             6.615,
             6.543,
             5.477,
-            5.455
+            5.5125
           ]
         },
         "5A": {
@@ -2540,7 +2540,7 @@
             5.926,
             6.436,
             6.559,
-            5.5135
+            5.5125
           ]
         }
       }
@@ -2550,8 +2550,8 @@
       "yahooSymbol": "NG=F",
       "name": "Gas Natural",
       "exchange": "ENERGÍA",
-      "price": 3.12,
-      "changePct": -11.8,
+      "price": 3.13,
+      "changePct": -11.77,
       "currency": "$",
       "unit": "/MMBtu",
       "high52": "$7.83/MMBtu",
@@ -2565,7 +2565,7 @@
         3.5,
         3.58,
         3.54,
-        3.44
+        3.13
       ],
       "bias": "Neutral",
       "analysis": "Repunte estacional por temperaturas invernales en el hemisferio norte y exportaciones firmes de GNL.",
@@ -2623,7 +2623,7 @@
             3.499,
             3.579,
             3.543,
-            3.444
+            3.126
           ]
         },
         "3M": {
@@ -2677,7 +2677,7 @@
             3.939,
             3.897,
             3.499,
-            3.444
+            3.126
           ]
         },
         "6M": {
@@ -2735,13 +2735,13 @@
             3.659,
             3.974,
             3.607,
-            3.444
+            3.126
           ]
         },
         "1A": {
           "labels": [
             "Dic 25",
-            "Ene 26",
+            "Feb 26",
             "Mar 26",
             "Abr 26",
             "May 26",
@@ -2754,18 +2754,18 @@
             "Dic 26"
           ],
           "values": [
-            4.366,
-            4.354,
-            2.917,
-            2.87,
-            2.757,
+            4.687,
+            3.237,
+            3.003,
+            2.724,
+            2.91,
             3.087,
-            2.924,
+            2.858,
             2.69,
             2.912,
             2.79,
             3.411,
-            3.444
+            3.126
           ]
         },
         "5A": {
@@ -2811,7 +2811,7 @@
             2.767,
             2.747,
             3.026,
-            3.125
+            3.126
           ]
         }
       }
@@ -3666,8 +3666,8 @@
       "ticker": "WALMEX.MX",
       "name": "Walmart de México",
       "exchange": "BMV",
-      "price": 49.72,
-      "changePct": 0.24,
+      "price": 49.68,
+      "changePct": 0.16,
       "currency": "$",
       "cap": "$1.12B MXN",
       "capValue": 1120000000000,
@@ -3929,7 +3929,7 @@
             55.23,
             50.36,
             50.44,
-            49.72
+            49.68
           ]
         }
       }
@@ -3938,8 +3938,8 @@
       "ticker": "GMEXICOB.MX",
       "name": "Grupo México",
       "exchange": "BMV",
-      "price": 210.71,
-      "changePct": 0.2,
+      "price": 210.01,
+      "changePct": -0.13,
       "currency": "$",
       "cap": "$1.00B MXN",
       "capValue": 1000000000000,
@@ -4201,7 +4201,7 @@
             189.54,
             206.16,
             223.17,
-            210.71
+            210.01
           ]
         }
       }
@@ -4210,8 +4210,8 @@
       "ticker": "GFNORTEO.MX",
       "name": "Banorte",
       "exchange": "BMV",
-      "price": 202.54,
-      "changePct": -0.25,
+      "price": 203.04,
+      "changePct": 0.0,
       "currency": "$",
       "cap": "$468B MXN",
       "capValue": 468000000000,
@@ -4472,7 +4472,7 @@
             190.37,
             199.64,
             209.91,
-            202.54
+            203.04
           ]
         }
       }
@@ -4481,8 +4481,8 @@
       "ticker": "FEMSAUBD.MX",
       "name": "FEMSA",
       "exchange": "BMV",
-      "price": 241.45,
-      "changePct": -0.08,
+      "price": 241.91,
+      "changePct": 0.11,
       "currency": "$",
       "cap": "$765B MXN",
       "capValue": 765000000000,
@@ -4742,7 +4742,7 @@
             206.33,
             221.95,
             236.93,
-            241.45
+            241.91
           ]
         }
       }
