@@ -2,8 +2,15 @@
   "schemaVersion": "1.0",
   "editions": [
     {
+      "id": "2026-12-30",
+      "label": "Hoy (30 Dic 2026)",
+      "dateLabel": "Miércoles, 30 de diciembre de 2026",
+      "editionType": "automated",
+      "path": "data/archive/2026-12-30.json"
+    },
+    {
       "id": "2026-12-29",
-      "label": "Hoy (29 Dic 2026)",
+      "label": "29 Dic 2026",
       "dateLabel": "Martes, 29 de diciembre de 2026",
       "editionType": "automated",
       "path": "data/archive/2026-12-29.json"
