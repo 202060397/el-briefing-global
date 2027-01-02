@@ -2,8 +2,15 @@ window.BRIEFING_ARCHIVE_INDEX = {
   "schemaVersion": "1.0",
   "editions": [
     {
+      "id": "2027-01-02",
+      "label": "Hoy (2 Ene 2027)",
+      "dateLabel": "Sábado, 2 de enero de 2027",
+      "editionType": "automated",
+      "path": "data/archive/2027-01-02.json"
+    },
+    {
       "id": "2027-01-01",
-      "label": "Hoy (1 Ene 2027)",
+      "label": "1 Ene 2027",
       "dateLabel": "Viernes, 1 de enero de 2027",
       "editionType": "automated",
       "path": "data/archive/2027-01-01.json"
